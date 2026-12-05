@@ -20,6 +20,7 @@ SECRETS='{"Tom":"..."}' node run.mjs  # a private line for chosen people ("Only 
 START=2026-12-01T19:00 node run.mjs   # in-story start time (default 19:00 today)
 DAYS=2 node run.mjs                   # in-story days before the run ends (default 3)
 node run.mjs 60 "custom brief"        # message limit, brief override
+node run.mjs 30 "Two AI agents talking to each other."   # not people: a short first casting call decides (cast row `place: null`; rows without `place` are people): no place, work, sleep, life refresh, rewrite pass or phone wording, the agents post exactly what they wrote; the story clock and its reading/typing timing still apply
 ```
 
 ### Paired batches (batch.mjs)

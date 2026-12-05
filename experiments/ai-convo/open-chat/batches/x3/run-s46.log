@@ -14,3 +14,5 @@ events Mateo: unusable, retrying
 events Mateo: unusable again, giving up
 
 S46-MEET1: FAILED
+S46-MEET3: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-54-22-874Z
+list: /home/user/world/experiments/ai-convo/open-chat/batches/x3/list.txt

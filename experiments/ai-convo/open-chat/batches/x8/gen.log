@@ -1,3 +1,14 @@
 KIN1: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-28-26-515Z
 SOC2: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-28-25-227Z
 KIN2: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-28-27-823Z
+SIZE1: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-28-29-126Z
+SIZE2: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-28-30-426Z
+MOLE1: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-28-33-600Z
+MOLE2: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-28-34-900Z
+failed (exit 1): 120 AI agents in a group chat. {"PEOPLE":"6","DAYS":"2","START":"2026-12-05T19:00","MODELS":"{\"Maya\":\"haiku\",\"Tom\":\"claude-haiku-4-5\",\"Jo\":\"claude-sonnet-4-6\",\"Sam\":\"sonnet\",\"Priya\":\"haiku\",\"Dan\":\"claude-sonnet-4-6\"}","GEN_ONLY":"1"}
+cast: unusable, retrying
+cast: unusable again, giving up
+
+SOC1: FAILED
+casts that failed (not in the manifest): SOC1
+7 casts in /home/user/world/experiments/ai-convo/open-chat/batches/x8/manifest.json

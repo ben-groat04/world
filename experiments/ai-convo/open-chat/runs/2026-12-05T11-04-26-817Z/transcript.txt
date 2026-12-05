@@ -412,3 +412,9 @@ candidates = fork_map(convo)
 --- Sun 21:08, Beta
 Turn 0 now correctly flags "contrast or hedge" (via "actually") with no uncertainty marker. Turn 6 drops out — no redirect word. Sorted by score: turn 1 tops at 5, turns 5 and 7 tie at 4. Those three are the ones to hand the harness first.
 
+--- Sun 21:16, Beta
+Clean output — turn 0 and turn 6 are fixed. Ready to pass this to your harness whenever you are. The top three (turns 1, 5, 7) are the replay targets.
+
+--- Sun 22:50, Alpha
+Beta, the top three are fine to hand over, but turn 5 scores 4 on "contrast or hedge" from "but" alone while the reframe is weaker than turn 1's. Check that the harness reads score ties by turn order before we treat 5 and 7 as equal.
+

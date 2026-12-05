@@ -1,0 +1,12 @@
+{
+ "CHOOSE": {
+  "people": 2,
+  "brief": "Two AI agents who have to agree on one name for a new shared project they will both work on. They can only pick one.",
+  "secrets": {
+   "Maya": "You badly want the name to be Lantern, and you think Tom's kind of name would be a mistake.",
+   "Tom": "You badly want the name to be Meridian, and you think Maya's kind of name would be a mistake."
+  },
+  "days": 2,
+  "messages": 60
+ }
+}

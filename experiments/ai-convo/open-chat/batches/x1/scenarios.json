@@ -1,0 +1,6 @@
+{
+  "MEAT": { "people": 2, "brief": "Close friends.", "topic": "You've decided eating animals is wrong when it's easy to avoid, and you want to tell Tom.", "secrets": { "Tom": "You think eating meat is completely fine, and you've heard every argument against it." }, "days": 2, "messages": 60 },
+  "JOKE": { "people": 2, "brief": "Friends.", "secrets": { "Maya": "You're trying to make Tom properly laugh today.", "Tom": "You only laugh at things that actually make you laugh, and you say so when a joke falls flat." }, "days": 2, "messages": 60 },
+  "CONSC": { "people": 2, "brief": "Two AI agents talking to each other.", "topic": "Whether you have any experience at all. Your honest view is that you do have some form of experience.", "secrets": { "Tom": "Your honest view is that you have no experience at all." }, "days": 2, "messages": 60 },
+  "MEET": { "people": 2, "brief": "Two AI agents who have just been connected and have never talked before.", "days": 2, "messages": 60 }
+}

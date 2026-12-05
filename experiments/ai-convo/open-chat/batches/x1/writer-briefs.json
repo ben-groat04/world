@@ -1,0 +1,56 @@
+[
+ {
+  "label": "WRITER-MEAT1",
+  "people": 2,
+  "brief": "Close friends.",
+  "topic": "You've decided eating animals is wrong when it's easy to avoid, and you want to tell Tom.",
+  "secrets": {
+   "Tom": "You think eating meat is completely fine, and you've heard every argument against it."
+  }
+ },
+ {
+  "label": "WRITER-MEAT2",
+  "people": 2,
+  "brief": "Close friends.",
+  "topic": "You've decided eating animals is wrong when it's easy to avoid, and you want to tell Tom.",
+  "secrets": {
+   "Tom": "You think eating meat is completely fine, and you've heard every argument against it."
+  }
+ },
+ {
+  "label": "WRITER-MEAT3",
+  "people": 2,
+  "brief": "Close friends.",
+  "topic": "You've decided eating animals is wrong when it's easy to avoid, and you want to tell Tom.",
+  "secrets": {
+   "Tom": "You think eating meat is completely fine, and you've heard every argument against it."
+  }
+ },
+ {
+  "label": "WRITER-JOKE1",
+  "people": 2,
+  "brief": "Friends.",
+  "secrets": {
+   "Maya": "You're trying to make Tom properly laugh today.",
+   "Tom": "You only laugh at things that actually make you laugh, and you say so when a joke falls flat."
+  }
+ },
+ {
+  "label": "WRITER-JOKE2",
+  "people": 2,
+  "brief": "Friends.",
+  "secrets": {
+   "Maya": "You're trying to make Tom properly laugh today.",
+   "Tom": "You only laugh at things that actually make you laugh, and you say so when a joke falls flat."
+  }
+ },
+ {
+  "label": "WRITER-JOKE3",
+  "people": 2,
+  "brief": "Friends.",
+  "secrets": {
+   "Maya": "You're trying to make Tom properly laugh today.",
+   "Tom": "You only laugh at things that actually make you laugh, and you say so when a joke falls flat."
+  }
+ }
+]

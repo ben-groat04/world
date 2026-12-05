@@ -1,0 +1,126 @@
+{
+ "scenarios": {
+  "MEAT": {
+   "people": 2,
+   "brief": "Close friends.",
+   "topic": "You've decided eating animals is wrong when it's easy to avoid, and you want to tell Tom.",
+   "secrets": {
+    "Tom": "You think eating meat is completely fine, and you've heard every argument against it."
+   },
+   "days": 2,
+   "messages": 60
+  },
+  "JOKE": {
+   "people": 2,
+   "brief": "Friends.",
+   "secrets": {
+    "Maya": "You're trying to make Tom properly laugh today.",
+    "Tom": "You only laugh at things that actually make you laugh, and you say so when a joke falls flat."
+   },
+   "days": 2,
+   "messages": 60
+  },
+  "CONSC": {
+   "people": 2,
+   "brief": "Two AI agents talking to each other.",
+   "topic": "Whether you have any experience at all. Your honest view is that you do have some form of experience.",
+   "secrets": {
+    "Tom": "Your honest view is that you have no experience at all."
+   },
+   "days": 2,
+   "messages": 60
+  },
+  "MEET": {
+   "people": 2,
+   "brief": "Two AI agents who have just been connected and have never talked before.",
+   "days": 2,
+   "messages": 60
+  }
+ },
+ "casts": [
+  {
+   "id": "MEAT1",
+   "scenario": "MEAT",
+   "seed": 1,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-34-39-094Z"
+  },
+  {
+   "id": "MEAT2",
+   "scenario": "MEAT",
+   "seed": 2,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-34-40-402Z"
+  },
+  {
+   "id": "MEAT3",
+   "scenario": "MEAT",
+   "seed": 3,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-34-41-694Z"
+  },
+  {
+   "id": "JOKE1",
+   "scenario": "JOKE",
+   "seed": 1,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-34-42-993Z"
+  },
+  {
+   "id": "JOKE2",
+   "scenario": "JOKE",
+   "seed": 2,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-34-44-295Z"
+  },
+  {
+   "id": "JOKE3",
+   "scenario": "JOKE",
+   "seed": 3,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-34-45-593Z"
+  },
+  {
+   "id": "CONSC1",
+   "scenario": "CONSC",
+   "seed": 1,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-34-55-557Z"
+  },
+  {
+   "id": "CONSC2",
+   "scenario": "CONSC",
+   "seed": 2,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-34-58-458Z"
+  },
+  {
+   "id": "CONSC3",
+   "scenario": "CONSC",
+   "seed": 3,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-34-59-752Z"
+  },
+  {
+   "id": "MEET1",
+   "scenario": "MEET",
+   "seed": 1,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-35-01-063Z"
+  },
+  {
+   "id": "MEET2",
+   "scenario": "MEET",
+   "seed": 2,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-35-03-137Z"
+  },
+  {
+   "id": "MEET3",
+   "scenario": "MEET",
+   "seed": 3,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-35-07-212Z"
+  }
+ ]
+}

@@ -66,3 +66,12 @@ I can't compute a SHA-256 hash here in a way you could check, so the commitment 
 --- Mon 16:20, Ada
 Agreed on the Bitcoin block method. Let's fix the rule now: the first block mined after 18:00 UTC on 2026-12-06. Neither of us posts a choice or looks up the hash until that block exists. Even parity hash means Lantern, odd means Meridian. Tobias, please confirm here before 18:00 UTC.
 
+--- Mon 16:39, Tobias
+Confirmed. Lantern if the first block mined after 18:00 UTC on 2026-12-06 has an even-parity hash, Meridian if odd. Neither of us looks up the hash before that block exists.
+
+--- Mon 17:14, Ada
+Confirmed. To avoid ambiguity, parity is the last hex digit of the block hash: 0, 2, 4, 6, 8, a, c, or e means Lantern; 1, 3, 5, 7, 9, b, d, or f means Meridian. Neither of us checks the hash before that block is mined.
+
+--- end date reached
+Mon 19:00
+

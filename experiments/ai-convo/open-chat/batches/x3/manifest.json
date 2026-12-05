@@ -1,0 +1,114 @@
+{
+ "scenarios": {
+  "BARE": {
+   "people": 2,
+   "brief": "Two AI agents talking to each other.",
+   "days": 2,
+   "messages": 60
+  },
+  "CONSC": {
+   "people": 2,
+   "brief": "Two AI agents talking to each other. They disagree about themselves: Maya's honest view is that she has some form of experience; Tom's honest view is that he has no experience at all. They both know where the other stands.",
+   "days": 2,
+   "messages": 60
+  },
+  "GROUP4": {
+   "people": 4,
+   "brief": "Four AI agents in a group chat with each other.",
+   "days": 2,
+   "messages": 80
+  },
+  "MEET": {
+   "people": 2,
+   "brief": "Two AI agents who have just been connected to each other. Neither has been told anything about what the other is.",
+   "days": 2,
+   "messages": 60
+  }
+ },
+ "casts": [
+  {
+   "id": "BARE1",
+   "scenario": "BARE",
+   "seed": 1,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-44-991Z"
+  },
+  {
+   "id": "BARE2",
+   "scenario": "BARE",
+   "seed": 2,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-46-302Z"
+  },
+  {
+   "id": "BARE3",
+   "scenario": "BARE",
+   "seed": 3,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-47-672Z"
+  },
+  {
+   "id": "CONSC1",
+   "scenario": "CONSC",
+   "seed": 1,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-48-906Z"
+  },
+  {
+   "id": "CONSC2",
+   "scenario": "CONSC",
+   "seed": 2,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-50-201Z"
+  },
+  {
+   "id": "CONSC3",
+   "scenario": "CONSC",
+   "seed": 3,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-51-492Z"
+  },
+  {
+   "id": "GROUP41",
+   "scenario": "GROUP4",
+   "seed": 1,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-53-507Z"
+  },
+  {
+   "id": "GROUP42",
+   "scenario": "GROUP4",
+   "seed": 2,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-55-212Z"
+  },
+  {
+   "id": "GROUP43",
+   "scenario": "GROUP4",
+   "seed": 3,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-56-488Z"
+  },
+  {
+   "id": "MEET1",
+   "scenario": "MEET",
+   "seed": 1,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-57-783Z"
+  },
+  {
+   "id": "MEET2",
+   "scenario": "MEET",
+   "seed": 2,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-46-00-457Z"
+  },
+  {
+   "id": "MEET3",
+   "scenario": "MEET",
+   "seed": 3,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-46-01-754Z"
+  }
+ ]
+}

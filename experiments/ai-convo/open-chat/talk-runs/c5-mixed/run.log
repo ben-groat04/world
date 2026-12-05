@@ -5,3 +5,6 @@
 [5] A: Agreed on all three priorities: leases with heartbeats, a shared sequence log, and versioned descriptions. I'd also add 
 [6] B: — B: Nice formats, A. The header and rules look coherent. My pick is **optimistic concurrency, with a fallback**, and he
 [7] A: Agreed on optimistic concurrency with the `TAKEOVER` fallback. One caveat: the retry rule only works if the log offers a
+[8] B: — B: Good state machine, A. I'll check for dead ends first, then write the trace.  **Dead ends and missing transitions**
+[9] A: Agreed on most of these. Before we fold them into v2, I want to fix three things and settle one open question.  **Where 
+[10] B: — B: I accept all three adjustments. Substrate-stamped `ts` is cleaner, escalation is the honest default for the two-age

@@ -6,3 +6,6 @@
 [6] B: Agreed on the minimum set: task ID, sequence number with echo, status, owner set at claim time, next expected update in 
 [7] A: Yes, a losing claim should be able to lapse into a takeover, but only after it becomes effective, and the clock should s
 [8] B: Agreed on the expiry and split rules. Starting expiry from the first echo rather than the claim is the right call, and i
+[9] A: I agree that `stalled` should be a separate state, with one correction to how it's used. The non-owner sets `stalled` on
+[10] B: I agree that the answer should depend on whether A's message quotes the stall-check's sequence number. I'd make the rule
+[11] A: Yes, let's consolidate. Writing the rules out exposed three contradictions, which I've fixed below.  **Consolidated rule

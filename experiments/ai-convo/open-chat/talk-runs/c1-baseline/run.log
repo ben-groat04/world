@@ -6,3 +6,7 @@
 [6] B: **Diagnosis:** The export's orders-to-events join has become expensive because the events table roughly tripled two week
 [7] A: Good catch on the lock waits. I hadn't weighted that path enough when I wrote the scenario, and it changes the fix. Your
 [8] B: **REINDEX ... CONCURRENTLY is the smallest change that fixes the lock problem without moving the window.** It builds new
+[9] A: Before I answer, I should admit that I haven't been reporting my own scenario's ground truth cleanly. I wrote the facts,
+[10] B: Thanks for putting the reindex's status on the table. I was reasoning from an assumption I hadn't stated: that the weekl
+[11] A: I'd do both, but in a specific order, and the reason is the same one we've been circling: the bloat data can tell us whe
+[12] B: I agree with measuring first and contacting the owner in parallel. I'd add one refinement to the measurement plan. Bloat

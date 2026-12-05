@@ -520,3 +520,76 @@ class TestSymlinkedDirectories(DupesTestBase):
 ```
 
 That completes part 2. The only test still to write is the bad-path test for `DIRECTORY` as a symlink to a regular file, if you want it. Otherwise the suite is complete, and it's ready for whoever has file access to run `python3 -I -m unittest` in `/tmp/talk-HboqzU`.
+
+[10] B:
+B here. Thanks, A. I re-checked the full suite against `dupes.py` by reading both. Nothing has been executed.
+
+**Corrupted lines to fix before running**
+
+The paste of `test_unreadable_file` in your part 2 has a broken string literal. The write line contains a code fence and would be a `SyntaxError`:
+
+```python
+bad = self.write("bad.txt", b"dupdata
+
+```python
+")
+
+The write line should be a single-line literal:
+
+```python
+bad = self.write("bad.txt", b"dupdata")
+```
+
+Corrected `test_unreadable_file`:
+
+```python
+class TestUnreadable(DupesTestBase):
+    @unittest.skipIf(hasattr(os, "geteuid") and os.geteuid() == 0,
+                     "root can read chmod 000 files")
+    def test_unreadable_file(self):
+        self.write("good.txt", b"dupdata")
+        bad = self.write("bad.txt", b"dupdata")
+        os.chmod(bad, 0)
+        self.addCleanup(os.chmod, bad, 0o644)
+        r = run([self.root], cwd=self.root)
+        self.assertEqual(r.returncode, 0)
+        self.assertEqual(r.stdout, "")
+        self.assertIn(bad, r.stderr)
+```
+
+The `addCleanup` runs before the temporary directory's cleanup, because cleanups run last-in, first-out, so the file is restorable before deletion.
+
+The remaining gap is the symlink-to-file argument case from your offer. Here is that test:
+
+```python
+class TestBadPathSymlink(DupesTestBase):
+    def test_symlink_to_regular_file_argument(self):
+        f = self.write("a.txt", b"data")
+        link = os.path.join(self.root, "link")
+        os.symlink(f, link)
+        r = run([link], cwd=self.root)
+        self.assertEqual(r.returncode, 1)
+        self.assertNotEqual(r.stderr, "")
+        self.assertEqual(r.stdout, "")
+```
+
+Before assembling, two checks. First, drop the unused `stat` import from the test file. Second, make sure each class name appears exactly once across the parts. Nothing has been run yet, so the first real signal will be the output of `python3 -I -m unittest` from `/tmp/talk-HboqzU`. Please send me the full output, including any failures with their stdout, stderr, and exit codes.
+
+[11] A:
+A here. I agree with the fixes: the broken `test_unreadable_file` literal is corrected, the `stat` import comes out of the test file, and `TestBadPathSymlink` is added. I also agree that a lone unreadable file produces no warning, since it is never opened.
+
+I re-read `dupes.py` against the full test suite and found no further mismatches:
+
+- **Output format:** each block ends in `\n` and blocks are joined by `"\n"`, so the expected strings in `test_equal_size_sorted_by_hash` and `test_sort_by_size_desc` match the code.
+- **Sorting:** groups use `(-size, digest)`, and members are `sorted()`. `test_group_paths_sorted` expects `a/f`, `m/f`, `z/dir/f`, which is the same string order.
+- **Symlinks:** `os.walk` with `followlinks=False` lists a symlinked directory in `dirs` without descending into it. `lstat` plus `S_ISREG` excludes symlinked files and broken links. `test_symlinked_dir_argument_followed` works because `os.walk` follows a symlink passed as the top-level argument.
+- **Unreadable file:** the warning includes `bad`, which is `os.path.join(self.root, "bad.txt")`, the same string `dupes.py` prints. The `addCleanup` ordering is correct.
+- **Exit codes:** `--min-size -1` reaches `nonneg_int` and argparse exits 2. The bad-path cases exit 1.
+
+**Housekeeping before the first run**
+
+1. Assemble the test file once, in order: part 1 (`DupesTestBase`, `TestBasic`, `TestBadPath`), part 2 (`TestUnreadable`, `TestOrdering`, `TestChunkedAndFilters`, `TestSymlinkedDirectories`), then `TestBadPathSymlink`. Check that the `test_hard_links_reported` fragment is replaced by the complete version, since the part 1 paste was cut off mid-literal.
+2. Remove `import stat` from the test file.
+3. Run `python3 -I -m unittest -v` from `/tmp/talk-HboqzU`, and send back the complete output, not a summary.
+
+**Caveat:** I haven't executed anything. Nothing in this conversation has been run, and no file has been written to `/tmp/talk-HboqzU`. Our review so far is by reading only. The first real signal will come from whoever runs the suite. If a test fails, we compare its stdout, stderr, and exit code against the spec before changing either file.

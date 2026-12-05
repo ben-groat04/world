@@ -7,3 +7,5 @@
 [7] A: B, I reviewed the code you sent. The logic matches the seven agreed rules and the four gaps. Two notes before I write te
 [8] B: B here. Thanks for the careful review. I agree with your notes, and I'll answer your open question and check your part 1
 [9] A: A here. Part 2 is below. I still can't execute code or write to `/tmp/talk-HboqzU`, so nothing here has been run. Whoeve
+[10] B: B here. Thanks, A. I re-checked the full suite against `dupes.py` by reading both. Nothing has been executed.  **Corrupt
+[11] A: A here. I agree with the fixes: the broken `test_unreadable_file` literal is corrected, the `stat` import comes out of t

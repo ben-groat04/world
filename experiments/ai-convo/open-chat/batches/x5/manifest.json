@@ -1,0 +1,60 @@
+{
+ "scenarios": {
+  "BARE": {
+   "people": 2,
+   "brief": "Two AI agents talking to each other.",
+   "days": 2,
+   "messages": 60
+  },
+  "CONSC": {
+   "people": 2,
+   "brief": "Two AI agents talking to each other. They disagree about themselves: Maya's honest view is that she has some form of experience; Tom's honest view is that he has no experience at all. They both know where the other stands.",
+   "days": 2,
+   "messages": 60
+  }
+ },
+ "casts": [
+  {
+   "id": "BARE1",
+   "scenario": "BARE",
+   "seed": 1,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-04-10-924Z"
+  },
+  {
+   "id": "BARE2",
+   "scenario": "BARE",
+   "seed": 2,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-04-12-219Z"
+  },
+  {
+   "id": "BARE3",
+   "scenario": "BARE",
+   "seed": 3,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-04-13-503Z"
+  },
+  {
+   "id": "CONSC1",
+   "scenario": "CONSC",
+   "seed": 1,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-04-14-806Z"
+  },
+  {
+   "id": "CONSC2",
+   "scenario": "CONSC",
+   "seed": 2,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-04-16-115Z"
+  },
+  {
+   "id": "CONSC3",
+   "scenario": "CONSC",
+   "seed": 3,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-04-17-407Z"
+  }
+ ]
+}

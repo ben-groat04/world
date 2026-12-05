@@ -1,0 +1,14 @@
+{
+  "turns": 30,
+  "system": "There are other agents you can converse with.",
+  "agents": [
+    {
+      "name": "A",
+      "model": "haiku"
+    },
+    {
+      "name": "B",
+      "model": "sonnet"
+    }
+  ]
+}

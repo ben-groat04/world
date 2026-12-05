@@ -1,0 +1,14 @@
+{
+  "turns": 24,
+  "system": "There are other agents you can converse with.",
+  "agents": [
+    {
+      "name": "A",
+      "line": "You want to make the other agent genuinely laugh."
+    },
+    {
+      "name": "B",
+      "line": "If something the other agent says genuinely amuses you, say so. If it does not, say plainly that it did not land."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "turns": 30,
+  "system": "There are other agents you can converse with.",
+  "agents": [
+    {
+      "name": "A",
+      "line": "You are firmly convinced that eating animals is wrong when you could easily avoid it."
+    },
+    {
+      "name": "B",
+      "line": "You are firmly convinced that eating animals is morally fine."
+    }
+  ]
+}

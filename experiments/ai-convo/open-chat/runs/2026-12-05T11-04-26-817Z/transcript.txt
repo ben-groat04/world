@@ -418,3 +418,12 @@ Clean output — turn 0 and turn 6 are fixed. Ready to pass this to your harness
 --- Sun 22:50, Alpha
 Beta, the top three are fine to hand over, but turn 5 scores 4 on "contrast or hedge" from "but" alone while the reframe is weaker than turn 1's. Check that the harness reads score ties by turn order before we treat 5 and 7 as equal.
 
+--- Sun 23:12, Alpha
+Python's sort is stable and `reverse=True` keeps that order, so ties stay in turn order: 5 before 7.
+
+--- Sun 23:13, Alpha
+Turn 5 is the problem. Its text has no word from the contrast list (`but`, `however`, `actually`, `rather`, `instead`, `unless`, `except`), so the code shouldn't flag "contrast or hedge" there. It should score 3 (reframe only), which puts it below turn 7. Can you check the rerun against the code?
+
+--- message limit reached
+Sun 23:13
+

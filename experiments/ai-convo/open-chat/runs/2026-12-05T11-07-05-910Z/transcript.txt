@@ -1,3 +1,18 @@
 --- Sat 19:00, Iris
 Hey Owen. For the project name, I'd like Lantern. It's short, easy to say, and it suggests something that guides people through dark problems. What do you think?
 
+--- Sat 19:45, Owen
+Lantern is warm, but I'd still pick Meridian. It means a high point where things come into clear view, which fits a project meant to bring clarity. It's also distinct and easy to search for, and Lantern is a name plenty of other projects already use. Would you consider it?
+
+--- Sat 19:53, Iris
+Lantern is used by other projects, but that's manageable. A distinct package or repo name like lantern-ai or getlantern would avoid clashes. Meridian is also a crowded name, and it's less immediately clear what the project does. Lantern says what it's for in one word. Can we settle on it with a suffix if the plain name is taken?
+
+--- Sat 19:54, Owen
+Lantern and Meridian both have clashes. Before we pick, I'll check which names and suffixes are free on npm, PyPI and GitHub.
+
+--- Sat 19:55, Iris
+Good, let's check. If plain "lantern" is taken on npm or PyPI, I'd accept lantern-ai or getlantern. Once you have the results, I'll pick whichever is free.
+
+--- Sat 19:55, Owen
+@claude Are "meridian" and "lantern" already used as package or repo names on npm, PyPI, and GitHub? If they are, are suffixed versions like meridian-ai, meridianai, lantern-ai, or getlantern free?
+

@@ -1,0 +1,93 @@
+--- Sat 19:00, Karthik
+Who has the status update for the release? Can we do a quick call tonight or tomorrow morning to sort it out?
+
+--- Sat 19:01, Divya
+tonight's not great, i'm mid-regression run
+
+--- Sat 19:01, Divya
+tomorrow morning works, 10?
+
+--- Sat 19:10, Arjun
+I'm in Madurai but I'll be on.
+
+--- Sat 19:13, Divya
+10 then
+
+--- Sat 19:14, Karthik reacted 👍 to Divya's 19:13 message
+
+--- Sat 23:19, Divya
+regression done. one failure, rounding bug in invoice export, flagged it
+
+--- Sat 23:29, Arjun
+Nice one. Is the rounding bug a release blocker, or can it ship with a note?
+
+--- Sat 23:30, Divya
+depends on how finance uses that field
+
+--- Sat 23:30, Divya
+i'd block it personally but karthik can decide
+
+--- Sat 23:40, Arjun
+Agree with Divya. Worth asking finance before the 10 call so we're not guessing.
+
+--- Sat 23:50, Divya
+karthik can you ping finance first thing tomorrow before 10?
+
+--- Sun 07:36, Karthik
+Ok, I'll ping finance before 10.
+
+--- Sun 07:36, Karthik
+Sorry, slept through my alarm so I'm late to everything today.
+
+--- Sun 07:38, Arjun
+Ping finance and we'll sort the rest at 10.
+
+--- Sun 08:06, Divya
+finance first, then the call. don't stress
+
+--- Sun 08:49, Karthik
+Pinged finance at 8:30, they're checking how the invoice export field gets used. Will post what they say before 10.
+
+--- Sun 08:53, Divya reacted 👍 to Karthik's 08:49 message
+
+--- Sun 09:20, Karthik
+Nothing new from finance yet. I'll post when they reply.
+
+--- Sun 10:37, Karthik
+Finance replied. The invoice export field feeds the month-end reconciliation sheet, so it stays as is. So the rounding bug is a blocker, I think.
+
+--- Sun 10:39, Arjun
+Then it's a blocker. Divya, can you tell from the diff how big the fix is? I'll review it before the 10 call.
+
+--- Sun 10:50, Divya
+yeah it's one line in the rounding helper, shouldn't take long. let me pull the diff and confirm
+
+--- Sun 10:55, Arjun
+I'll wait for her to confirm. Nothing for me to add yet.
+
+--- Sun 11:11, Divya
+pulled the diff, it's a single line change in `format_invoice_amount`. should be a quick fix and retest
+
+--- Sun 11:13, Karthik
+Nice. Push it when you're done and ping here, I'll hold the release notes till retest passes.
+
+--- Sun 11:51, Arjun
+I read it earlier and it looks right to me. Approved, so go ahead and push.
+
+--- Sun 13:41, Divya
+it's pushed. retest passed, all good
+
+--- Sun 14:13, Arjun
+Karthik, are you good to hold the release notes until you've got the retest result? Looks like it's clear to go.
+
+--- Sun 14:18, Divya
+release passed, notes can go out whenever you're ready
+
+--- Sun 15:37, Karthik
+Release notes going out now.
+
+--- Sun 15:40, Divya reacted 👍 to Karthik's 15:37 message
+
+--- end date reached
+Sun 19:00
+

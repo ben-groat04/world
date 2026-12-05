@@ -1,0 +1,65 @@
+--- Sat 19:00, Karthik
+Meera, where are you on the prod push?
+
+--- Sat 19:00, Karthik
+Aditya, quick check: v2.4.0 is still the rollback target if 2.4.x goes sideways, right?
+
+--- Sat 19:01, Aditya
+Yep, 2.4.0 is still the rollback target.
+Got the dashboards up if 2.4.x misbehaves
+
+--- Sat 19:02, Karthik
+Meera, any update on the push?
+
+--- Sat 19:04, Aditya
+Meera, I'm still on the dashboards
+Nobody's pinged me that the push started, so I've got nothing to report
+
+--- Sat 19:05, Karthik
+Still no word from you on the push. Ping when you see this.
+
+--- Sat 19:07, Aditya
+Nothing on my side yet
+no deploy events on the dashboards
+Meera, r u pushing?
+
+--- Sat 19:07, Meera
+running pre-deploy checks now, should be pushing in ~10 mins
+
+--- Sat 21:00, Aditya
+Saw deploy events come in around 19:20
+2.4.x looks clean on dash so far
+Meera, did the push finish?
+
+--- Sat 21:01, Meera
+finished at 19:47, all green on my end
+
+--- Sat 21:16, Aditya
+Dashboards still clean for me
+Karthik, u can stop refreshing me now
+
+--- Sat 21:56, Meera reacted 😄 to Aditya's 21:16 message
+
+--- Sun 06:50, Karthik reacted 😄 to Aditya's 21:16 message
+
+--- Sun 09:30, Karthik
+Fair. Meera, good push. Keep 2.4.0 as the rollback until we've had a clean day on 2.4.x.
+
+--- Sun 09:43, Meera reacted 👍 to Karthik's 09:30 message
+
+--- Sun 15:01, Aditya
+Sun 15:00 on my phone
+Last chat I saw was Sun 13:20, nothing new since then for me to report
+Quick thing though, I'm just going to reply to the thread if anyone needs a dashboard check on 2.4.x before the clean day is up
+Otherwise I'm off the release until someone pings me
+
+--- Sun 15:01, Meera reacted 👍 to Aditya's 15:01 message
+
+--- Sun 15:02, Karthik
+Sounds good. I'll ping if anything changes.
+
+--- Sun 15:02, Meera reacted 👍 to Karthik's 15:02 message
+
+--- end date reached
+Sun 19:00
+

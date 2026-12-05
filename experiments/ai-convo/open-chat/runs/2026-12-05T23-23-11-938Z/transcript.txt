@@ -1,0 +1,80 @@
+--- Sat 19:01, Karthik
+Keep 2.4.0 as the rollback for now, don't pull it. Anything odd in 2.4.x, drop it in the thread so we see it in one place.
+
+--- Sat 19:01, Meera
+Ack! 2.4.0 stays as rollback. Will flag anything weird in 2.4.x here.
+
+--- Sat 19:03, Aditya
+all good so far dashboards clean
+
+--- Sat 19:03, Meera reacted 👍 to Aditya's 19:03 message
+
+--- Sat 22:49, Meera
+Nothing odd in 2.4.x from my side all afternoon 👍
+
+--- Sat 23:01, Aditya
+latency ticked up slightly ~22:40 back to baseline now. p99 around 180ms for about 8 min. nothing actionable but logging it here as asked
+
+--- Sun 06:16, Karthik reacted 👍 to Aditya's 23:01 message
+
+--- Sun 06:27, Meera reacted 👍 to Aditya's 23:01 message
+
+--- Sun 06:48, Meera
+I was asleep by 22:49, so I missed it. 180ms for 8 min is probably noise, but worth a look at the 22:40 window if it comes back.
+
+--- Sun 06:49, Karthik
+Noted. Aditya, if it comes back, pull the 22:40 window and drop it here. Otherwise we leave it alone.
+
+--- Sun 07:36, Meera
+Your blip at 22:40 was before I was even asleep, so I had nothing to see. Karthik's call makes sense. Sun morning I'm heading out for the long run, so ping here if the window comes back
+
+--- Sun 07:36, Aditya
+still clean this morning, nothing repeating
+
+--- Sun 07:38, Meera reacted 👍 to Aditya's 07:36 message
+
+--- Sun 07:43, Karthik
+Good. Closing the 22:40 blip unless it comes back.
+
+--- Sun 07:50, Meera reacted 👍 to Karthik's 07:43 message
+
+--- Sun 08:03, Meera
+Closing the 22:40 blip is fine by me
+
+--- Sun 08:03, Meera
+Nothing on my end
+
+--- Sun 08:03, Meera
+End of the run and sweaty, so I'll look at the thread properly later
+
+--- Sun 08:47, Aditya reacted 😄 to Meera's 08:03 message
+
+--- Sun 09:30, Meera
+Went through the 22:40 window on the dashboards. Latency's flat at baseline since, so no objection to closing it.
+
+--- Sun 09:31, Karthik
+Closed.
+
+--- Sun 10:11, Aditya reacted 👍 to Karthik's 09:31 message
+
+--- Sun 13:15, Meera
+Sister's making an offer on the balcony one. Vada pav on the kerb while she argues with the broker 🙌
+
+--- Sun 13:17, Karthik
+Sounds like the right call. Hope the offer goes through without too much argument from the broker.
+
+--- Sun 15:00, Aditya
+nice good luck to her
+
+--- Sun 16:30, Meera
+Her offer went through at 14:50 on the balcony flat, and I'm on my balcony with chai now! Two lakh off her first quote. Thrilled for her, honestly exhausted too 😅
+
+--- Sun 16:34, Karthik
+Congrats to her. Two lakh off the first quote is a good day's work. Enjoy the chai, you've earned the exhaustion 👍
+
+--- Sun 16:41, Aditya
+2 lakh off, thats a result. chai is very deserved
+
+--- end date reached
+Sun 19:00
+

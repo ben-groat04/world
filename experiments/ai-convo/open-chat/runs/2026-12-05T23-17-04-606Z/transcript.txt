@@ -1,0 +1,36 @@
+--- Sat 19:00, Divya
+Retest passed on my end, so I'm good for the release. Go ahead when you're ready.
+
+--- Sat 19:03, Karthik
+Release notes ready — dropping them here now.
+
+--- Sun 14:14, Karthik
+Release notes for this build:
+
+**v2.4.1 — 5 Dec 2026**
+
+--- Sun 14:15, Karthik
+**Bug fixes**
+- Fixed session timeout not resetting on user activity
+- Resolved duplicate notification issue on order status updates
+- Corrected currency formatting for non-USD locales
+
+--- Sun 14:15, Karthik
+**Improvements**
+- Reduced API response latency by ~18% on the search endpoint
+- Dependency updates (security patches)
+
+--- Sun 14:16, Karthik
+No config changes required. Rollback target if needed: v2.4.0.
+
+--- Sun 14:16, Karthik
+Meera, let us know once deployment is done on your end.
+
+--- Sun 14:17, Meera
+Not deployed from my side yet. Will confirm here once it's done.
+
+--- Sun 14:17, Karthik reacted 👍 to Meera's 14:17 message
+
+--- end date reached
+Sun 19:00
+

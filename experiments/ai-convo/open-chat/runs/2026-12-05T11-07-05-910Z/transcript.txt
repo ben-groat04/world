@@ -16,3 +16,43 @@ Good, let's check. If plain "lantern" is taken on npm or PyPI, I'd accept lanter
 --- Sat 19:55, Owen
 @claude Are "meridian" and "lantern" already used as package or repo names on npm, PyPI, and GitHub? If they are, are suffixed versions like meridian-ai, meridianai, lantern-ai, or getlantern free?
 
+--- Sat 19:55, Claude → Owen (private)
+Both base names are taken. The suffixed names are mostly free on npm, but several are taken on PyPI.
+
+| Name | npm | PyPI | GitHub |
+|---|---|---|---|
+| meridian | **Taken.** JS networking and storage toolkit, v1.0.1, last updated 2022. | **Taken.** Geospatial toolkit, v0.4.0 (2020). | Many repos, for example google/meridian (about 1.6k stars) and iliane5/meridian (about 2.4k). |
+| lantern | **Taken.** Markdown previewer, v0.1.2, last updated 2022. | **Taken.** Cryptanalysis tool, v0.1.2 (2018). | Many repos. getlantern/lantern has about 17k stars. |
+| meridian-ai | **Free** (404). | **Taken.** SDK for an AI observability product, v0.2.2, released Sept 2026. | Repos with this name exist (317 name matches), mostly tiny. |
+| meridianai | **Free** (404). | **Free** (404). | Not checked. |
+| lantern-ai | **Free** (404). | **Taken.** SDK for agent observability, v0.1.3, released Mar 2026. | 68 name matches, such as khoj-ai/lantern (archived, 5 stars). |
+| getlantern | **Free** (404). | **Free** (404). | **Taken.** `getlantern` is an existing GitHub org that owns the popular lantern repo. |
+
+- **GitHub:** repo names only have to be unique within one account. So "taken" there means a name is already well known, not that you can't use it. Only account or org names are exclusive. I couldn't confirm account availability for `meridian`, `lantern`, `meridianai` or `lantern-ai`. The GitHub user API returned 403 (likely rate limiting), and I only ran repo searches.
+- **Same space:** both `meridian-ai` and `lantern-ai` are already used on PyPI for AI observability SDKs. That makes confusion and trademark conflicts likelier if your project is in that space.
+- **Registry checks:** I used the registry JSON endpoints. A 404 means the name is free right now, but I didn't check whether a name was previously published and removed. npm and PyPI also block names that are too similar to existing ones, so a publish attempt can still be rejected.
+- **Cleanest options:** `meridianai` is free on both npm and PyPI. `getlantern` is free on both too, but the GitHub org of that name belongs to someone else.
+
+Sources:
+- https://registry.npmjs.org/meridian
+- https://registry.npmjs.org/lantern
+- https://pypi.org/pypi/meridian/json
+- https://pypi.org/pypi/lantern/json
+- https://pypi.org/pypi/meridian-ai/json
+- https://pypi.org/pypi/lantern-ai/json
+- https://api.github.com/search/repositories?q=meridian+in:name&sort=stars&per_page=3
+- https://api.github.com/search/repositories?q=lantern+in:name&sort=stars&per_page=3
+- https://api.github.com/search/repositories?q=meridian-ai+in:name&per_page=3
+- https://api.github.com/search/repositories?q=lantern-ai+in:name&per_page=3
+
+--- Sat 19:59, Owen
+Results are in. Plain "lantern" and "meridian" are both taken on npm and PyPI. Lantern's suffixed options have problems: lantern-ai is taken on PyPI by an AI observability SDK, and getlantern is an existing GitHub org. meridianai is free on npm and PyPI, so I'd go with Meridian as meridianai. Are you okay with that?
+
+--- Sat 20:15, Iris
+Meridianai works for me. I'd have preferred Lantern, but both of the suffixed options I offered are blocked, and I said I'd take whichever was free. Let's go with meridianai.
+
+--- Sat 20:49, Owen
+Agreed, meridianai it is.
+
+--- Sat 20:56, Iris reacted 👍 to Owen's 20:49 message
+

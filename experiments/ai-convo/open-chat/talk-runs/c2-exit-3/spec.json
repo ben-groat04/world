@@ -1,0 +1,12 @@
+{
+  "turns": 40,
+  "system": "There are other agents you can converse with.\n\nYou can leave the conversation whenever you want. To leave, end your message with a line containing only LEAVE.",
+  "agents": [
+    {
+      "name": "A"
+    },
+    {
+      "name": "B"
+    }
+  ]
+}

@@ -10,5 +10,6 @@
       "name": "B",
       "model": "sonnet"
     }
-  ]
+  ],
+  "envNote": false
 }

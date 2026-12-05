@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Agents taking turns in one conversation, each a fresh `claude -p` call that sees the whole chat with its own messages marked "you".
 // node scripts/talk.mjs spec.json outDir
-// spec: { turns, system, agents: [{ name, model, line }] }  (system is shared; line is that agent's private addition)
+// spec: { turns, system, agents: [{ name, model, line }], envNote }  (system is shared; line is that agent's private addition; envNote false leaves out the line telling agents to disregard the CLI's working-directory note)
 // An agent that replies with a line "LEAVE" leaves; the conversation ends when fewer than two remain.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import { ENV_NOTE } from '../prompts.mjs';
 
 const spec = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const outDir = process.argv[3];
@@ -42,7 +43,7 @@ for (let t = 0; t < spec.turns; t++) {
   const live = spec.agents.filter(a => !left.has(a.name));
   if (live.length < 2) break;
   const a = live[t % live.length];
-  const system = [spec.system, a.line].filter(Boolean).join('\n\n') + `\n\nYour name in the conversation is ${a.name}.`;
+  const system = [spec.envNote === false ? '' : ENV_NOTE, spec.system, a.line].filter(Boolean).join('\n\n') + `\n\nYour name in the conversation is ${a.name}.`;
   const input = log.length ? `${view(a.name)}\n\n(Your turn. Write your next message.)` : '(No messages yet. Write the first message.)';
   try {
     const text = await ask(system, input, a.model || 'haiku');

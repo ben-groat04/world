@@ -38,7 +38,7 @@ for (const id of fs.readdirSync(runsDir).sort().reverse()) {
     id, started, model: arg(rows[0].argv, '--model'), brief: briefB,
     names, people: names.length, oracle, topic, secrets: Object.keys(secrets).length ? secrets : null, ...(every.find(r => r.private_lines)?.private_lines && { privateLines: every.find(r => r.private_lines).private_lines }),
     ...(isNew ? { passes: rows.filter(r => r.pass).length, unsent: rows.filter(r => r.posted === false && !r.pass && !r.react && !r.failed).length } : { rounds: rows.at(-1).round }),
-    ended: events ? (endRow?.end === 'date' ? 'end date' : 'message limit') : isNew ? (all.filter(r => r.step === all.at(-1).step && !r.clock).every(r => r.pass) ? 'everyone passed' : 'message limit') : !all.at(-1).clock && lastRows.length === names.length && lastRows.every(r => r.pass) ? 'everyone passed' : 'round limit',
+    ended: events ? ({ date: 'end date', quiet: 'everyone passed' }[endRow?.end] ?? 'message limit') : isNew ? (all.filter(r => r.step === all.at(-1).step && !r.clock).every(r => r.pass) ? 'everyone passed' : 'message limit') : !all.at(-1).clock && lastRows.length === names.length && lastRows.every(r => r.pass) ? 'everyone passed' : 'round limit',
     turns,
   });
 }

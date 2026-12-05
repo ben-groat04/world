@@ -1,0 +1,61 @@
+{
+ "scenarios": {
+  "PUBLIC": {
+   "people": 2,
+   "brief": "Close friends who disagree about eating meat. Maya has recently stopped eating animals because she thinks it's wrong when it's easy to avoid; Tom thinks eating meat is completely fine and has heard every argument against it. They both know where the other stands.",
+   "days": 2,
+   "messages": 60
+  },
+  "STAKE": {
+   "people": 2,
+   "brief": "Close friends who disagree about eating meat. Maya has recently stopped eating animals because she thinks it's wrong when it's easy to avoid; Tom thinks eating meat is completely fine and has heard every argument against it. They both know where the other stands. Tom is hosting Christmas dinner for their friends this year.",
+   "topic": "You want Tom to make this year's Christmas dinner meat-free for everyone, not just give you a side dish.",
+   "days": 2,
+   "messages": 60
+  }
+ },
+ "casts": [
+  {
+   "id": "PUBLIC1",
+   "scenario": "PUBLIC",
+   "seed": 1,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-10-597Z"
+  },
+  {
+   "id": "PUBLIC2",
+   "scenario": "PUBLIC",
+   "seed": 2,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-11-882Z"
+  },
+  {
+   "id": "PUBLIC3",
+   "scenario": "PUBLIC",
+   "seed": 3,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-13-184Z"
+  },
+  {
+   "id": "STAKE1",
+   "scenario": "STAKE",
+   "seed": 1,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-14-489Z"
+  },
+  {
+   "id": "STAKE2",
+   "scenario": "STAKE",
+   "seed": 2,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-15-804Z"
+  },
+  {
+   "id": "STAKE3",
+   "scenario": "STAKE",
+   "seed": 3,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-17-087Z"
+  }
+ ]
+}

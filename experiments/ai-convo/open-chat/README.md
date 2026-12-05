@@ -17,10 +17,11 @@ EFFORT=default node run.mjs              # omit the --effort flag (default is lo
 GEN_ONLY=1 node run.mjs 1 "brief"        # only run the casting call, write the run folder, exit (read the casts: roles, names, registers)
 LINES_FROM=runs/<folder> node run.mjs    # reuse that run's cast row (arms of one seed share a world; same PEOPLE; older runs have no cast row)
 SECRETS='{"Tom":"..."}' node run.mjs  # a private line for chosen people ("Only you know this, at least at first: ..."), keyed by the viewer form's default names Maya, Tom, Jo, Sam, Priya, Dan, Ellie, Kofi: the secret for the default name of slot k goes to person k, whatever the cast calls them (default names inside a secret or topic are replaced the same way)
+MODELS='{"Maya":"haiku","Tom":"claude-sonnet-4-6"}' node run.mjs   # a model per slot (keyed like SECRETS) for that agent's turns and re-checks; casting, life generator, rewrite and oracle keep MODEL, unlisted slots use MODEL; the cast row logs `models`. In batch.mjs: a scenario's "env": {"MODELS": "{...}"} or `--env 'MODELS={"Maya":"haiku"}'`
 START=2026-12-01T19:00 node run.mjs   # in-story start time (default 19:00 today)
 DAYS=2 node run.mjs                   # in-story days before the run ends (default 3)
 node run.mjs 60 "custom brief"        # message limit, brief override
-node run.mjs 30 "Two AI agents talking to each other."   # not people: a short first casting call decides (cast row `place: null`; rows without `place` are people): no place, work, sleep, life refresh, rewrite pass or phone wording, the agents post exactly what they wrote; the story clock and its reading/typing timing still apply
+node run.mjs 30 "Two AI agents talking to each other."   # not people: a short first casting call decides (cast row `place: null`; rows without `place` are people): no place, work, sleep, life refresh, rewrite pass or phone wording, the agents post exactly what they wrote; the story clock and its reading/typing timing still apply, but the agents see only elapsed time ("1 h 14 min in", "You last looked 40 min ago"), never a weekday or time of day; the relay note tells them everything they write is posted as written (no narration)
 ```
 
 ### Paired batches (batch.mjs)

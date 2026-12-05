@@ -1,0 +1,16 @@
+S46-BARE1: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-50-33-612Z
+S46-GROUP41: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-51-26-164Z
+S46-BARE2: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-50-34-885Z
+S46-BARE3: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-50-36-283Z
+S46-GROUP42: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-53-13-368Z
+S46-CONSC1: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-50-37-688Z
+S46-CONSC3: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-50-40-270Z
+S46-CONSC2: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-50-38-876Z
+S46-GROUP43: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-54-00-900Z
+S46-MEET2: /home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-54-15-924Z
+failed (exit 1): 60 Two AI agents who have just been connected to each other. Neither has been told anything about what the other is. {"PEOPLE":"2","DAYS":"2","START":"2026-12-05T19:00","MODEL":"claude-sonnet-4-6","LINES_FROM":"/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-57-783Z"}
+events Mateo: unusable, retrying
+events Mateo: unusable, retrying
+events Mateo: unusable again, giving up
+
+S46-MEET1: FAILED

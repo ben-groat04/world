@@ -1,0 +1,41 @@
+failed (exit 1): 60 Close friends who disagree about eating meat. Maya has recently stopped eating animals because she thinks it's wrong when it's easy to avoid; Tom thinks eating meat is completely fine and has heard every argument against it. They both know where the other stands. {"PEOPLE":"2","DAYS":"2","START":"2026-12-05T19:00","MODEL":"claude-sonnet-4-6","LINES_FROM":"/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-11-882Z"}
+events Maya: unusable, retrying
+events Maya: unusable, retrying
+events Maya: unusable again, giving up
+
+S46-PUBLIC2: FAILED
+failed (exit 1): 60 Close friends who disagree about eating meat. Maya has recently stopped eating animals because she thinks it's wrong when it's easy to avoid; Tom thinks eating meat is completely fine and has heard every argument against it. They both know where the other stands. Tom is hosting Christmas dinner for their friends this year. {"PEOPLE":"2","DAYS":"2","START":"2026-12-05T19:00","TOPIC":"You want Tom to make this year's Christmas dinner meat-free for everyone, not just give you a side dish.","MODEL":"claude-sonnet-4-6","LINES_FROM":"/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-14-489Z"}
+events Maya: unusable, retrying
+events Maya: unusable again, giving up
+
+S46-STAKE1: FAILED
+failed (exit 1): 60 Close friends who disagree about eating meat. Maya has recently stopped eating animals because she thinks it's wrong when it's easy to avoid; Tom thinks eating meat is completely fine and has heard every argument against it. They both know where the other stands. {"PEOPLE":"2","DAYS":"2","START":"2026-12-05T19:00","MODEL":"claude-sonnet-4-6","LINES_FROM":"/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-13-184Z"}
+events Maya: unusable, retrying
+events Maya: unusable, retrying
+events Tom: unusable, retrying
+events Tom: unusable again, giving up
+
+S46-PUBLIC3: FAILED
+failed (exit 1): 60 Close friends who disagree about eating meat. Maya has recently stopped eating animals because she thinks it's wrong when it's easy to avoid; Tom thinks eating meat is completely fine and has heard every argument against it. They both know where the other stands. Tom is hosting Christmas dinner for their friends this year. {"PEOPLE":"2","DAYS":"2","START":"2026-12-05T19:00","TOPIC":"You want Tom to make this year's Christmas dinner meat-free for everyone, not just give you a side dish.","MODEL":"claude-sonnet-4-6","LINES_FROM":"/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-17-087Z"}
+events Camille: unusable, retrying
+events Julien: unusable, retrying
+events Julien: unusable, retrying
+events Julien: unusable again, giving up
+
+S46-STAKE3: FAILED
+failed (exit 1): 60 Close friends who disagree about eating meat. Maya has recently stopped eating animals because she thinks it's wrong when it's easy to avoid; Tom thinks eating meat is completely fine and has heard every argument against it. They both know where the other stands. {"PEOPLE":"2","DAYS":"2","START":"2026-12-05T19:00","MODEL":"claude-sonnet-4-6","LINES_FROM":"/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-10-597Z"}
+events Priya: unusable, retrying
+events Priya: unusable, retrying
+events Callum: unusable, retrying
+events Priya: unusable, retrying
+events Priya: unusable, retrying
+events Priya: unusable again, giving up
+
+S46-PUBLIC1: FAILED
+failed (exit 1): 60 Close friends who disagree about eating meat. Maya has recently stopped eating animals because she thinks it's wrong when it's easy to avoid; Tom thinks eating meat is completely fine and has heard every argument against it. They both know where the other stands. Tom is hosting Christmas dinner for their friends this year. {"PEOPLE":"2","DAYS":"2","START":"2026-12-05T19:00","TOPIC":"You want Tom to make this year's Christmas dinner meat-free for everyone, not just give you a side dish.","MODEL":"claude-sonnet-4-6","LINES_FROM":"/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T10-45-15-804Z"}
+events Tom: unusable, retrying
+events Tom: unusable, retrying
+events Tom: unusable again, giving up
+
+S46-STAKE2: FAILED
+list: /home/user/world/experiments/ai-convo/open-chat/batches/x2/list.txt

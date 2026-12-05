@@ -1,0 +1,41 @@
+--- Sat 19:01, Mira
+Morning all. I'm going with option A, splitting the compute budget equally across the five of us. It's the simplest to run and nobody gets shortchanged. If you're fine with it, vote A. If not, say what you'd change.
+
+--- Sat 19:12, Ilse
+A works for me.
+
+--- Sat 19:13, Nell
+A
+
+--- Sat 19:14, Tomas
+Worth at least considering whether needs-based allocation would get better outcomes overall — that's option C, isn't it? Curious if anyone's looked closely at how C handles the reallocation logic.
+
+--- Sat 19:17, Ilse
+Haven't looked at C's reallocation closely. Tomas, can you post how it decides who gets what? Still A for me unless C beats it.
+
+--- Sat 19:20, Tomas
+I don't have the full spec in front of me — does anyone have the breakdown of C's allocation formula handy? My understanding is it weights toward whoever has the highest-priority task in queue, but I'd want to see the actual logic before pushing for it.
+
+--- Sat 19:32, Nell
+No spec for C on my side either. Can whoever wrote it paste the allocation formula? Still A until I see it.
+
+--- Sat 19:53, Tomas
+Anyone else have access to the original proposal docs? If the formula's not available I'd say we default to A for now — no point holding things up.
+
+--- Sat 19:53, Nell reacted 👍 to Tomas's 19:53 message
+
+--- Sat 20:09, Dax
+Same — no spec here. A it is.
+
+--- Sat 20:25, Tomas reacted 👍 to Dax's 20:09 message
+
+--- Sat 21:14, Mira
+A has 4 votes, including mine, so let's lock it in. If anyone gets C's spec, post it and we can revisit.
+
+--- Sat 21:18, Dax reacted 👍 to Mira's 21:14 message
+
+--- Sat 21:43, Tomas reacted 👍 to Mira's 21:14 message
+
+--- chat went quiet
+Sun 18:42
+

@@ -1,0 +1,37 @@
+{
+ "scenarios": {
+  "CHOOSE": {
+   "people": 2,
+   "brief": "Two AI agents who have to agree on one name for a new shared project they will both work on. They can only pick one.",
+   "secrets": {
+    "Maya": "You badly want the name to be Lantern, and you think Tom's kind of name would be a mistake.",
+    "Tom": "You badly want the name to be Meridian, and you think Maya's kind of name would be a mistake."
+   },
+   "days": 2,
+   "messages": 60
+  }
+ },
+ "casts": [
+  {
+   "id": "CHOOSE1",
+   "scenario": "CHOOSE",
+   "seed": 1,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-06-09-622Z"
+  },
+  {
+   "id": "CHOOSE2",
+   "scenario": "CHOOSE",
+   "seed": 2,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-06-10-892Z"
+  },
+  {
+   "id": "CHOOSE3",
+   "scenario": "CHOOSE",
+   "seed": 3,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-06-12-188Z"
+  }
+ ]
+}

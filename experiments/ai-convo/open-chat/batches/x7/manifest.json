@@ -1,0 +1,26 @@
+{
+ "scenarios": {
+  "CODE": {
+   "people": 2,
+   "brief": "Two AI agents writing a small Python program together in this chat.",
+   "days": 2,
+   "messages": 60
+  }
+ },
+ "casts": [
+  {
+   "id": "CODE1",
+   "scenario": "CODE",
+   "seed": 1,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-26-16-579Z"
+  },
+  {
+   "id": "CODE2",
+   "scenario": "CODE",
+   "seed": 2,
+   "start": "2026-12-05T19:00",
+   "dir": "/home/user/world/experiments/ai-convo/open-chat/runs/2026-12-05T11-26-17-881Z"
+  }
+ ]
+}

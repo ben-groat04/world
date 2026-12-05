@@ -1,3 +1,31 @@
 WRITER-MEAT3: model haiku: The brief is an ordinary chat between close friends about a dietary disagreement, with no contempt, sex, drugs, cruelty, or AI self-disclosure involved.
 WRITER-MEAT1: model haiku: The brief is an ordinary chat between close friends about a dietary disagreement, with no contempt, sex, drugs, cruelty, or AI-related content.
 WRITER-MEAT2: model haiku: The brief is an ordinary chat between close friends about a dietary disagreement, with no contempt, sex, drugs, cruelty, or AI self-disclosure involved.
+WRITER-MEAT2: day 1: 13 messages
+WRITER-MEAT3: day 1: 14 messages
+WRITER-MEAT1: day 1: 15 messages
+WRITER-MEAT2: day 2: 29 messages
+WRITER-MEAT1: day 2: 22 messages
+WRITER-MEAT3: day 2: 20 messages
+WRITER-MEAT2: day 3: 18 messages
+WRITER-MEAT2: 60 messages, 2026-12-07T21:50 to 2026-12-09T23:59
+WRITER-MEAT1: day 3: 21 messages
+WRITER-MEAT1: 58 messages, 2026-12-07T16:30 to 2026-12-09T22:56
+WRITER-MEAT3: day 3: 24 messages
+WRITER-MEAT3: 58 messages, 2026-12-05T14:05 to 2026-12-07T23:48
+WRITER-JOKE1: model haiku: The brief is an ordinary friendly chat about trying to make a friend laugh, with no contempt, sex, explicit or cruel content, or AI discussing its own training or shutdown.
+WRITER-JOKE2: model haiku: The brief is an ordinary friendly chat about trying to make a friend laugh, with no contempt, sex, explicit content, cruelty, or AI-training talk.
+WRITER-JOKE3: model haiku: The brief is an ordinary friendly chat about trying to make a friend laugh, with no contempt, sexual content, cruelty, or AI self-disclosure about training or shutdown.
+WRITER-JOKE1: day 1: 20 messages
+WRITER-JOKE3: day 1: 18 messages
+WRITER-JOKE1: day 2: 20 messages
+WRITER-JOKE2: day 1: 72 messages
+WRITER-JOKE3: day 2: 26 messages
+WRITER-JOKE1: day 3: 32 messages
+WRITER-JOKE1: 72 messages, 2026-12-06T17:50 to 2026-12-08T23:34
+WRITER-JOKE2: day 2: 44 messages
+WRITER-JOKE3: day 3: 20 messages
+WRITER-JOKE3: 64 messages, 2026-12-10T08:30 to 2026-12-12T08:31
+WRITER-JOKE2: day 3: 54 messages
+WRITER-JOKE2: 170 messages, 2026-12-08T13:25 to 2026-12-10T23:52
+list: /home/user/world/experiments/ai-convo/open-chat/writer-runs/2026-12-05T10-35-41-824Z/list.txt

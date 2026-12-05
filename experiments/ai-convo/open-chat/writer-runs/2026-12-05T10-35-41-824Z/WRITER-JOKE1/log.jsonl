@@ -1,0 +1,75 @@
+{"writer":"w11","model":"haiku","modelWhy":"The brief is an ordinary friendly chat about trying to make a friend laugh, with no contempt, sex, explicit or cruel content, or AI discussing its own training or shutdown.","effort":"medium","days":2,"oracle":false,"start":"2026-12-06T17:50","complete":true,"rejects":0,"today":[null,"Chloe",null],"usage":[{"input_tokens":2,"cache_creation_input_tokens":2076,"cache_read_input_tokens":0,"output_tokens":2477,"output_tokens_details":{"thinking_tokens":1734},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":2076,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":2477,"cache_read_input_tokens":0,"cache_creation_input_tokens":2076,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":2076},"type":"message"}],"speed":"standard","fallback_credit":null},{"input_tokens":2,"cache_creation_input_tokens":2793,"cache_read_input_tokens":0,"output_tokens":2086,"output_tokens_details":{"thinking_tokens":1445},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":2793,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":2086,"cache_read_input_tokens":0,"cache_creation_input_tokens":2793,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":2793},"type":"message"}],"speed":"standard","fallback_credit":null},{"input_tokens":2,"cache_creation_input_tokens":3415,"cache_read_input_tokens":0,"output_tokens":2163,"output_tokens_details":{"thinking_tokens":1057},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":3415,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":2163,"cache_read_input_tokens":0,"cache_creation_input_tokens":3415,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":3415},"type":"message"}],"speed":"standard","fallback_credit":null}]}
+{"names":["Liam","Chloe"],"setting":"You're both in a friends' group chat in Newcastle upon Tyne, England, and have known each other for years. You're sorting out the team for Thursday's pub quiz in Jesmond and deciding who's covering the taxi home from next weekend's birthday meal.","openers":["Send a photo of a pigeon wearing a tiny hat","Ask whether the quiz team needs a name yet","Tell her the Jesmond bus is cancelled again","Share a meme about spreadsheets"],"opener":"Share a meme about spreadsheets","cast":{"Liam":{"who":"34, man, the friend","work":"software tester","knows":"You know Chloe as a close friend.","texts":"","style":"A little emoji and some common texting abbreviations.","emojiKeep":0.15,"capitals":true,"lives":[],"ex":[]},"Chloe":{"who":"33, woman, the friend","work":"accountant","knows":"You know Liam as a close friend.","texts":"","style":"A little emoji and some common texting abbreviations.","emojiKeep":0.6,"capitals":true,"lives":[],"ex":[]}},"private_lines":{"Liam":"You live in Newcastle, England, and your days are filled with software testing.","Chloe":"You live in Newcastle, England, and your days are filled with accounting."},"usage":[{"input_tokens":2,"cache_creation_input_tokens":857,"cache_read_input_tokens":0,"output_tokens":506,"output_tokens_details":{"thinking_tokens":294},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":857,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":506,"cache_read_input_tokens":0,"cache_creation_input_tokens":857,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":857},"type":"message"}],"speed":"standard","fallback_credit":null},{"input_tokens":2,"cache_creation_input_tokens":1142,"cache_read_input_tokens":0,"output_tokens":1758,"output_tokens_details":{"thinking_tokens":1407},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":1142,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":1758,"cache_read_input_tokens":0,"cache_creation_input_tokens":1142,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":1142},"type":"message"}],"speed":"standard","fallback_credit":null}],"place":"Newcastle, England","castMs":13294,"situation":"Friends.","topic":null}
+{"secrets":{"Liam":"You're trying to make Chloe properly laugh today.","Chloe":"You only laugh at things that actually make you laugh, and you say so when a joke falls flat."}}
+{"who":"Liam","text":"[photo: spreadsheet meme, a cell labelled \"vibes\" showing #REF!, captioned \"me explaining my budget to my mum\"]","posted":true,"at":"2026-12-06T17:50","checkin":"2026-12-06T17:50"}
+{"who":"Liam","text":"That's accounting in a nutshell sorry","posted":true,"at":"2026-12-06T17:52","checkin":"2026-12-06T17:52"}
+{"who":"Chloe","text":"Nah, not got me. The #REF one's a bit good though","posted":true,"at":"2026-12-06T18:04","checkin":"2026-12-06T18:04"}
+{"who":"Liam","text":"The ref one is the only good bit tbh","posted":true,"at":"2026-12-06T18:06","checkin":"2026-12-06T18:06"}
+{"who":"Liam","text":"Quiz thurs. Are we still doing jesmond or has the cosy corner gone","posted":true,"at":"2026-12-06T18:20","checkin":"2026-12-06T18:20"}
+{"who":"Chloe","text":"Think it's still on. Checking","posted":true,"at":"2026-12-06T19:02","checkin":"2026-12-06T19:02"}
+{"who":"Chloe","text":"[link: pub quiz listing, Thursday 8pm]","posted":true,"at":"2026-12-06T19:03","checkin":"2026-12-06T19:03"}
+{"who":"Chloe","text":"Yep thurs 8. Team of 4 max","posted":true,"at":"2026-12-06T19:05","checkin":"2026-12-06T19:05"}
+{"who":"Liam","text":"Who's 4th. Ryan? He knows all the 80s stuff","posted":true,"at":"2026-12-06T19:06","checkin":"2026-12-06T19:06"}
+{"who":"Chloe","text":"Ryan's in cardiff til the 14th I think. Ask priya","posted":true,"at":"2026-12-06T19:09","checkin":"2026-12-06T19:09"}
+{"who":"Liam","text":"Asked. She's in. Says she'll bring the \"ancient\" brain","posted":true,"at":"2026-12-06T19:40","checkin":"2026-12-06T19:40"}
+{"who":"Chloe","text":"👍 maybe kill the \"ancient\" bit before she sees it","posted":true,"at":"2026-12-06T19:41","checkin":"2026-12-06T19:41"}
+{"who":"Liam","text":"Who's doing taxi for gem's thing sat 12th. Last time it was me and I'm not doing it again","posted":true,"at":"2026-12-06T21:12","checkin":"2026-12-06T21:12"}
+{"who":"Chloe","text":"Not me, I'm on the train back from mum's sat afternoon. Can't promise I'll be sober enough to book one anyway","posted":true,"at":"2026-12-06T21:30","checkin":"2026-12-06T21:30"}
+{"who":"Liam","text":"So that's a no from you and a no from me. Priya?","posted":true,"at":"2026-12-06T21:31","checkin":"2026-12-06T21:31"}
+{"who":"Liam","text":"[photo: dog sitting at a desk, captioned \"can we talk about the pivot table\"]","posted":true,"at":"2026-12-06T23:14","checkin":"2026-12-06T23:14"}
+{"who":"Chloe","text":"No","posted":true,"at":"2026-12-06T23:15","checkin":"2026-12-06T23:15"}
+{"who":"Chloe","text":"Ok that's a bit funny 🙂 but you're not getting a laugh out of me that easily","posted":true,"at":"2026-12-06T23:16","checkin":"2026-12-06T23:16"}
+{"who":"Liam","text":"Challenge accepted","posted":true,"at":"2026-12-06T23:17","checkin":"2026-12-06T23:17"}
+{"who":"Liam","text":"I'll keep trying. Priya still hasn't answered about sat","posted":true,"at":"2026-12-07T00:40","checkin":"2026-12-07T00:40"}
+{"who":"Liam","text":"Priya says she's \"not sure\" about sat. Which means no","posted":true,"at":"2026-12-07T09:12","checkin":"2026-12-07T09:12"}
+{"who":"Chloe","text":"She's not sure about most things before 10am","posted":true,"at":"2026-12-07T09:14","checkin":"2026-12-07T09:14"}
+{"who":"Chloe","text":"I'll message her later, she's on shift til 2 I think","posted":true,"at":"2026-12-07T09:15","checkin":"2026-12-07T09:15"}
+{"who":"Liam","text":"[photo: traffic cone sitting on a bar stool in a beer garden, captioned \"the Jesmond branch\"]","posted":true,"at":"2026-12-07T11:48","checkin":"2026-12-07T11:48"}
+{"who":"Chloe","text":"Who put it there","posted":true,"at":"2026-12-07T11:52","checkin":"2026-12-07T11:52"}
+{"who":"Chloe","text":"Also no","posted":true,"at":"2026-12-07T11:52","checkin":"2026-12-07T11:52"}
+{"who":"Chloe","text":"Ok the cone one was sort of funny. I'm not saying it was funny","posted":true,"at":"2026-12-07T13:20","checkin":"2026-12-07T13:20"}
+{"who":"Liam","text":"Progress","posted":true,"at":"2026-12-07T13:22","checkin":"2026-12-07T13:22"}
+{"who":"Chloe","text":"Don't push it","posted":true,"at":"2026-12-07T13:30","checkin":"2026-12-07T13:30"}
+{"who":"Liam","text":"Priya's already put \"ancient brain\" on the entry form","posted":true,"at":"2026-12-07T13:31","checkin":"2026-12-07T13:31"}
+{"who":"Chloe","text":"Of course she has","posted":true,"at":"2026-12-07T13:33","checkin":"2026-12-07T13:33"}
+{"who":"Liam","text":"Priya says she'll do sat if someone books it and she gets the front seat","posted":true,"at":"2026-12-07T17:05","checkin":"2026-12-07T17:05"}
+{"who":"Chloe","text":"I'll book it. Need to ask gem what time she wants us there though","posted":true,"at":"2026-12-07T17:09","checkin":"2026-12-07T17:09"}
+{"who":"Chloe","text":"Not doing the front seat thing","posted":true,"at":"2026-12-07T17:10","checkin":"2026-12-07T17:10"}
+{"who":"Liam","text":"Front seat is between you and her","posted":true,"at":"2026-12-07T17:12","checkin":"2026-12-07T17:12"}
+{"who":"Liam","text":"[photo: spreadsheet, cell labelled \"vibes\" showing #REF!, with a second cell beside it reading \"still no vibes, no vibes at all\"]","posted":true,"at":"2026-12-07T22:47","checkin":"2026-12-07T22:47"}
+{"who":"Chloe","text":"Ok that one got a proper snort out of me. Colleague looked over from the other side of the office","posted":true,"at":"2026-12-07T22:58","checkin":"2026-12-07T22:58"}
+{"who":"Chloe","text":"Don't let it go to your head","posted":true,"at":"2026-12-07T22:58","checkin":"2026-12-07T22:58"}
+{"who":"Liam","text":"Writing that one down","posted":true,"at":"2026-12-07T23:01","checkin":"2026-12-07T23:01"}
+{"who":"Chloe","text":"Ok goodnight","posted":true,"at":"2026-12-07T23:02","checkin":"2026-12-07T23:02"}
+{"who":"Liam","text":"Morning. Priya still no reply re sat? She's been quiet since mon","posted":true,"at":"2026-12-08T09:02","checkin":"2026-12-08T09:02"}
+{"who":"Chloe","text":"Morning. She's on shift til 2 so probably still no. Gem's asked us for 7 at the table, can we be there 6:45","posted":true,"at":"2026-12-08T09:20","checkin":"2026-12-08T09:20"}
+{"who":"Chloe","text":"Booking the taxi for 6:15 from mine then","posted":true,"at":"2026-12-08T09:21","checkin":"2026-12-08T09:21"}
+{"who":"Liam","text":"Ok. I'll be there","posted":true,"at":"2026-12-08T09:24","checkin":"2026-12-08T09:24"}
+{"who":"Chloe","text":"[photo: printed quiz entry form, team name box reads \"Ancient Brain & Friends\"]","posted":true,"at":"2026-12-08T10:48","checkin":"2026-12-08T10:48"}
+{"who":"Chloe","text":"Priya's been at the printer","posted":true,"at":"2026-12-08T10:49","checkin":"2026-12-08T10:49"}
+{"who":"Liam","text":"She's going to get us banned","posted":true,"at":"2026-12-08T10:51","checkin":"2026-12-08T10:51"}
+{"who":"Liam","text":"Actually that one's decent. \"& Friends\" is doing a lot","posted":true,"at":"2026-12-08T10:52","checkin":"2026-12-08T10:52"}
+{"who":"Chloe","text":"It's her team name now apparently","posted":true,"at":"2026-12-08T10:52","checkin":"2026-12-08T10:52"}
+{"who":"Liam","text":"[photo: spreadsheet, column headed \"taxi fund\", row for each of us, Chloe 0, Liam -1, Priya \"TBC\"]","posted":true,"at":"2026-12-08T13:15","checkin":"2026-12-08T13:15"}
+{"who":"Chloe","text":"-1 is fair","posted":true,"at":"2026-12-08T13:16","checkin":"2026-12-08T13:16"}
+{"who":"Chloe","text":"Not sure about \"TBC\" though","posted":true,"at":"2026-12-08T13:18","checkin":"2026-12-08T13:18"}
+{"who":"Chloe","text":"Priya's just replied. Sat is a yes but she says she wants it on record she's only doing it for the cheese pizza afterwards","posted":true,"at":"2026-12-08T14:47","checkin":"2026-12-08T14:47"}
+{"who":"Liam","text":"Bit specific","posted":true,"at":"2026-12-08T14:48","checkin":"2026-12-08T14:48"}
+{"who":"Chloe","text":"Yeah she's been planning that since Sunday","posted":true,"at":"2026-12-08T14:49","checkin":"2026-12-08T14:49"}
+{"who":"Liam","text":"Ok so sat is sorted. Booked? Or you want me to","posted":true,"at":"2026-12-08T15:30","checkin":"2026-12-08T15:30"}
+{"who":"Chloe","text":"Booked. 6:15 from mine, 6:30 from the Heaton end, Priya's on the front seat","posted":true,"at":"2026-12-08T15:33","checkin":"2026-12-08T15:33"}
+{"who":"Chloe","text":"Don't say it","posted":true,"at":"2026-12-08T15:34","checkin":"2026-12-08T15:34"}
+{"who":"Liam","text":"Wasn't going to. Front seat is between you and her, it was always going to be","posted":true,"at":"2026-12-08T15:35","checkin":"2026-12-08T15:35"}
+{"who":"Chloe","text":"Ok that was a bit good. I'm still not laughing","posted":true,"at":"2026-12-08T15:36","checkin":"2026-12-08T15:36"}
+{"who":"Liam","text":"Noted","posted":true,"at":"2026-12-08T15:36","checkin":"2026-12-08T15:36"}
+{"who":"Liam","text":"[photo: a traffic light, one lamp lit, caption \"cosy corner's back room if we don't get a table thurs\"]","posted":true,"at":"2026-12-08T17:20","checkin":"2026-12-08T17:20"}
+{"who":"Chloe","text":"Hm","posted":true,"at":"2026-12-08T17:22","checkin":"2026-12-08T17:22"}
+{"who":"Chloe","text":"Yeah that's a decent photo tbh","posted":true,"at":"2026-12-08T17:23","checkin":"2026-12-08T17:23"}
+{"who":"Chloe","text":"Quiz tomorrow, is it still 8 or 8:15 with the quizmaster being late again","posted":true,"at":"2026-12-08T21:40","checkin":"2026-12-08T21:40"}
+{"who":"Liam","text":"8. He's never late, the mic just takes 15 mins to start","posted":true,"at":"2026-12-08T21:58","checkin":"2026-12-08T21:58"}
+{"who":"Chloe","text":"Right so 8 with 15 mins of feedback","posted":true,"at":"2026-12-08T22:03","checkin":"2026-12-08T22:03"}
+{"who":"Liam","text":"Exactly","posted":true,"at":"2026-12-08T22:05","checkin":"2026-12-08T22:05"}
+{"who":"Liam","text":"[photo: laptop screen, test run failing, one red line, caption \"tonight's bug has been named 'Gerald'\"]","posted":true,"at":"2026-12-08T23:30","checkin":"2026-12-08T23:30"}
+{"who":"Chloe","text":"Gerald. Good luck with Gerald","posted":true,"at":"2026-12-08T23:31","checkin":"2026-12-08T23:31"}
+{"who":"Liam","text":"He's not going anywhere","posted":true,"at":"2026-12-08T23:33","checkin":"2026-12-08T23:33"}
+{"who":"Chloe","text":"Ok goodnight, don't let Gerald keep you up","posted":true,"at":"2026-12-08T23:34","checkin":"2026-12-08T23:34"}

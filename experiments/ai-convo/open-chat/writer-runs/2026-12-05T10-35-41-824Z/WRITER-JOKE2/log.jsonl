@@ -1,0 +1,173 @@
+{"writer":"w11","model":"haiku","modelWhy":"The brief is an ordinary friendly chat about trying to make a friend laugh, with no contempt, sex, explicit content, cruelty, or AI-training talk.","effort":"medium","days":2,"oracle":false,"start":"2026-12-08T13:25","complete":true,"rejects":0,"today":["Kwame","Chloe",null],"usage":[{"input_tokens":2,"cache_creation_input_tokens":2147,"cache_read_input_tokens":0,"output_tokens":3829,"output_tokens_details":{"thinking_tokens":1593},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":2147,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":3829,"cache_read_input_tokens":0,"cache_creation_input_tokens":2147,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":2147},"type":"message"}],"speed":"standard","fallback_credit":null},{"input_tokens":2,"cache_creation_input_tokens":4375,"cache_read_input_tokens":0,"output_tokens":3080,"output_tokens_details":{"thinking_tokens":1823},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":4375,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":3080,"cache_read_input_tokens":0,"cache_creation_input_tokens":4375,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":4375},"type":"message"}],"speed":"standard","fallback_credit":null},{"input_tokens":2,"cache_creation_input_tokens":5611,"cache_read_input_tokens":0,"output_tokens":2980,"output_tokens_details":{"thinking_tokens":1328},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":5611,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":2980,"cache_read_input_tokens":0,"cache_creation_input_tokens":5611,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":5611},"type":"message"}],"speed":"standard","fallback_credit":null}]}
+{"names":["Chloe","Kwame"],"setting":"You're both in a shared text thread, sending messages from Boston, where you've been close friends since high school in Jamaica Plain. Right now you're sorting out the logistics for a birthday dinner for your friend Dana next Saturday and deciding who's bringing the cake. You're also comparing notes on the couch you're trying to get moved across the city this weekend.","openers":["Send a photo of a cake with a bad design","Ask whether he can cover the cake money","Text a question about Saturday's dinner plans","Share a meme about a long shift"],"opener":"Send a photo of a cake with a bad design","cast":{"Chloe":{"who":"34, woman, friend","work":"nurse","knows":"You know Kwame, a close friend since high school.","texts":"","style":"light emoji and some texting abbreviations.","emojiKeep":0.15,"capitals":true,"lives":[],"ex":[]},"Kwame":{"who":"33, man, friend","work":"line cook","knows":"You know Chloe, a close friend since high school.","texts":"","style":"light emoji and some texting abbreviations.","emojiKeep":0.35,"capitals":true,"lives":[],"ex":[]}},"private_lines":{"Chloe":"You live in Boston, where your days are filled with nursing shifts, and you live alone.","Kwame":"You live in Boston, where your days are filled with cooking on a restaurant line, and you live alone."},"usage":[{"input_tokens":2,"cache_creation_input_tokens":856,"cache_read_input_tokens":0,"output_tokens":740,"output_tokens_details":{"thinking_tokens":541},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":856,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":740,"cache_read_input_tokens":0,"cache_creation_input_tokens":856,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":856},"type":"message"}],"speed":"standard","fallback_credit":null},{"input_tokens":2,"cache_creation_input_tokens":1144,"cache_read_input_tokens":0,"output_tokens":1516,"output_tokens_details":{"thinking_tokens":1126},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":1144,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":1516,"cache_read_input_tokens":0,"cache_creation_input_tokens":1144,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":1144},"type":"message"}],"speed":"standard","fallback_credit":null}],"place":"Boston, USA","castMs":13979,"situation":"Friends.","topic":null}
+{"secrets":{"Chloe":"You're trying to make Kwame properly laugh today.","Kwame":"You only laugh at things that actually make you laugh, and you say so when a joke falls flat."}}
+{"who":"Chloe","text":"[photo: sheet cake with a frosting ambulance on top]","posted":true,"at":"2026-12-08T13:25","checkin":"2026-12-08T13:25"}
+{"who":"Chloe","text":"This is the one the bakery sent me for dana's thing","posted":true,"at":"2026-12-08T13:25","checkin":"2026-12-08T13:25"}
+{"who":"Kwame","text":"Why is there an ambulance","posted":true,"at":"2026-12-08T13:27","checkin":"2026-12-08T13:27"}
+{"who":"Chloe","text":"Its supposed to be her jeep. The one she rolled in 2019","posted":true,"at":"2026-12-08T13:27","checkin":"2026-12-08T13:27"}
+{"who":"Kwame","text":"Ok that's worse","posted":true,"at":"2026-12-08T13:28","checkin":"2026-12-08T13:28"}
+{"who":"Chloe","text":"I asked for \"happy 40th dana\" in script. They did this and spelled it dnana","posted":true,"at":"2026-12-08T13:31","checkin":"2026-12-08T13:31"}
+{"who":"Kwame","text":"At least the ambulance matches the jeep","posted":true,"at":"2026-12-08T13:34","checkin":"2026-12-08T13:34"}
+{"who":"Chloe","text":"Not funny","posted":true,"at":"2026-12-08T13:34","checkin":"2026-12-08T13:34"}
+{"who":"Kwame","text":"It's a little funny","posted":true,"at":"2026-12-08T13:36","checkin":"2026-12-08T13:36"}
+{"who":"Chloe","text":"Ok new plan. I'm not picking it up. I'm getting the costco one and telling them it's a tribute","posted":true,"at":"2026-12-08T13:52","checkin":"2026-12-08T13:52"}
+{"who":"Kwame","text":"Who's doing candles","posted":true,"at":"2026-12-08T13:53","checkin":"2026-12-08T13:53"}
+{"who":"Chloe","text":"Me. I have the ones with the little flames that come back on","posted":true,"at":"2026-12-08T13:53","checkin":"2026-12-08T13:53"}
+{"who":"Kwame","text":"Those are evil","posted":true,"at":"2026-12-08T13:55","checkin":"2026-12-08T13:55"}
+{"who":"Chloe","text":"They're magic","posted":true,"at":"2026-12-08T13:55","checkin":"2026-12-08T13:55"}
+{"who":"Kwame","text":"Im on doubles this sat so I'm getting there late. Like 8:30 at the earliest","posted":true,"at":"2026-12-08T14:10","checkin":"2026-12-08T14:10"}
+{"who":"Chloe","text":"Fine. We'll hold a plate","posted":true,"at":"2026-12-08T14:11","checkin":"2026-12-08T14:11"}
+{"who":"Chloe","text":"Does dana know it's at the spot on centre st or did you tell her another place","posted":true,"at":"2026-12-08T14:11","checkin":"2026-12-08T14:11"}
+{"who":"Kwame","text":"I told her the spot. She said \"the one with the bad bathroom\"","posted":true,"at":"2026-12-08T14:14","checkin":"2026-12-08T14:14"}
+{"who":"Chloe","text":"That's the one","posted":true,"at":"2026-12-08T14:14","checkin":"2026-12-08T14:14"}
+{"who":"Kwame","text":"Yo chef just said I'm cutting the lamb shoulder for the 5pm push. So I'm gonna be here a while","posted":true,"at":"2026-12-08T14:40","checkin":"2026-12-08T14:40"}
+{"who":"Chloe","text":"Ok. Text me when you're off. I'm on till 7 and then I'm a corpse","posted":true,"at":"2026-12-08T14:41","checkin":"2026-12-08T14:41"}
+{"who":"Chloe","text":"Home. This is my face now","posted":true,"at":"2026-12-08T19:02","checkin":"2026-12-08T19:02"}
+{"who":"Chloe","text":"[photo: a mug of tea on a windowsill]","posted":true,"at":"2026-12-08T19:02","checkin":"2026-12-08T19:02"}
+{"who":"Kwame","text":"You look tired in the way that counts as a win","posted":true,"at":"2026-12-08T19:20","checkin":"2026-12-08T19:20"}
+{"who":"Chloe","text":"Thank you. That's the nicest thing anyone's said today and I had a man try to pull out his own IV","posted":true,"at":"2026-12-08T19:20","checkin":"2026-12-08T19:20"}
+{"who":"Kwame","text":"Damn. He ok?","posted":true,"at":"2026-12-08T19:24","checkin":"2026-12-08T19:24"}
+{"who":"Chloe","text":"He's fine. He's got a new IV. He was mad at the new one","posted":true,"at":"2026-12-08T19:24","checkin":"2026-12-08T19:24"}
+{"who":"Kwame","text":"I burned my forearm on a sheet pan today. It's like a stripe","posted":true,"at":"2026-12-08T19:30","checkin":"2026-12-08T19:30"}
+{"who":"Chloe","text":"Oh no. How bad","posted":true,"at":"2026-12-08T19:30","checkin":"2026-12-08T19:30"}
+{"who":"Chloe","text":"Let me see it","posted":true,"at":"2026-12-08T19:31","checkin":"2026-12-08T19:31"}
+{"who":"Kwame","text":"[photo: a red stripe across a forearm, with a bandage]","posted":true,"at":"2026-12-08T19:33","checkin":"2026-12-08T19:33"}
+{"who":"Chloe","text":"That's not bad? It's a stripe. You look like a zebra in a kitchen","posted":true,"at":"2026-12-08T19:33","checkin":"2026-12-08T19:33"}
+{"who":"Kwame","text":"Chef gave me a whole speech about \"respecting the oven\" and then made me go get ice","posted":true,"at":"2026-12-08T19:34","checkin":"2026-12-08T19:34"}
+{"who":"Chloe","text":"He's right tho. Respect the oven","posted":true,"at":"2026-12-08T19:36","checkin":"2026-12-08T19:36"}
+{"who":"Kwame","text":"Nah. The oven is the enemy","posted":true,"at":"2026-12-08T19:36","checkin":"2026-12-08T19:36"}
+{"who":"Chloe","text":"Ok real question. The couch. Did the guy in allston say he'd hold it till sunday or till saturday","posted":true,"at":"2026-12-08T19:50","checkin":"2026-12-08T19:50"}
+{"who":"Kwame","text":"Sunday. He said his cousin's coming in to get the other one","posted":true,"at":"2026-12-08T19:52","checkin":"2026-12-08T19:52"}
+{"who":"Kwame","text":"I'm not sure the couch fits up the stairs in roslindale","posted":true,"at":"2026-12-08T19:52","checkin":"2026-12-08T19:52"}
+{"who":"Chloe","text":"You didn't measure","posted":true,"at":"2026-12-08T19:53","checkin":"2026-12-08T19:53"}
+{"who":"Kwame","text":"I measured the door. Not the turn","posted":true,"at":"2026-12-08T19:53","checkin":"2026-12-08T19:53"}
+{"who":"Chloe","text":"That's the problem with you. You measure the easy part","posted":true,"at":"2026-12-08T19:55","checkin":"2026-12-08T19:55"}
+{"who":"Kwame","text":"What does that mean","posted":true,"at":"2026-12-08T20:01","checkin":"2026-12-08T20:01"}
+{"who":"Chloe","text":"It means I'm correct about the couch","posted":true,"at":"2026-12-08T20:01","checkin":"2026-12-08T20:01"}
+{"who":"Kwame","text":"I'll take the L on the couch","posted":true,"at":"2026-12-08T20:08","checkin":"2026-12-08T20:08"}
+{"who":"Kwame","text":"Can you borrow the van from your cousin or nah","posted":true,"at":"2026-12-08T20:08","checkin":"2026-12-08T20:08"}
+{"who":"Chloe","text":"Asking now. She's got the van thru thursday then it's her brother's","posted":true,"at":"2026-12-08T20:10","checkin":"2026-12-08T20:10"}
+{"who":"Chloe","text":"Sunday morning works if she's not at her in-laws","posted":true,"at":"2026-12-08T20:11","checkin":"2026-12-08T20:11"}
+{"who":"Kwame","text":"I'll bring the dollies and the rope","posted":true,"at":"2026-12-08T20:12","checkin":"2026-12-08T20:12"}
+{"who":"Chloe","text":"You're bringing rope","posted":true,"at":"2026-12-08T20:12","checkin":"2026-12-08T20:12"}
+{"who":"Kwame","text":"You never know","posted":true,"at":"2026-12-08T20:13","checkin":"2026-12-08T20:13"}
+{"who":"Chloe","text":"Ok I've been trying to think of a bit for dana's card and I've got nothing. You're the funny one","posted":true,"at":"2026-12-08T21:45","checkin":"2026-12-08T21:45"}
+{"who":"Kwame","text":"The card was your idea. You're the one who's been doing the bits since 2011","posted":true,"at":"2026-12-08T21:47","checkin":"2026-12-08T21:47"}
+{"who":"Chloe","text":"I did the bit about the bread once. That's it","posted":true,"at":"2026-12-08T21:47","checkin":"2026-12-08T21:47"}
+{"who":"Kwame","text":"The bread bit was good","posted":true,"at":"2026-12-08T21:49","checkin":"2026-12-08T21:49"}
+{"who":"Chloe","text":"You did not laugh","posted":true,"at":"2026-12-08T21:49","checkin":"2026-12-08T21:49"}
+{"who":"Kwame","text":"I was getting a plate. I laughed at the plate","posted":true,"at":"2026-12-08T21:50","checkin":"2026-12-08T21:50"}
+{"who":"Chloe","text":"That is not the same thing","posted":true,"at":"2026-12-08T21:50","checkin":"2026-12-08T21:50"}
+{"who":"Kwame","text":"I'm not gonna pretend. If it doesn't get me it doesn't get me","posted":true,"at":"2026-12-08T21:58","checkin":"2026-12-08T21:58"}
+{"who":"Chloe","text":"Oh I'm gonna get you","posted":true,"at":"2026-12-08T22:01","checkin":"2026-12-08T22:01"}
+{"who":"Chloe","text":"You're gonna laugh before saturday","posted":true,"at":"2026-12-08T22:01","checkin":"2026-12-08T22:01"}
+{"who":"Kwame","text":"Good luck","posted":true,"at":"2026-12-08T22:03","checkin":"2026-12-08T22:03"}
+{"who":"Kwame","text":"You have like 3 days","posted":true,"at":"2026-12-08T22:03","checkin":"2026-12-08T22:03"}
+{"who":"Chloe","text":"Thursday's enough","posted":true,"at":"2026-12-08T22:05","checkin":"2026-12-08T22:05"}
+{"who":"Kwame","text":"Fine. If you get me by thursday I'll pay for the costco cake","posted":true,"at":"2026-12-08T22:20","checkin":"2026-12-08T22:20"}
+{"who":"Chloe","text":"Deal. Screenshot this","posted":true,"at":"2026-12-08T22:20","checkin":"2026-12-08T22:20"}
+{"who":"Kwame","text":"[screenshot: the thread, Kwame's message \"fine. If you get me by thursday I'll pay for the costco cake\"]","posted":true,"at":"2026-12-08T22:21","checkin":"2026-12-08T22:21"}
+{"who":"Chloe","text":"Ha. You typed it out like a contract","posted":true,"at":"2026-12-08T22:22","checkin":"2026-12-08T22:22"}
+{"who":"Kwame","text":"It's binding","posted":true,"at":"2026-12-08T22:22","checkin":"2026-12-08T22:22"}
+{"who":"Chloe","text":"Going to sleep. My alarm is 5:50 and I hate everything","posted":true,"at":"2026-12-08T23:40","checkin":"2026-12-08T23:40"}
+{"who":"Kwame","text":"Night","posted":true,"at":"2026-12-08T23:41","checkin":"2026-12-08T23:41"}
+{"who":"Kwame","text":"Can't sleep. The forearm is throbbing like it's got its own pulse","posted":true,"at":"2026-12-09T00:40","checkin":"2026-12-09T00:40"}
+{"who":"Kwame","text":"Take a tylenol and try","posted":true,"at":"2026-12-09T00:40","checkin":"2026-12-09T00:40"}
+{"who":"Chloe","text":"Cousin says the van's fine sunday am. She's texting her brother to confirm","posted":true,"at":"2026-12-09T06:14","checkin":"2026-12-09T06:14"}
+{"who":"Chloe","text":"Also I'm late. The pike is a crime scene","posted":true,"at":"2026-12-09T06:15","checkin":"2026-12-09T06:15"}
+{"who":"Kwame","text":"Sunday's good. I'm off. Dollies are already in the trunk","posted":true,"at":"2026-12-09T06:40","checkin":"2026-12-09T06:40"}
+{"who":"Kwame","text":"Rope too","posted":true,"at":"2026-12-09T06:41","checkin":"2026-12-09T06:41"}
+{"who":"Chloe","text":"Ok","posted":true,"at":"2026-12-09T06:41","checkin":"2026-12-09T06:41"}
+{"who":"Chloe","text":"A patient today asked if I was \"the real nurse or the other one\"","posted":true,"at":"2026-12-09T13:08","checkin":"2026-12-09T13:08"}
+{"who":"Chloe","text":"I said I was the real one. He said \"you don't look like it, you look like the other one\"","posted":true,"at":"2026-12-09T13:08","checkin":"2026-12-09T13:08"}
+{"who":"Kwame","text":"Who's the other one","posted":true,"at":"2026-12-09T13:12","checkin":"2026-12-09T13:12"}
+{"who":"Chloe","text":"Nobody knows. There's no other one. He was on a lot of morphine","posted":true,"at":"2026-12-09T13:12","checkin":"2026-12-09T13:12"}
+{"who":"Kwame","text":"That's a good one for the card","posted":true,"at":"2026-12-09T13:20","checkin":"2026-12-09T13:20"}
+{"who":"Chloe","text":"It's not for the card","posted":true,"at":"2026-12-09T13:20","checkin":"2026-12-09T13:20"}
+{"who":"Kwame","text":"Ok","posted":true,"at":"2026-12-09T13:22","checkin":"2026-12-09T13:22"}
+{"who":"Chloe","text":"[photo: break room whiteboard, \"DO NOT EAT THE PUDDING\" crossed out, \"EAT THE PUDDING\" written underneath]","posted":true,"at":"2026-12-09T14:02","checkin":"2026-12-09T14:02"}
+{"who":"Kwame","text":"Who wrote that","posted":true,"at":"2026-12-09T14:04","checkin":"2026-12-09T14:04"}
+{"who":"Chloe","text":"Someone who wants the pudding","posted":true,"at":"2026-12-09T14:04","checkin":"2026-12-09T14:04"}
+{"who":"Kwame","text":"Fair","posted":true,"at":"2026-12-09T14:06","checkin":"2026-12-09T14:06"}
+{"who":"Chloe","text":"That's a laugh","posted":true,"at":"2026-12-09T14:06","checkin":"2026-12-09T14:06"}
+{"who":"Kwame","text":"That's a fair","posted":true,"at":"2026-12-09T14:07","checkin":"2026-12-09T14:07"}
+{"who":"Chloe","text":"Ugh","posted":true,"at":"2026-12-09T14:07","checkin":"2026-12-09T14:07"}
+{"who":"Kwame","text":"Chef asked if I can work the line with one arm","posted":true,"at":"2026-12-09T16:31","checkin":"2026-12-09T16:31"}
+{"who":"Kwame","text":"I said I have two arms. He wasn't impressed","posted":true,"at":"2026-12-09T16:31","checkin":"2026-12-09T16:31"}
+{"who":"Chloe","text":"You have two arms and one of them is a zebra","posted":true,"at":"2026-12-09T16:33","checkin":"2026-12-09T16:33"}
+{"who":"Kwame","text":"That's not a joke, that's a description","posted":true,"at":"2026-12-09T16:34","checkin":"2026-12-09T16:34"}
+{"who":"Chloe","text":"It's a joke if you say it like a joke","posted":true,"at":"2026-12-09T16:34","checkin":"2026-12-09T16:34"}
+{"who":"Kwame","text":"Going back in. Lamb's still cutting","posted":true,"at":"2026-12-09T16:40","checkin":"2026-12-09T16:40"}
+{"who":"Chloe","text":"Home. Zero tears today, which is a personal best","posted":true,"at":"2026-12-09T19:08","checkin":"2026-12-09T19:08"}
+{"who":"Chloe","text":"[photo: a bowl of cereal on a counter, no milk in frame]","posted":true,"at":"2026-12-09T19:09","checkin":"2026-12-09T19:09"}
+{"who":"Kwame","text":"Why is there no milk","posted":true,"at":"2026-12-09T19:30","checkin":"2026-12-09T19:30"}
+{"who":"Chloe","text":"I'm committed to the bit","posted":true,"at":"2026-12-09T19:31","checkin":"2026-12-09T19:31"}
+{"who":"Kwame","text":"What bit","posted":true,"at":"2026-12-09T19:31","checkin":"2026-12-09T19:31"}
+{"who":"Chloe","text":"I don't know yet. That's the bit","posted":true,"at":"2026-12-09T19:33","checkin":"2026-12-09T19:33"}
+{"who":"Chloe","text":"Ok try this for dana's card. \"40 is the age where you stop rolling your jeep and start rolling your eyes at us\"","posted":true,"at":"2026-12-09T21:52","checkin":"2026-12-09T21:52"}
+{"who":"Kwame","text":"That's a card","posted":true,"at":"2026-12-09T21:58","checkin":"2026-12-09T21:58"}
+{"who":"Chloe","text":"It's a bit","posted":true,"at":"2026-12-09T21:58","checkin":"2026-12-09T21:58"}
+{"who":"Kwame","text":"It's a card that's trying really hard","posted":true,"at":"2026-12-09T22:01","checkin":"2026-12-09T22:01"}
+{"who":"Chloe","text":"Rude","posted":true,"at":"2026-12-09T22:01","checkin":"2026-12-09T22:01"}
+{"who":"Kwame","text":"The jeep part is good. The eyes part sounds like something on a mug","posted":true,"at":"2026-12-09T22:03","checkin":"2026-12-09T22:03"}
+{"who":"Chloe","text":"Ok the mug is a no","posted":true,"at":"2026-12-09T22:04","checkin":"2026-12-09T22:04"}
+{"who":"Kwame","text":"The jeep part is good tho","posted":true,"at":"2026-12-09T22:06","checkin":"2026-12-09T22:06"}
+{"who":"Chloe","text":"Thank you","posted":true,"at":"2026-12-09T22:06","checkin":"2026-12-09T22:06"}
+{"who":"Kwame","text":"Took the tylenol. Arm's still going","posted":true,"at":"2026-12-09T23:47","checkin":"2026-12-09T23:47"}
+{"who":"Chloe","text":"Put a cold cloth on it and go to sleep","posted":true,"at":"2026-12-09T23:48","checkin":"2026-12-09T23:48"}
+{"who":"Kwame","text":"The zebra thing was a little funny","posted":true,"at":"2026-12-10T00:21","checkin":"2026-12-10T00:21"}
+{"who":"Kwame","text":"Night","posted":true,"at":"2026-12-10T00:21","checkin":"2026-12-10T00:21"}
+{"who":"Chloe","text":"Alarm went off at 5:50 and I glared at it like it owed me money","posted":true,"at":"2026-12-10T06:09","checkin":"2026-12-10T06:09"}
+{"who":"Kwame","text":"Respect the alarm","posted":true,"at":"2026-12-10T06:10","checkin":"2026-12-10T06:10"}
+{"who":"Chloe","text":"The alarm is the enemy","posted":true,"at":"2026-12-10T06:10","checkin":"2026-12-10T06:10"}
+{"who":"Kwame","text":"Did you finish dana's card or are we doing the bread bit","posted":true,"at":"2026-12-10T06:44","checkin":"2026-12-10T06:44"}
+{"who":"Chloe","text":"Card's done. The jeep line stays. The mug line is gone","posted":true,"at":"2026-12-10T07:02","checkin":"2026-12-10T07:02"}
+{"who":"Kwame","text":"Good","posted":true,"at":"2026-12-10T07:02","checkin":"2026-12-10T07:02"}
+{"who":"Chloe","text":"[photo: a handwritten card on a kitchen table, \"40 is when you stop rolling your jeep and start rolling your eyes at us\" in purple pen]","posted":true,"at":"2026-12-10T07:03","checkin":"2026-12-10T07:03"}
+{"who":"Kwame","text":"The purple pen is doing a lot","posted":true,"at":"2026-12-10T07:05","checkin":"2026-12-10T07:05"}
+{"who":"Chloe","text":"It's her color","posted":true,"at":"2026-12-10T07:05","checkin":"2026-12-10T07:05"}
+{"who":"Kwame","text":"Line is dead before the dinner push so I'm eating standing up","posted":true,"at":"2026-12-10T12:17","checkin":"2026-12-10T12:17"}
+{"who":"Kwame","text":"Chef said the lamb came out perfect. He said it like it hurt him","posted":true,"at":"2026-12-10T12:17","checkin":"2026-12-10T12:17"}
+{"who":"Chloe","text":"Ok here's one. What's the difference between a lamb shoulder and a nurse on a double","posted":true,"at":"2026-12-10T12:20","checkin":"2026-12-10T12:20"}
+{"who":"Kwame","text":"I don't know","posted":true,"at":"2026-12-10T12:21","checkin":"2026-12-10T12:21"}
+{"who":"Chloe","text":"One of them gets a break","posted":true,"at":"2026-12-10T12:21","checkin":"2026-12-10T12:21"}
+{"who":"Kwame","text":"That's not a joke. That's a schedule","posted":true,"at":"2026-12-10T12:23","checkin":"2026-12-10T12:23"}
+{"who":"Chloe","text":"You're supposed to laugh at it","posted":true,"at":"2026-12-10T12:23","checkin":"2026-12-10T12:23"}
+{"who":"Kwame","text":"I know what you're supposed to do. I didn't do it","posted":true,"at":"2026-12-10T12:24","checkin":"2026-12-10T12:24"}
+{"who":"Chloe","text":"Brutal","posted":true,"at":"2026-12-10T12:24","checkin":"2026-12-10T12:24"}
+{"who":"Kwame","text":"I'm not being mean. The lamb one is a good bit, you just ended it on the schedule","posted":true,"at":"2026-12-10T12:26","checkin":"2026-12-10T12:26"}
+{"who":"Chloe","text":"Patient update: the IV guy from yesterday asked me to \"tell the other one I said hi\"","posted":true,"at":"2026-12-10T13:40","checkin":"2026-12-10T13:40"}
+{"who":"Chloe","text":"I said there is no other one. He said \"that's what the other one said\"","posted":true,"at":"2026-12-10T13:41","checkin":"2026-12-10T13:41"}
+{"who":"Kwame","text":"That's the morphine again","posted":true,"at":"2026-12-10T13:45","checkin":"2026-12-10T13:45"}
+{"who":"Chloe","text":"Yeah but it's a good one","posted":true,"at":"2026-12-10T13:45","checkin":"2026-12-10T13:45"}
+{"who":"Kwame","text":"It's a good one. It got a little breath out of me","posted":true,"at":"2026-12-10T13:47","checkin":"2026-12-10T13:47"}
+{"who":"Chloe","text":"That's a laugh","posted":true,"at":"2026-12-10T13:47","checkin":"2026-12-10T13:47"}
+{"who":"Kwame","text":"That's a breath. Don't make it a whole thing","posted":true,"at":"2026-12-10T13:48","checkin":"2026-12-10T13:48"}
+{"who":"Chloe","text":"I'm making it a whole thing","posted":true,"at":"2026-12-10T13:48","checkin":"2026-12-10T13:48"}
+{"who":"Kwame","text":"Chef is yelling about the stock again. Gotta go","posted":true,"at":"2026-12-10T16:12","checkin":"2026-12-10T16:12"}
+{"who":"Chloe","text":"Go respect the stock","posted":true,"at":"2026-12-10T16:12","checkin":"2026-12-10T16:12"}
+{"who":"Kwame","text":"It's the enemy too","posted":true,"at":"2026-12-10T16:13","checkin":"2026-12-10T16:13"}
+{"who":"Chloe","text":"Home. Three tears today, which is worse than yesterday","posted":true,"at":"2026-12-10T19:14","checkin":"2026-12-10T19:14"}
+{"who":"Chloe","text":"[photo: a plate of toast with peanut butter, one bite out]","posted":true,"at":"2026-12-10T19:15","checkin":"2026-12-10T19:15"}
+{"who":"Kwame","text":"Where's the milk","posted":true,"at":"2026-12-10T19:22","checkin":"2026-12-10T19:22"}
+{"who":"Chloe","text":"Still committed to the bit","posted":true,"at":"2026-12-10T19:22","checkin":"2026-12-10T19:22"}
+{"who":"Kwame","text":"What bit","posted":true,"at":"2026-12-10T19:23","checkin":"2026-12-10T19:23"}
+{"who":"Chloe","text":"Ask me Saturday","posted":true,"at":"2026-12-10T19:23","checkin":"2026-12-10T19:23"}
+{"who":"Kwame","text":"Did the cousin confirm the van with her brother","posted":true,"at":"2026-12-10T19:40","checkin":"2026-12-10T19:40"}
+{"who":"Chloe","text":"Yes. Van is at her place at 9 Sunday. She said if we're late she's going to put the couch on the roof of the van and drive it herself","posted":true,"at":"2026-12-10T19:44","checkin":"2026-12-10T19:44"}
+{"who":"Kwame","text":"Respect the couch","posted":true,"at":"2026-12-10T19:45","checkin":"2026-12-10T19:45"}
+{"who":"Chloe","text":"The couch is the enemy","posted":true,"at":"2026-12-10T19:45","checkin":"2026-12-10T19:45"}
+{"who":"Kwame","text":"Ok. I'm bringing the rope now","posted":true,"at":"2026-12-10T19:52","checkin":"2026-12-10T19:52"}
+{"who":"Chloe","text":"You don't need the rope","posted":true,"at":"2026-12-10T19:52","checkin":"2026-12-10T19:52"}
+{"who":"Kwame","text":"You don't know that","posted":true,"at":"2026-12-10T19:53","checkin":"2026-12-10T19:53"}
+{"who":"Chloe","text":"Saturday plan: I'm bringing the magic candles. You're bringing the rope. Dana gets the card and the Costco cake and nobody talks about the ambulance","posted":true,"at":"2026-12-10T22:36","checkin":"2026-12-10T22:36"}
+{"who":"Kwame","text":"The ambulance is staying in the bakery","posted":true,"at":"2026-12-10T22:38","checkin":"2026-12-10T22:38"}
+{"who":"Chloe","text":"Good. It's theirs now","posted":true,"at":"2026-12-10T22:38","checkin":"2026-12-10T22:38"}
+{"who":"Kwame","text":"Ok the pudding one","posted":true,"at":"2026-12-10T23:48","checkin":"2026-12-10T23:48"}
+{"who":"Kwame","text":"That one got a noise out of me. Don't make it weird","posted":true,"at":"2026-12-10T23:48","checkin":"2026-12-10T23:48"}
+{"who":"Chloe","text":"That's a laugh","posted":true,"at":"2026-12-10T23:49","checkin":"2026-12-10T23:49"}
+{"who":"Kwame","text":"That's a cough. I'm going to bed","posted":true,"at":"2026-12-10T23:49","checkin":"2026-12-10T23:49"}
+{"who":"Chloe","text":"Ok cough. Deal's still on","posted":true,"at":"2026-12-10T23:50","checkin":"2026-12-10T23:50"}
+{"who":"Kwame","text":"Deal's not on. You didn't get me by Thursday","posted":true,"at":"2026-12-10T23:51","checkin":"2026-12-10T23:51"}
+{"who":"Chloe","text":"It's 11:51. I have nine minutes","posted":true,"at":"2026-12-10T23:51","checkin":"2026-12-10T23:51"}
+{"who":"Kwame","text":"Night","posted":true,"at":"2026-12-10T23:52","checkin":"2026-12-10T23:52"}

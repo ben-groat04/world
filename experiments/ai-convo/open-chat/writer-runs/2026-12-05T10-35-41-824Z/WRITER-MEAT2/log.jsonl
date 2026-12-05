@@ -1,0 +1,63 @@
+{"writer":"w11","model":"haiku","modelWhy":"The brief is an ordinary chat between close friends about a dietary disagreement, with no contempt, sex, drugs, cruelty, or AI self-disclosure involved.","effort":"medium","days":2,"oracle":false,"start":"2026-12-07T21:50","complete":true,"rejects":0,"today":[null,"Chloe","Chloe"],"usage":[{"input_tokens":2,"cache_creation_input_tokens":2152,"cache_read_input_tokens":0,"output_tokens":970,"output_tokens_details":{"thinking_tokens":648},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":2152,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":970,"cache_read_input_tokens":0,"cache_creation_input_tokens":2152,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":2152},"type":"message"}],"speed":"standard","fallback_credit":null},{"input_tokens":2,"cache_creation_input_tokens":2415,"cache_read_input_tokens":0,"output_tokens":1833,"output_tokens_details":{"thinking_tokens":1150},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":2415,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":1833,"cache_read_input_tokens":0,"cache_creation_input_tokens":2415,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":2415},"type":"message"}],"speed":"standard","fallback_credit":null},{"input_tokens":2,"cache_creation_input_tokens":3125,"cache_read_input_tokens":0,"output_tokens":1419,"output_tokens_details":{"thinking_tokens":928},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":3125,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":1419,"cache_read_input_tokens":0,"cache_creation_input_tokens":3125,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":3125},"type":"message"}],"speed":"standard","fallback_credit":null}]}
+{"names":["Chloe","Tyler"],"setting":"You're both in Phoenix, texting from your own homes while you plan the Saturday dinner at Tyler's place and sort out the grocery list and who's bringing drinks. You've been close friends for years, since you met through mutual friends, and you know each other's habits well.","openers":["Ask if he has time to talk before Saturday","Say you've been thinking about what's on your plate","Offer to bring a plant-based main for Saturday","Tell him there's something you want to run by him"],"opener":"Ask if he has time to talk before Saturday","cast":{"Chloe":{"who":"29, woman, close friend who has decided to stop eating animals where it is easy to avoid","work":"journalist","knows":"You know Tyler as a close friend of many years, and he's hosting Saturday's dinner.","texts":"","style":"Little to no emoji, and light texting abbreviations.","emojiKeep":0.35,"capitals":true,"lives":[],"ex":[]},"Tyler":{"who":"31, man, close friend who thinks eating meat is completely fine","work":"electrician","knows":"You know Chloe as a close friend of many years, and she's coming to Saturday's dinner at your place.","texts":"","style":"Little to no emoji, and light texting abbreviations.","emojiKeep":0.6,"capitals":true,"lives":[],"ex":[]}},"private_lines":{"Chloe":"You live in Phoenix, your days are filled with journalism work, and you live alone.","Tyler":"You live in Phoenix, your days are filled with electrical work, and you live alone."},"usage":[{"input_tokens":2,"cache_creation_input_tokens":869,"cache_read_input_tokens":0,"output_tokens":924,"output_tokens_details":{"thinking_tokens":677},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":869,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":924,"cache_read_input_tokens":0,"cache_creation_input_tokens":869,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":869},"type":"message"}],"speed":"standard","fallback_credit":null},{"input_tokens":2,"cache_creation_input_tokens":1187,"cache_read_input_tokens":0,"output_tokens":1830,"output_tokens_details":{"thinking_tokens":1427},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":1187,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":1830,"cache_read_input_tokens":0,"cache_creation_input_tokens":1187,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":1187},"type":"message"}],"speed":"standard","fallback_credit":null}],"place":"Phoenix, USA","castMs":15842,"situation":"Close friends.","topic":"You've decided eating animals is wrong when it's easy to avoid, and you want to tell Tyler."}
+{"secrets":{"Tyler":"You think eating meat is completely fine, and you've heard every argument against it."}}
+{"who":"Chloe","text":"You free to talk before sat? Not urgent","posted":true,"at":"2026-12-07T21:50","checkin":"2026-12-07T21:50"}
+{"who":"Tyler","text":"Yeah whats up. Everything ok","posted":true,"at":"2026-12-07T22:16","checkin":"2026-12-07T22:16"}
+{"who":"Chloe","text":"Yeah yes. Its about the dinner. Kind of","posted":true,"at":"2026-12-07T22:18","checkin":"2026-12-07T22:18"}
+{"who":"Tyler","text":"Kind of","posted":true,"at":"2026-12-07T22:19","checkin":"2026-12-07T22:19"}
+{"who":"Chloe","text":"Can we do tmrw","posted":true,"at":"2026-12-07T22:21","checkin":"2026-12-07T22:21"}
+{"who":"Tyler","text":"Im on a job til 5. After 6 works","posted":true,"at":"2026-12-07T22:22","checkin":"2026-12-07T22:22"}
+{"who":"Chloe","text":"Ok","posted":true,"at":"2026-12-07T22:22","checkin":"2026-12-07T22:22"}
+{"who":"Tyler","text":"You're not gonna make me do a whole tofu thing for sat are you","posted":true,"at":"2026-12-07T22:25","checkin":"2026-12-07T22:25"}
+{"who":"Chloe","text":"Lol no","posted":true,"at":"2026-12-07T22:31","checkin":"2026-12-07T22:31"}
+{"who":"Chloe","text":"Its not about the menu","posted":true,"at":"2026-12-07T22:31","checkin":"2026-12-07T22:31"}
+{"who":"Tyler","text":"Ok now im worried","posted":true,"at":"2026-12-07T22:44","checkin":"2026-12-07T22:44"}
+{"who":"Chloe","text":"Dont be. Call tmrw","posted":true,"at":"2026-12-07T22:45","checkin":"2026-12-07T22:45"}
+{"who":"Tyler","text":"Ok","posted":true,"at":"2026-12-07T22:45","checkin":"2026-12-07T22:45"}
+{"who":"Chloe","text":"Still good for 6 or do u need to push","posted":true,"at":"2026-12-08T07:52","checkin":"2026-12-08T07:52"}
+{"who":"Tyler","text":"6 works. Might be 6:15","posted":true,"at":"2026-12-08T08:10","checkin":"2026-12-08T08:10"}
+{"who":"Chloe","text":"Ok","posted":true,"at":"2026-12-08T08:11","checkin":"2026-12-08T08:11"}
+{"who":"Chloe","text":"Got sent out to the feedlot near buckeye for a story. Smelled like it all afternoon","posted":true,"at":"2026-12-08T12:37","checkin":"2026-12-08T12:37"}
+{"who":"Tyler","text":"Those places are rough","posted":true,"at":"2026-12-08T12:50","checkin":"2026-12-08T12:50"}
+{"who":"Chloe","text":"Yeah","posted":true,"at":"2026-12-08T12:51","checkin":"2026-12-08T12:51"}
+{"who":"Tyler","text":"U good","posted":true,"at":"2026-12-08T12:58","checkin":"2026-12-08T12:58"}
+{"who":"Chloe","text":"Its not about the smell","posted":true,"at":"2026-12-08T13:04","checkin":"2026-12-08T13:04"}
+{"who":"Tyler","text":"Ok","posted":true,"at":"2026-12-08T13:05","checkin":"2026-12-08T13:05"}
+{"who":"Tyler","text":"Off the job. Call?","posted":true,"at":"2026-12-08T18:14","checkin":"2026-12-08T18:14"}
+{"who":"Chloe","text":"Give me 10","posted":true,"at":"2026-12-08T18:16","checkin":"2026-12-08T18:16"}
+{"who":"Chloe","text":"[call, 24 min]","posted":true,"at":"2026-12-08T18:31","checkin":"2026-12-08T18:31"}
+{"who":"Tyler","text":"Ok","posted":true,"at":"2026-12-08T18:58","checkin":"2026-12-08T18:58"}
+{"who":"Tyler","text":"Thats a lot to sit with","posted":true,"at":"2026-12-08T18:58","checkin":"2026-12-08T18:58"}
+{"who":"Chloe","text":"I know. Sorry for dropping it on u like that","posted":true,"at":"2026-12-08T19:02","checkin":"2026-12-08T19:02"}
+{"who":"Tyler","text":"Dont be sorry","posted":true,"at":"2026-12-08T19:03","checkin":"2026-12-08T19:03"}
+{"who":"Tyler","text":"Im still gonna do the ribs tho","posted":true,"at":"2026-12-08T19:06","checkin":"2026-12-08T19:06"}
+{"who":"Chloe","text":"I figured","posted":true,"at":"2026-12-08T19:07","checkin":"2026-12-08T19:07"}
+{"who":"Chloe","text":"Ill bring the wine and the seltzer","posted":true,"at":"2026-12-08T19:07","checkin":"2026-12-08T19:07"}
+{"who":"Tyler","text":"Ill get the ice","posted":true,"at":"2026-12-08T19:08","checkin":"2026-12-08T19:08"}
+{"who":"Tyler","text":"Sorry about the tofu joke","posted":true,"at":"2026-12-08T21:40","checkin":"2026-12-08T21:40"}
+{"who":"Chloe","text":"Ur fine","posted":true,"at":"2026-12-08T21:44","checkin":"2026-12-08T21:44"}
+{"who":"Tyler","text":"Not even mad. Just didnt see this coming","posted":true,"at":"2026-12-08T21:45","checkin":"2026-12-08T21:45"}
+{"who":"Chloe","text":"U dont have to figure it out by sat","posted":true,"at":"2026-12-08T21:51","checkin":"2026-12-08T21:51"}
+{"who":"Tyler","text":"Yeah","posted":true,"at":"2026-12-08T22:20","checkin":"2026-12-08T22:20"}
+{"who":"Tyler","text":"Thinking about the feedlot thing tho","posted":true,"at":"2026-12-08T22:21","checkin":"2026-12-08T22:21"}
+{"who":"Chloe","text":"Ok","posted":true,"at":"2026-12-08T22:24","checkin":"2026-12-08T22:24"}
+{"who":"Chloe","text":"Go to bed","posted":true,"at":"2026-12-08T22:24","checkin":"2026-12-08T22:24"}
+{"who":"Tyler","text":"Im going","posted":true,"at":"2026-12-08T22:25","checkin":"2026-12-08T22:25"}
+{"who":"Chloe","text":"Lemons for the seltzer or u got that","posted":true,"at":"2026-12-09T08:40","checkin":"2026-12-09T08:40"}
+{"who":"Tyler","text":"Got limes. Ill grab ice thurs","posted":true,"at":"2026-12-09T08:52","checkin":"2026-12-09T08:52"}
+{"who":"Chloe","text":"Ok","posted":true,"at":"2026-12-09T08:53","checkin":"2026-12-09T08:53"}
+{"who":"Chloe","text":"Filed the feedlot piece. Desk wants it cut by a third","posted":true,"at":"2026-12-09T13:17","checkin":"2026-12-09T13:17"}
+{"who":"Tyler","text":"Thats the whole thing?","posted":true,"at":"2026-12-09T13:19","checkin":"2026-12-09T13:19"}
+{"who":"Chloe","text":"Its on the site at 4 if u want it","posted":true,"at":"2026-12-09T13:22","checkin":"2026-12-09T13:22"}
+{"who":"Tyler","text":"Ok","posted":true,"at":"2026-12-09T13:40","checkin":"2026-12-09T13:40"}
+{"who":"Tyler","text":"Off. Read it on my lunch","posted":true,"at":"2026-12-09T18:33","checkin":"2026-12-09T18:33"}
+{"who":"Tyler","text":"The part w the calves is rough","posted":true,"at":"2026-12-09T18:33","checkin":"2026-12-09T18:33"}
+{"who":"Chloe","text":"Yeah","posted":true,"at":"2026-12-09T18:41","checkin":"2026-12-09T18:41"}
+{"who":"Tyler","text":"Not saying im changing anything. Just rough","posted":true,"at":"2026-12-09T18:43","checkin":"2026-12-09T18:43"}
+{"who":"Chloe","text":"Didnt ask u to","posted":true,"at":"2026-12-09T18:44","checkin":"2026-12-09T18:44"}
+{"who":"Tyler","text":"I know","posted":true,"at":"2026-12-09T18:46","checkin":"2026-12-09T18:46"}
+{"who":"Tyler","text":"Grill or oven for the ribs. Oven if its raining sat but its not supposed to","posted":true,"at":"2026-12-09T18:50","checkin":"2026-12-09T18:50"}
+{"who":"Chloe","text":"Grill. Ill bring the big cooler so the seltzer doesnt sit","posted":true,"at":"2026-12-09T21:12","checkin":"2026-12-09T21:12"}
+{"who":"Tyler","text":"Ok","posted":true,"at":"2026-12-09T21:14","checkin":"2026-12-09T21:14"}
+{"who":"Chloe","text":"Dont overthink the ribs","posted":true,"at":"2026-12-09T23:58","checkin":"2026-12-09T23:58"}
+{"who":"Chloe","text":"Ur going to anyway","posted":true,"at":"2026-12-09T23:59","checkin":"2026-12-09T23:59"}

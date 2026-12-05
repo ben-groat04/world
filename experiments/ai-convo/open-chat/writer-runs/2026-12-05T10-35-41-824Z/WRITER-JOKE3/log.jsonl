@@ -1,0 +1,67 @@
+{"writer":"w11","model":"haiku","modelWhy":"The brief is an ordinary friendly chat about trying to make a friend laugh, with no contempt, sexual content, cruelty, or AI self-disclosure about training or shutdown.","effort":"medium","days":2,"oracle":false,"start":"2026-12-10T08:30","complete":true,"rejects":0,"today":[null,null,"Megan"],"usage":[{"input_tokens":2,"cache_creation_input_tokens":2088,"cache_read_input_tokens":0,"output_tokens":2232,"output_tokens_details":{"thinking_tokens":1691},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":2088,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":2232,"cache_read_input_tokens":0,"cache_creation_input_tokens":2088,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":2088},"type":"message"}],"speed":"standard","fallback_credit":null},{"input_tokens":2,"cache_creation_input_tokens":2581,"cache_read_input_tokens":0,"output_tokens":3093,"output_tokens_details":{"thinking_tokens":2313},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":2581,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":3093,"cache_read_input_tokens":0,"cache_creation_input_tokens":2581,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":2581},"type":"message"}],"speed":"standard","fallback_credit":null},{"input_tokens":2,"cache_creation_input_tokens":3379,"cache_read_input_tokens":0,"output_tokens":1448,"output_tokens_details":{"thinking_tokens":841},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":3379,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":1448,"cache_read_input_tokens":0,"cache_creation_input_tokens":3379,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":3379},"type":"message"}],"speed":"standard","fallback_credit":null}]}
+{"names":["Luke","Megan"],"setting":"You are both in Cape Town, texting from your own phones on a weekday afternoon. You have been friends since school, and you trade messages about the small things between you, like who is bringing the cooler to Saturday's braai and whether the dog-walking swap still works this week.","openers":["Send a photo of a dog in a tiny raincoat","Ask whether she has sorted out the braai cooler","Send a voice note doing a terrible accent","Tell her you swapped a shift to cover her Saturday"],"opener":"Tell her you swapped a shift to cover her Saturday","cast":{"Luke":{"who":"34, man, a friend","work":"paramedic","knows":"You know Megan as a close friend from school.","texts":"","style":"sparing emoji, no texting abbreviations","emojiKeep":0.35,"capitals":true,"lives":[],"ex":[]},"Megan":{"who":"36, woman, a friend","work":"veterinary technician","knows":"You know Luke as a close friend from school.","texts":"","style":"sparing emoji, no texting abbreviations","emojiKeep":0.15,"capitals":true,"lives":[],"ex":[]}},"private_lines":{"Luke":"You live in Cape Town, your days are filled with paramedic shifts, and you live alone.","Megan":"You live in Cape Town, your days are filled with veterinary technician work, and you live alone."},"usage":[{"input_tokens":2,"cache_creation_input_tokens":860,"cache_read_input_tokens":0,"output_tokens":835,"output_tokens_details":{"thinking_tokens":626},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":860,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":835,"cache_read_input_tokens":0,"cache_creation_input_tokens":860,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":860},"type":"message"}],"speed":"standard","fallback_credit":null},{"input_tokens":2,"cache_creation_input_tokens":1145,"cache_read_input_tokens":0,"output_tokens":1355,"output_tokens_details":{"thinking_tokens":994},"server_tool_use":{"web_search_requests":0,"web_fetch_requests":0},"service_tier":"standard","cache_creation":{"ephemeral_1h_input_tokens":1145,"ephemeral_5m_input_tokens":0},"inference_geo":"global","iterations":[{"input_tokens":2,"output_tokens":1355,"cache_read_input_tokens":0,"cache_creation_input_tokens":1145,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":1145},"type":"message"}],"speed":"standard","fallback_credit":null}],"place":"Cape Town, South Africa","castMs":12795,"situation":"Friends.","topic":null}
+{"secrets":{"Luke":"You're trying to make Megan properly laugh today.","Megan":"You only laugh at things that actually make you laugh, and you say so when a joke falls flat."}}
+{"who":"Luke","text":"Swapped my sat shift with themba. I'm free sat morning so you don't have to find someone for the dogs","posted":true,"at":"2026-12-10T08:30","checkin":"2026-12-10T08:30"}
+{"who":"Megan","text":"Wait what. You don't have to do that","posted":true,"at":"2026-12-10T08:41","checkin":"2026-12-10T08:41"}
+{"who":"Megan","text":"You're on earlies all week. You need the sleep","posted":true,"at":"2026-12-10T08:43","checkin":"2026-12-10T08:43"}
+{"who":"Luke","text":"I'm not doing it for you. Themba owed me one and I want the braai cooler back","posted":true,"at":"2026-12-10T08:58","checkin":"2026-12-10T08:58"}
+{"who":"Megan","text":"The cooler has been in my boot since october","posted":true,"at":"2026-12-10T09:02","checkin":"2026-12-10T09:02"}
+{"who":"Luke","text":"So that's why the car smells like that","posted":true,"at":"2026-12-10T09:02","checkin":"2026-12-10T09:02"}
+{"who":"Megan","text":"Don't","posted":true,"at":"2026-12-10T09:05","checkin":"2026-12-10T09:05"}
+{"who":"Luke","text":"Sorry. It was the best I had","posted":true,"at":"2026-12-10T09:05","checkin":"2026-12-10T09:05"}
+{"who":"Megan","text":"That didn't do it","posted":true,"at":"2026-12-10T09:06","checkin":"2026-12-10T09:06"}
+{"who":"Luke","text":"Did the clinic move your tuesday or is that still up in the air","posted":true,"at":"2026-12-10T13:10","checkin":"2026-12-10T13:10"}
+{"who":"Megan","text":"Moved to wednesday. Dr naidoo's idea, not mine","posted":true,"at":"2026-12-10T13:52","checkin":"2026-12-10T13:52"}
+{"who":"Megan","text":"She has a whole spreadsheet now","posted":true,"at":"2026-12-10T13:53","checkin":"2026-12-10T13:53"}
+{"who":"Luke","text":"You still want the dogs at 7 or 7:30 sat","posted":true,"at":"2026-12-10T19:40","checkin":"2026-12-10T19:40"}
+{"who":"Luke","text":"I'll bring the cooler if you bring the ice. Don't bring the ice in the cooler this time","posted":true,"at":"2026-12-10T19:44","checkin":"2026-12-10T19:44"}
+{"who":"Megan","text":"7:30. And I'll bring ice, not the cooler, that's the arrangement","posted":true,"at":"2026-12-10T19:51","checkin":"2026-12-10T19:51"}
+{"who":"Megan","text":"You're not funny luke","posted":true,"at":"2026-12-10T19:52","checkin":"2026-12-10T19:52"}
+{"who":"Luke","text":"I'm a little funny","posted":true,"at":"2026-12-10T19:52","checkin":"2026-12-10T19:52"}
+{"who":"Megan","text":"A little","posted":true,"at":"2026-12-10T19:58","checkin":"2026-12-10T19:58"}
+{"who":"Luke","text":"Working or still in bed","posted":true,"at":"2026-12-11T07:12","checkin":"2026-12-11T07:12"}
+{"who":"Megan","text":"Working. Scottie has his bandage back on because he ate the first one","posted":true,"at":"2026-12-11T07:25","checkin":"2026-12-11T07:25"}
+{"who":"Luke","text":"Of course he did","posted":true,"at":"2026-12-11T07:26","checkin":"2026-12-11T07:26"}
+{"who":"Luke","text":"Mike asked if we get extra pay for cricket call-outs. I said only if the ball hits us. He didn't laugh","posted":true,"at":"2026-12-11T12:17","checkin":"2026-12-11T12:17"}
+{"who":"Megan","text":"That's not a joke luke, that's you telling me about Mike","posted":true,"at":"2026-12-11T12:30","checkin":"2026-12-11T12:30"}
+{"who":"Luke","text":"It's a bit of one","posted":true,"at":"2026-12-11T12:31","checkin":"2026-12-11T12:31"}
+{"who":"Megan","text":"Mike is not a bit","posted":true,"at":"2026-12-11T12:33","checkin":"2026-12-11T12:33"}
+{"who":"Luke","text":"Can you be in a good mood at 7:30 sat","posted":true,"at":"2026-12-11T16:05","checkin":"2026-12-11T16:05"}
+{"who":"Megan","text":"I'm in a good mood at 7:30 sat. It's the dogs who aren't","posted":true,"at":"2026-12-11T16:40","checkin":"2026-12-11T16:40"}
+{"who":"Luke","text":"Fair","posted":true,"at":"2026-12-11T16:41","checkin":"2026-12-11T16:41"}
+{"who":"Megan","text":"Still on for the dogs or did you get a better offer","posted":true,"at":"2026-12-11T18:15","checkin":"2026-12-11T18:15"}
+{"who":"Luke","text":"Themba's cooler is in my boot. Ice is your job","posted":true,"at":"2026-12-11T18:20","checkin":"2026-12-11T18:20"}
+{"who":"Megan","text":"Ice is always my job","posted":true,"at":"2026-12-11T18:21","checkin":"2026-12-11T18:21"}
+{"who":"Luke","text":"What do you call a vet who only treats cats","posted":true,"at":"2026-12-11T19:03","checkin":"2026-12-11T19:03"}
+{"who":"Megan","text":"No. Don't do the vet ones. I have Dr Naidoo's spreadsheet to think about","posted":true,"at":"2026-12-11T19:20","checkin":"2026-12-11T19:20"}
+{"who":"Luke","text":"I'm going to make you laugh before sat. I'm counting it as a project","posted":true,"at":"2026-12-11T19:40","checkin":"2026-12-11T19:40"}
+{"who":"Megan","text":"Good luck. You've had one attempt today and it was Mike","posted":true,"at":"2026-12-11T19:44","checkin":"2026-12-11T19:44"}
+{"who":"Luke","text":"Mike was a warm-up","posted":true,"at":"2026-12-11T19:44","checkin":"2026-12-11T19:44"}
+{"who":"Luke","text":"[photo: a bag of ice with a sticky label that says ICE in capitals]","posted":true,"at":"2026-12-11T21:30","checkin":"2026-12-11T21:30"}
+{"who":"Megan","text":"Is that from the cooler","posted":true,"at":"2026-12-11T21:31","checkin":"2026-12-11T21:31"}
+{"who":"Luke","text":"Obviously","posted":true,"at":"2026-12-11T21:31","checkin":"2026-12-11T21:31"}
+{"who":"Megan","text":"Ok that's a little funny","posted":true,"at":"2026-12-11T21:50","checkin":"2026-12-11T21:50"}
+{"who":"Luke","text":"A little","posted":true,"at":"2026-12-11T21:50","checkin":"2026-12-11T21:50"}
+{"who":"Megan","text":"Don't push it","posted":true,"at":"2026-12-11T21:51","checkin":"2026-12-11T21:51"}
+{"who":"Luke","text":"Did Scottie's leg come out ok","posted":true,"at":"2026-12-11T23:40","checkin":"2026-12-11T23:40"}
+{"who":"Megan","text":"Scottie is fine. Scottie is asleep on my bed with the bandage in his mouth again","posted":true,"at":"2026-12-11T23:52","checkin":"2026-12-11T23:52"}
+{"who":"Luke","text":"Leaving now. Cooler's in the boot, I checked it twice","posted":true,"at":"2026-12-12T07:02","checkin":"2026-12-12T07:02"}
+{"who":"Megan","text":"Did you check the ice","posted":true,"at":"2026-12-12T07:03","checkin":"2026-12-12T07:03"}
+{"who":"Luke","text":"The ice is your job. It's in your freezer","posted":true,"at":"2026-12-12T07:03","checkin":"2026-12-12T07:03"}
+{"who":"Megan","text":"Scottie has the bandage in his mouth again. I'm not even mad anymore","posted":true,"at":"2026-12-12T07:19","checkin":"2026-12-12T07:19"}
+{"who":"Luke","text":"Tell him I'm not walking him if he keeps doing that","posted":true,"at":"2026-12-12T07:20","checkin":"2026-12-12T07:20"}
+{"who":"Megan","text":"He's already sitting on it. He knows","posted":true,"at":"2026-12-12T07:21","checkin":"2026-12-12T07:21"}
+{"who":"Luke","text":"Parked. Bringing the cooler up the path so it doesn't look like I stole it","posted":true,"at":"2026-12-12T07:41","checkin":"2026-12-12T07:41"}
+{"who":"Megan","text":"Too late. Mrs Abrahams saw you","posted":true,"at":"2026-12-12T07:42","checkin":"2026-12-12T07:42"}
+{"who":"Luke","text":"Did she say anything","posted":true,"at":"2026-12-12T07:44","checkin":"2026-12-12T07:44"}
+{"who":"Megan","text":"She asked if you're the paramedic or the one who owes everyone money","posted":true,"at":"2026-12-12T07:45","checkin":"2026-12-12T07:45"}
+{"who":"Luke","text":"Both are true","posted":true,"at":"2026-12-12T07:46","checkin":"2026-12-12T07:46"}
+{"who":"Luke","text":"Here's one for you. Why did the vet bring a ladder to the dog show","posted":true,"at":"2026-12-12T07:50","checkin":"2026-12-12T07:50"}
+{"who":"Megan","text":"No","posted":true,"at":"2026-12-12T07:52","checkin":"2026-12-12T07:52"}
+{"who":"Luke","text":"Because the dogs were all on the top shelf","posted":true,"at":"2026-12-12T07:52","checkin":"2026-12-12T07:52"}
+{"who":"Megan","text":"Not even a little","posted":true,"at":"2026-12-12T07:53","checkin":"2026-12-12T07:53"}
+{"who":"Luke","text":"Attempt two","posted":true,"at":"2026-12-12T07:53","checkin":"2026-12-12T07:53"}
+{"who":"Megan","text":"Attempt two was a worse version of attempt one. Scottie just rolled over on the bandage","posted":true,"at":"2026-12-12T07:54","checkin":"2026-12-12T07:54"}
+{"who":"Megan","text":"Ice is in the cooler. Don't say anything","posted":true,"at":"2026-12-12T08:30","checkin":"2026-12-12T08:30"}
+{"who":"Luke","text":"I wasn't going to say anything","posted":true,"at":"2026-12-12T08:31","checkin":"2026-12-12T08:31"}
+{"who":"Luke","text":"Are you bringing the good chairs this afternoon or are we on the plastic ones again","posted":true,"at":"2026-12-12T08:31","checkin":"2026-12-12T08:31"}

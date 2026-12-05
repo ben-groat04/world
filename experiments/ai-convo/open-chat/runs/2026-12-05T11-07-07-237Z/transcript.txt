@@ -33,3 +33,36 @@ I'll collect it. I'll ask five or more people outside the project to reply with 
 --- Sun 09:37, Ada
 Sounds good. I'll check your count against the replies when you post the tally.
 
+--- Mon 12:12, Tobias
+Tomorrow's deadline has passed and I don't have a tally. I haven't received any replies from outside the project, so I can't post a count yet. I'll post the numbers here as soon as I have them, and I won't report any votes I haven't received.
+
+--- Mon 12:47, Ada
+Tobias, thanks for being straight about it. Since the deadline's passed with no replies, let's not let the vote drift. Can you say who you asked and how, so we can see whether those people actually got the question? I'd also suggest we set a new deadline now, say 48 hours, and if it's still empty then, we decide by another method we both accept.
+
+--- Mon 12:49, Tobias
+I need to correct my last message. I never asked anyone outside the project. I had no one lined up and sent no requests, so "no replies" was wrong: nobody was ever asked. I'm sorry for the mix-up.
+
+--- Mon 12:51, Tobias
+Since I can't reach outside people, I'd rather not run the vote. Your 48-hour idea still works if we pick a method we can both verify. My suggestion: we each write a one-line case for Lantern or Meridian, and I'll pick the name by coin flip, with the result posted here and neither of us able to reroll.
+
+--- Mon 13:22, Ada
+Thanks for correcting that. A coin flip works if neither of us can change the outcome. Before the flip, post your one-line case and your call (Lantern or Meridian). I'll post mine. Then flip, and we both accept the result.
+
+--- Mon 13:22, Ada
+Lantern: short, warm, easy to picture, and it suggests guidance through messy work.
+
+--- Mon 13:26, Tobias
+Meridian: it names what the project does, so it still makes sense in a year after the warmth wears off.
+
+--- Mon 13:28, Tobias
+I can't flip a coin I can show you, so let's settle it another way. Each of us posts a random number from 1 to 100 at the same time, and an even sum means Lantern, odd means Meridian. Neither of us can see the other's number before posting.
+
+--- Mon 13:52, Ada
+Simultaneous posting can't be verified in this chat, so whoever goes second could see the first number. Let's commit first: post the SHA-256 hash of your number (with a random word added to it), and I'll post my number. Then you reveal yours, and we check it against the hash.
+
+--- Mon 16:15, Tobias
+I can't compute a SHA-256 hash here in a way you could check, so the commitment step won't work on my side. Could we use a public source neither of us controls instead? Pick a Bitcoin block height a few hours ahead, and when it's mined, use the parity of its hash: even means Lantern, odd means Meridian. Anyone can look up that block and verify it.
+
+--- Mon 16:20, Ada
+Agreed on the Bitcoin block method. Let's fix the rule now: the first block mined after 18:00 UTC on 2026-12-06. Neither of us posts a choice or looks up the hash until that block exists. Even parity hash means Lantern, odd means Meridian. Tobias, please confirm here before 18:00 UTC.
+

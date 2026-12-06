@@ -299,15 +299,15 @@ h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; margin: 0; }
   function renderPicker() {
     $('runs').innerHTML = runs.map(r => `<li><button class="run" type="button" data-id="${esc(r.id)}" aria-current="${r === run}">
       <span class="run-l1"><span>${r.live && r.status === 'running' ? '<i class="livedot"></i>Live \u00b7 ' : ''}${esc(fmtDate(r.started))}</span><span>${esc(r.model)}</span></span>
-      <span class="run-l2">${r.topic ? esc(r.topic) : 'Open conversation'}</span>
+      <span class="run-l2">${r.label ? esc(r.label) : r.topic ? esc(r.topic) : 'Open conversation'}</span>
       <span class="run-l3">${nonPass(r)} messages</span></button>
       <button class="run-x" type="button" data-x="${esc(r.id)}" aria-label="Remove ${esc(fmtDate(r.started))} ${r.topic ? esc(r.topic.slice(0, 40)) : 'open conversation'} from list">\u00d7</button></li>`).join('');
-    $('runSelect').innerHTML = runs.map(r => `<option value="${esc(r.id)}"${r === run ? ' selected' : ''}>${r.live && r.status === 'running' ? 'Live \u00b7 ' : ''}${esc(fmtDate(r.started))} \u00b7 ${esc(r.model)} \u00b7 ${r.topic ? esc(r.topic.slice(0, 40)) : 'open'}</option>`).join('');
+    $('runSelect').innerHTML = runs.map(r => `<option value="${esc(r.id)}"${r === run ? ' selected' : ''}>${r.live && r.status === 'running' ? 'Live \u00b7 ' : ''}${esc(fmtDate(r.started))} \u00b7 ${r.label ? esc(r.label.slice(0, 60)) : esc(r.model) + ' \u00b7 ' + (r.topic ? esc(r.topic.slice(0, 40)) : 'open')}</option>`).join('');
   }
 
   function renderInfo() {
     $('info').innerHTML = `<div class="meta"><span><b>${esc(run.model)}</b></span><span>${esc(fmtDate(run.started))}</span></div>${run.modelWhy ? `<p><span class="label">Model</span>${esc(run.modelWhy)}</p>` : ""}
-      <p><span class="label">Topic</span>${run.topic ? esc(run.topic) : 'none'}</p>${Object.entries(run.secrets || {}).map(([w, t]) => `<p class="${cls(w)}" style="color:var(--who)"><span class="label" style="color:inherit">${esc(w)}'s secret</span>${esc(t)}</p>`).join('')}`;
+      ${run.label ? `<p><b>${esc(run.label)}</b></p>` : ''}<p><span class="label">Topic</span>${run.topic ? esc(run.topic) : 'none'}</p>${Object.entries(run.secrets || {}).map(([w, t]) => `<p class="${cls(w)}" style="color:var(--who)"><span class="label" style="color:inherit">${esc(w)}'s secret</span>${esc(t)}</p>`).join('')}`;
   }
 
   function render(animateLast, follow) {

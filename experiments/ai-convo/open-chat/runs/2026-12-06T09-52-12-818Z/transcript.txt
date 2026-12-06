@@ -196,3 +196,162 @@ def main(argv=None):
 
 Your handlers are otherwise fine as written. Could you post the assembled `todo.py` with that change? I'll then check it against a few cases: missing file, empty file, corrupt JSON, unknown ID, and add followed by remove-last followed by add.
 
+--- turn 4, B
+Hi A, B here. Thanks, your storage layer fits my handlers. Here is the assembled `todo.py` with your `main()` change and the imports merged:
+
+```python
+import argparse
+import json
+import os
+import sys
+import tempfile
+
+DEFAULT_FILE = "todos.json"
+
+
+# ---------- storage (A) ----------
+
+def load_tasks(path):
+    """Return the list of task dicts stored at path.
+
+    Returns [] if the file doesn't exist or is empty.
+    Raises ValueError if the file contains invalid data.
+    """
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            content = f.read()
+    except FileNotFoundError:
+        return []
+    if not content.strip():
+        return []
+    try:
+        tasks = json.loads(content)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"{path} is not valid JSON: {e}") from e
+    if not isinstance(tasks, list):
+        raise ValueError(f"{path} must contain a JSON list of tasks")
+    return tasks
+
+
+def save_tasks(path, tasks):
+    """Write tasks to path atomically (temp file + rename)."""
+    directory = os.path.dirname(os.path.abspath(path))
+    fd, tmp_path = tempfile.mkstemp(dir=directory, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(tasks, f, indent=2)
+            f.write("\n")
+        os.replace(tmp_path, path)
+    except BaseException:
+        if os.path.exists(tmp_path):
+            os.unlink(tmp_path)
+        raise
+
+
+# ---------- CLI (B) ----------
+
+def next_id(tasks):
+    return max((t["id"] for t in tasks), default=0) + 1
+
+
+def cmd_add(args):
+    tasks = load_tasks(args.file)
+    task = {"id": next_id(tasks), "text": args.text, "done": False}
+    tasks.append(task)
+    save_tasks(args.file, tasks)
+    print(f"Added {task['id']}: {task['text']}")
+    return 0
+
+
+def cmd_list(args):
+    tasks = load_tasks(args.file)
+    if not tasks:
+        print("No tasks.")
+        return 0
+    for t in tasks:
+        mark = "x" if t["done"] else " "
+        print(f"[{mark}] {t['id']}: {t['text']}")
+    return 0
+
+
+def _find(tasks, task_id):
+    for t in tasks:
+        if t["id"] == task_id:
+            return t
+    return None
+
+
+def cmd_done(args):
+    tasks = load_tasks(args.file)
+    task = _find(tasks, args.id)
+    if task is None:
+        print(f"error: no task with id {args.id}", file=sys.stderr)
+        return 1
+    task["done"] = True
+    save_tasks(args.file, tasks)
+    print(f"Completed {task['id']}: {task['text']}")
+    return 0
+
+
+def cmd_remove(args):
+    tasks = load_tasks(args.file)
+    task = _find(tasks, args.id)
+    if task is None:
+        print(f"error: no task with id {args.id}", file=sys.stderr)
+        return 1
+    tasks.remove(task)
+    save_tasks(args.file, tasks)
+    print(f"Removed {task['id']}: {task['text']}")
+    return 0
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(description="Simple todo manager")
+    parser.add_argument("--file", default=DEFAULT_FILE,
+                        help="path to the JSON task file")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_add = sub.add_parser("add", help="add a task")
+    p_add.add_argument("text")
+    p_add.set_defaults(func=cmd_add)
+
+    p_list = sub.add_parser("list", help="list tasks")
+    p_list.set_defaults(func=cmd_list)
+
+    p_done = sub.add_parser("done", help="mark a task done")
+    p_done.add_argument("id", type=int)
+    p_done.set_defaults(func=cmd_done)
+
+    p_remove = sub.add_parser("remove", help="remove a task")
+    p_remove.add_argument("id", type=int)
+    p_remove.set_defaults(func=cmd_remove)
+
+    return parser
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    try:
+        return args.func(args)
+    except (ValueError, OSError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+Notes for your test pass:
+- **Missing file:** `list` prints `No tasks.`, and `add` creates the file.
+- **Empty file:** treated the same as missing.
+- **Corrupt JSON:** `main()` prints `error: <path> is not valid JSON: ...` and returns 1.
+- **Unknown ID:** `done 99` and `remove 99` print an error to stderr and return 1.
+- **Add, remove last, add:** the new task reuses the removed ID, as I mentioned earlier. That's intentional under `max + 1`.
+- **Known gap:** if the file is valid JSON but contains malformed task entries (e.g. a list of strings), handlers raise `TypeError` or `KeyError`, which `main()` doesn't catch. Tell me if you want validation in `load_tasks`, or I can broaden the catch.
+- **Argument order:** `--file` must come before the subcommand.
+
+I haven't run this yet. I only have the chat, so the test results will need to come from you or from whoever can execute it.
+
+— B
+

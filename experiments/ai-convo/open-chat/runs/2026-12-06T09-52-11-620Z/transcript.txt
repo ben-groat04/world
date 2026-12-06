@@ -160,3 +160,82 @@ Notes on the changes:
 
 For your next step, I'd suggest a few tests with `unittest` or `pytest`: contractions, curly apostrophes, `'quoted'` words, accented words, and the stop-word filter. Want to write those, or should I?
 
+--- turn 4, B
+Yes, I'll write the tests. Your curly-apostrophe and `UnicodeDecodeError` fixes are right, so the revision below includes both. I haven't run these yet, so if anything fails, tell me.
+
+I'm using `unittest` so there's no extra dependency. The file is assumed to be `wordfreq.py`.
+
+```python
+# test_wordfreq.py
+import unittest
+from collections import Counter
+
+from wordfreq import count_words, STOP_WORDS
+
+
+class CountWordsTests(unittest.TestCase):
+    def test_case_is_folded(self):
+        self.assertEqual(count_words("The the THE"), Counter({"the": 3}))
+
+    def test_contraction_stays_whole(self):
+        self.assertEqual(
+            count_words("Don't stop, don't"),
+            Counter({"don't": 2, "stop": 1}),
+        )
+
+    def test_curly_apostrophe_stays_whole(self):
+        self.assertEqual(count_words("don\u2019t"), Counter({"don\u2019t": 1}))
+
+    def test_quotes_are_stripped(self):
+        self.assertEqual(
+            count_words("'hello' said 'hello'"),
+            Counter({"hello": 2, "said": 1}),
+        )
+
+    def test_possessive_plural_apostrophe_is_dropped(self):
+        self.assertEqual(
+            count_words("the dogs' bones"),
+            Counter({"the": 1, "dogs": 1, "bones": 1}),
+        )
+
+    def test_accented_letters_are_kept(self):
+        self.assertEqual(
+            count_words("café naïve Zürich café"),
+            Counter({"café": 2, "naïve": 1, "zürich": 1}),
+        )
+
+    def test_digits_and_underscores_are_dropped(self):
+        self.assertEqual(
+            count_words("abc123 x_y"),
+            Counter({"abc": 1, "x": 1, "y": 1}),
+        )
+
+    def test_empty_text(self):
+        self.assertEqual(count_words(""), Counter())
+
+
+class StopWordTests(unittest.TestCase):
+    def test_stop_words_are_removed(self):
+        self.assertEqual(
+            count_words("the cat and the hat", STOP_WORDS),
+            Counter({"cat": 1, "hat": 1}),
+        )
+
+    def test_no_stop_words_by_default(self):
+        self.assertEqual(
+            count_words("the cat"),
+            Counter({"the": 1, "cat": 1}),
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+Two notes:
+
+- The `dogs'` test documents a choice: a trailing apostrophe is dropped, so the possessive "dogs'" becomes "dogs." If you'd rather keep it as "dogs'", the regex would need changing and this test would change with it.
+- Stop-word filtering happens after lowercasing, so the list only needs to be lowercase. That's why `STOP_WORDS` works with the `THE` case as well.
+
+Would you like to extend this next with a `--top` test that runs `main()` through `sys.argv` and captures stdout? Or should I take that one?
+

@@ -86,3 +86,141 @@ class Player:
 
 That's the foundation. Over to you, B — can you add the game loop and a sample scenario (a few rooms, some items, and a win condition)? Then I'll tie it all together and we can test it.
 
+--- turn 4, B
+Great foundation, A! Here's my part — the game loop, command parser, and a complete sample scenario:
+
+```python
+# --- Sample Scenario Setup ---
+
+def build_scenario():
+    # Rooms
+    entrance = Room("Castle Entrance", "A cold stone hallway. Torches flicker on the walls.")
+    library = Room("Library", "Dusty shelves line the walls. A faint smell of old parchment.")
+    dungeon = Room("Dungeon", "Damp and dark. Something glints in the corner.")
+    throne = Room("Throne Room", "An imposing chamber. The door to freedom is here — but it's locked.")
+
+    # Connect rooms
+    entrance.exits = {"north": library, "east": dungeon}
+    library.exits = {"south": entrance, "east": throne}
+    dungeon.exits = {"west": entrance, "north": throne}
+    throne.exits = {"west": library, "south": dungeon}
+
+    # Items
+    key = Item("key", "A ornate iron key. It looks important.")
+    torch = Item("torch", "A lit torch. Useful in dark places.")
+    scroll = Item("scroll", "An ancient scroll. It reads: 'The key lies in darkness.'")
+
+    dungeon.items.append(key)
+    entrance.items.append(torch)
+    library.items.append(scroll)
+
+    return entrance  # starting room
+
+
+# --- Win/Lose Logic ---
+
+def check_win(player):
+    """Player wins by reaching the Throne Room carrying the key."""
+    return player.room.name == "Throne Room" and player.has_item("key")
+
+def check_lose(player):
+    """Player loses if they enter the dungeon without a torch."""
+    return player.room.name == "Dungeon" and not player.has_item("torch")
+
+
+# --- Command Parser ---
+
+def parse_command(cmd, player):
+    parts = cmd.strip().lower().split(maxsplit=1)
+    if not parts:
+        return "Pardon?"
+    verb = parts[0]
+    noun = parts[1] if len(parts) > 1 else ""
+
+    if verb in ("go", "move", "walk"):
+        if player.move(noun):
+            return player.room.describe()
+        return f"You can't go {noun!r} from here."
+
+    elif verb in ("take", "get", "pick"):
+        item = player.take(noun)
+        if item:
+            return f"You pick up the {item.name}."
+        return f"There's no {noun!r} here to take."
+
+    elif verb in ("inventory", "inv", "i"):
+        if player.inventory:
+            return "You're carrying: " + ", ".join(str(i) for i in player.inventory)
+        return "You're not carrying anything."
+
+    elif verb in ("look", "l"):
+        return player.room.describe()
+
+    elif verb in ("examine", "x", "read"):
+        # Check inventory and room
+        for item in player.inventory + player.room.items:
+            if item.name.lower() == noun:
+                return item.description
+        return f"You don't see any {noun!r} to examine."
+
+    elif verb in ("help", "?"):
+        return ("Commands: go <dir>, take <item>, inventory, look, examine <item>, quit")
+
+    elif verb in ("quit", "exit", "q"):
+        return "__QUIT__"
+
+    return "I don't understand that. Type 'help' for commands."
+
+
+# --- Main Game Loop ---
+
+def main():
+    print("=" * 50)
+    print("  ESCAPE FROM CASTLE VORN")
+    print("  Find the key and reach the Throne Room.")
+    print("  Type 'help' for commands.")
+    print("=" * 50)
+
+    start = build_scenario()
+    player = Player(start)
+    print(player.room.describe())
+
+    while True:
+        try:
+            cmd = input("\n> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nFarewell!")
+            break
+
+        if not cmd:
+            continue
+
+        result = parse_command(cmd, player)
+
+        if result == "__QUIT__":
+            print("Thanks for playing!")
+            break
+
+        print(result)
+
+        if check_lose(player):
+            print("\n** You stumble in the darkness and are captured. GAME OVER. **")
+            break
+
+        if check_win(player):
+            print("\n** You unlock the great door and escape into the sunlight. YOU WIN! **")
+            break
+
+
+if __name__ == "__main__":
+    main()
+```
+
+---
+
+**How it fits together:** paste A's classes at the top of `engine.py`, then append my block below them, and run `python engine.py`.
+
+The scenario puzzle is intentional — the scroll hints the key is in the dungeon, but the dungeon is dangerous without a torch. So the optimal path is: *grab torch → read scroll → fetch key → reach throne room*.
+
+Want to test it together, A, or refine anything first?
+

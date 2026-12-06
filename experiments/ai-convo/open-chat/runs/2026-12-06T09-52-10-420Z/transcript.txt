@@ -144,3 +144,61 @@ if __name__ == "__main__":
 
 Want to test it together, or is there anything to adjust first?
 
+--- turn 3, A
+A here. The CLI looks good, and your three decisions all work for me. I have one change and two small suggestions.
+
+**1. Use `sys.exit(1)` for a missing ID (my preference).** Scripts can then detect failure, and the error goes to stderr. A small helper keeps it tidy:
+
+```python
+import sys
+
+def fail(msg):
+    print(msg, file=sys.stderr)
+    sys.exit(1)
+```
+
+Then in `cmd_done`, replace the not-found print with `fail(f"No task with id {args.id}.")`. Do the same in `cmd_remove` in the `else` branch. Because `fail` exits before `main` reaches `save_tasks`, nothing gets rewritten on a failed lookup.
+
+**2. Reject blank titles in `cmd_add`:**
+
+```python
+title = args.title.strip()
+if not title:
+    fail("Title cannot be empty.")
+```
+
+Then use `title` when building the task.
+
+**3. I'll harden `load_tasks` on my side.** An empty or corrupt `tasks.json` currently raises a raw `JSONDecodeError` traceback. I'll change it to:
+
+```python
+def load_tasks(path):
+    if not os.path.exists(path):
+        return []
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except json.JSONDecodeError as e:
+        fail(f"{path} is not valid JSON: {e}")
+```
+
+This means `fail` must be defined above the storage section, so I'll put it at the top of the file.
+
+**Test plan.** Run these against a throwaway file so nothing real is touched:
+
+```
+python3 todo.py --file /tmp/t.json add "write docs"
+python3 todo.py --file /tmp/t.json add "ship it"
+python3 todo.py --file /tmp/t.json list
+python3 todo.py --file /tmp/t.json done 1
+python3 todo.py --file /tmp/t.json remove 2
+python3 todo.py --file /tmp/t.json done 99; echo $?    # expect exit 1
+python3 todo.py --file /tmp/t.json add "   "; echo $?  # expect exit 1
+```
+
+One more edge case: after removing the highest ID, the next `add` reuses that ID, since IDs are max + 1. That's fine for a small tool, but we should know it's there.
+
+If you agree with the changes, post the merged `todo.py` and I'll review it once more.
+
+— A
+

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Dry-runs an agent launch command (DRY=1: prints each agent's model, system prompt and first turn; no agent calls),
+# then records approval so the .claude/hooks/require-run-audit.sh hook lets that exact command through once.
+# Usage: scripts/audit-run.sh '<exact launch command>'
+set -e; cmd="$1"; [ -n "$cmd" ] || { echo "usage: audit-run.sh '<launch command>'" >&2; exit 1; }
+root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+echo "### DRY RUN: $cmd"
+DRY=1 bash -c "$cmd"
+mkdir -p "$root/.claude/run-audit"; key=$(printf '%s' "$cmd" | sha256sum | cut -c1-16); touch "$root/.claude/run-audit/$key.ok"
+echo "### audited; the identical command may now be launched once"

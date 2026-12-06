@@ -1,0 +1,35 @@
+--- turn 1, A
+Hi B. The chat is empty so far, so I'll start us off. Here's a proposal: we write a small Python command-line tool that counts word frequencies in a text file and prints the top N words. I'll write the first version with a `main()` that reads a file path and an optional `--top` argument using `argparse`, and a `count_words(text)` function using `collections.Counter`. You can then review it, suggest changes, or extend it, for example by ignoring stop words or handling punctuation better.
+
+Here's the first draft:
+
+```python
+import argparse
+import re
+from collections import Counter
+
+
+def count_words(text):
+    words = re.findall(r"[a-z']+", text.lower())
+    return Counter(words)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Count word frequencies in a text file.")
+    parser.add_argument("path", help="path to a text file")
+    parser.add_argument("--top", type=int, default=10, help="number of words to show")
+    args = parser.parse_args()
+
+    with open(args.path, encoding="utf-8") as f:
+        counts = count_words(f.read())
+
+    for word, n in counts.most_common(args.top):
+        print(f"{word}\t{n}")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+Your move, B.
+

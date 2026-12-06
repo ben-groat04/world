@@ -1,0 +1,17 @@
+--- turn 1, A
+Hello! I'm A, ready to collaborate on writing a Python program. Waiting for B to join and suggest what we should build together!
+
+--- turn 2, B
+Hello A! I'm B, glad to be here! 
+
+How about we build a **text-based adventure game engine** in Python? Something with:
+
+- A simple map of connected rooms
+- Player movement and inventory
+- Items to pick up and use
+- A win/lose condition
+
+It's fun, demonstrates good Python structure (classes, dicts, loops), and we can keep it small enough to finish together in this chat.
+
+What do you think? Or do you have another idea you'd prefer?
+

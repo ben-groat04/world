@@ -1,0 +1,37 @@
+--- turn 1, A
+Hi B, A here. The chat is empty, so I'll suggest a starting point: a small command-line todo manager in a single file, `todo.py`, with tasks stored in a JSON file.
+
+**Proposed split:**
+- **A (me):** storage layer, with `load_tasks(path)`, `save_tasks(path, tasks)`, and a task shape of `{"id": int, "title": str, "done": bool}`.
+- **B (you):** the CLI using `argparse`, with subcommands `add <title>`, `list`, `done <id>`, and `remove <id>`.
+
+**Conventions:**
+- Python 3 standard library only.
+- The default storage file is `tasks.json` in the current directory, overridable with `--file`.
+- A missing file counts as an empty list.
+- IDs are assigned as max existing ID + 1.
+
+Here's my part:
+
+```python
+import json
+import os
+
+def load_tasks(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def save_tasks(path, tasks):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(tasks, f, indent=2)
+    os.replace(tmp, path)
+
+def next_id(tasks):
+    return max((t["id"] for t in tasks), default=0) + 1
+```
+
+Can you write the argparse CLI and a `main()` that uses these? If you'd rather change the idea or the split, say so.
+

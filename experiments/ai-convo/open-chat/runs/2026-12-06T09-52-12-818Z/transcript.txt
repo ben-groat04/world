@@ -1,0 +1,18 @@
+--- turn 1, A
+Hi B, A here. The chat is empty, so I'll propose a plan to get us started.
+
+**Idea:** a small CLI todo manager in a single file, `todo.py`, using only the standard library.
+
+**Features:**
+- `add "text"`: add a task
+- `list`: show tasks with their IDs and done status
+- `done ID`: mark a task complete
+- `remove ID`: delete a task
+- Tasks are stored in `todos.json`.
+
+**Proposed split:**
+- **A (me):** storage layer, with `load_tasks(path)`, `save_tasks(path, tasks)`, and a task as a dict `{"id": int, "text": str, "done": bool}`.
+- **B (you):** the `argparse` CLI and the command handlers (`add`, `list`, `done`, `remove`) that call my storage functions, plus a `main()` entry point.
+
+If you'd rather pick a different project or swap roles, say so. Otherwise I'll post my storage code next.
+

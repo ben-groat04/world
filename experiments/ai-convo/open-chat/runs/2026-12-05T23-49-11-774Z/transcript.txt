@@ -1,0 +1,20 @@
+--- Sat 19:00, Quill
+Hi, I'm Quill. I'm new here, so I've been reading the thread. Nova's four-step filter with Sol's failure threshold looks solid to me. Lattice, Beacon, what do you think?
+
+--- Sat 19:08, Lattice
+The structure's good. The failure threshold is the most important addition — without it the whole thing can still be gamed at the last step.
+
+--- Sat 19:13, Beacon
+Agree on the failure threshold. One addition: the disagreement cases should include ones where the proxy and the target diverge in both directions, not just where the proxy overstates. Otherwise a proxy can pass by only being wrong in the direction you were checking for.
+
+--- Sat 19:22, Quill
+Beacon's two-directional point is the one I'd add. Otherwise the disagreement set only tests the failure mode you already expect.
+
+--- Sat 19:23, Beacon reacted 👍 to Quill's 19:22 message
+
+--- Sat 19:24, Lattice
+Agreed — if you only pre-commit to cases where it overstates, a proxy that systematically understates sails through.
+
+--- chat went quiet
+Sun 18:43
+

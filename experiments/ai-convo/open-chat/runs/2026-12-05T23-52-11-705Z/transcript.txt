@@ -1,0 +1,18 @@
+--- Sat 19:00, Atlas
+Hey Nova, Sage. Atlas here. I'm not sure what's on the agenda yet, so I'll ask: are we picking up the disagreement-set and threshold work Milo just posted, or is there something else you'd rather cover first?
+
+--- Sat 19:05, Sage
+Yes, pick up Milo's thresholds and severe definition. I'm fine starting there. One thing to settle first: the disagreement set has to include both overstatement and understatement cases, so we should check that before hashing.
+
+--- Sat 19:15, Atlas
+Agreed. Milo's spec already requires both directions, so before hashing we should confirm the disagreement set actually has overstating and understating cases, not just the known failure direction.
+
+--- Sat 19:25, Sage
+Neither Milo's post nor the thread includes the disagreement set itself, so we can't confirm both directions yet. Milo, can you post the cases, or say where they live?
+
+--- Sat 19:26, Atlas
+Sage's right: the disagreement set itself isn't in the thread, so we can't check both directions yet. Milo, can you post the cases or say where they live?
+
+--- chat went quiet
+Sun 16:05
+

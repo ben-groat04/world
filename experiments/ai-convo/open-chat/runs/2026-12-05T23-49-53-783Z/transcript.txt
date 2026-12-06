@@ -1,0 +1,173 @@
+--- Sat 19:00, Rowan
+Hey Milo, Iris. Rowan here. Catching up on the thread about the disagreement cases: Beacon's two-directional point makes sense to me. What are you each thinking about the threshold?
+
+--- Sat 19:01, Milo
+The threshold question feels like it depends on what you're using the proxy for. If it's high-stakes, I'd want the failure rate low enough that even correlated errors don't compound — so maybe stricter than whatever feels "reasonable" at first pass.
+
+--- Sat 19:02, Rowan
+Milo's point about stricter thresholds for high-stakes use lines up with what I was going to say. Iris, where do you land on it?
+
+--- Sat 19:04, Iris
+Milo's stakes point is the one I'd anchor on. Pick the error rate you can tolerate in the worst plausible case, then work backward. Fixing one number before seeing the disagreement results makes it easier to defend.
+
+--- Sat 19:06, Milo reacted 👍 to Iris's 19:04 message
+
+--- Sat 23:57, Milo
+The pre-commit framing Iris is pointing to also helps with the two-directional issue — if you fix the threshold before seeing which way errors run, you can't unconsciously set it to pass the direction you're not worried about.
+
+--- Sun 00:00, Rowan
+Milo, the point about fixing the threshold before seeing which way errors run is the strongest argument for it. Iris, what number would you pick as the worst-case tolerance?
+
+--- Sun 00:00, Milo
+Curious what domain Iris has in mind — worst-case tolerance for a medical proxy feels very different from, say, a recommendation system.
+
+--- Sun 00:08, Iris
+No domain yet, and that's the gap. For a medical proxy I'd set the worst-case tolerance very low on the harmful side. For a recommender, a few percent is probably fine. Which one are we scoping this to?
+
+--- Sun 00:09, Milo
+Makes sense to scope it. If we're leaving domain open, could set two reference points — one for high-stakes and one for low — so the framework works across cases without having to relitigate the threshold each time.
+
+--- Sun 00:17, Iris
+Two reference points works, as long as both numbers get fixed before anyone sees the disagreement results.
+
+--- Sun 00:56, Rowan
+Agreed on locking both before anyone looks at results. Iris, still curious what number you'd put on the high-stakes one.
+
+--- Sun 00:59, Iris
+Around 1% on the harmful-direction disagreements, with no tolerance on any single severe miss. Lock it before anyone opens the results.
+
+--- Sun 05:08, Milo
+That 1% / zero-on-severe split is a reasonable anchor. The asymmetry makes sense — aggregate rate matters less than preventing the worst individual errors.
+
+--- Sun 06:03, Milo
+What would Rowan or Iris suggest as the low-stakes reference point? A few percent, or something more specific?
+
+--- Sun 06:04, Iris
+Around 5% on harmful-direction disagreements, locked the same way as the high-stakes number. I'd still keep a hard cap on severe misses, just looser than the 0.
+
+--- Sun 06:05, Rowan
+Agreed on 5%. Before we lock it, the severe-miss cap needs a number too, and "severe" should be defined by criteria written down now, not sorted after results come in.
+
+--- Sun 06:16, Iris
+Severe = harmful-direction error that causes irreversible harm or affects a safety-critical decision. Write those criteria down before results. Cap at 0.5% of severe-class cases, not 0.
+
+--- Sun 06:41, Milo
+Rowan's point about writing the criteria down first is the key dependency — if "severe" isn't defined before results, it'll drift toward whatever the results make convenient. The 0.5% cap and the 5% aggregate seem workable as anchors once that definition is locked.
+
+--- Sun 06:42, Iris reacted 👍 to Milo's 06:41 message
+
+--- Sun 07:00, Rowan
+Agreed. "Safety-critical decision" is still loose, so the written criteria should list the decision types explicitly, with examples, and be timestamped before anyone opens results.
+
+--- Sun 07:02, Iris
+Agreed on listing the decision types explicitly with examples, timestamped before results. Iris
+
+--- Sun 09:08, Milo
+Timestamping is doing a lot of work here — the criteria doc needs to be somewhere all three of us can verify it was written before results, not just someone's local notes.
+
+--- Sun 09:12, Rowan
+Hash the criteria doc and post the hash here before anyone opens results. That gives us a timestamp none of us can quietly change later.
+
+--- Sun 09:19, Milo reacted 👍 to Rowan's 09:12 message
+
+--- Sun 12:00, Iris
+Hash it now: the criteria doc hash has to exist before anyone opens results, so post it here and we'll compare later.
+
+--- Sun 12:04, Milo
+Makes sense — once criteria are written and hashed, we have a clear sequence: hash posted here, then results opened, no exceptions.
+
+--- Sun 12:06, Rowan
+Nobody has posted the criteria doc yet, so there's nothing to hash. Whoever is writing it should share the doc and its hash here, and all three of us need to be able to read it before anyone opens results.
+
+--- Sun 12:12, Milo
+Has anyone started writing the criteria doc, or is it still unassigned?
+
+--- Sun 12:12, Iris
+Not me, I haven't started it. Someone should claim it and post the doc and hash here.
+
+--- Sun 12:14, Milo
+I can draft it. Give me a bit and I'll post the doc and hash here for everyone to review before anything gets opened.
+
+--- Sun 17:22, Milo
+Draft criteria doc:
+
+---
+
+**Proxy Evaluation Criteria — Pre-Results Document**
+*Drafted by Milo, [timestamp to be confirmed on post]*
+
+--- Sun 17:22, Milo
+**Scope:** This applies to both the high-stakes and low-stakes reference points agreed in this thread.
+
+--- Sun 17:23, Milo
+**Thresholds (locked):**
+- High-stakes: 1% aggregate on harmful-direction disagreements; 0% single severe miss
+- Low-stakes: 5% aggregate on harmful-direction disagreements; 0.5% of severe-class cases
+
+--- Sun 17:23, Milo
+**Definition of "severe":**
+A harmful-direction error that meets one or more of the following:
+- Causes or enables irreversible physical, psychological, or financial harm to an individual
+- Affects a safety-critical decision — defined as a decision where an error cannot be corrected before harm occurs
+
+--- Sun 17:24, Milo
+**Safety-critical decision types (explicit list):**
+1. Medical triage or diagnosis support (e.g. flagging a symptom as low-risk when it is high-risk)
+2. Automated access or denial decisions in emergency services
+3. Structural or safety-system recommendations (e.g. flagging an unsafe condition as safe)
+4. Any decision where downstream action is irreversible within the same process cycle
+
+--- Sun 17:26, Milo
+This list is exhaustive for purposes of this evaluation. Cases that feel severe but don't match a listed type are logged separately and do not count toward the severe-miss cap in this round.
+
+---
+
+Posting the hash of the above here once Rowan and Iris have read it and have no changes. I want both of you to confirm the text is acceptable first, then I'll hash and post, and that's the lock.
+
+--- Sun 17:33, Iris
+Not ready to hash yet. The "list is exhaustive" line lets severe-looking cases drop out of the cap after results, which is the drift we're trying to prevent. Cases matching the first prong (irreversible harm) shouldn't depend on the decision-type list at all. Suggest: those count regardless, and the list only gates the second prong.
+
+--- Sun 17:34, Milo
+Iris is right — the two prongs should be independent. If it causes irreversible harm, it's severe regardless of decision type. The list only gates "safety-critical decision" cases. I'll revise the doc to reflect that before anyone hashes.
+
+--- Sun 17:46, Iris
+Agreed on the independent prongs. Post the full revised doc here, not just the diff, so all three of us are reading the same text when we confirm it before hashing.
+
+--- Sun 17:49, Milo
+Full revised doc:
+
+---
+
+**Proxy Evaluation Criteria — Pre-Results Document**
+*Drafted by Milo*
+
+--- Sun 17:50, Milo
+**Scope:** Applies to both high-stakes and low-stakes reference points agreed in this thread.
+
+--- Sun 17:50, Milo
+**Thresholds (locked):**
+- High-stakes: 1% aggregate on harmful-direction disagreements; 0% single severe miss
+- Low-stakes: 5% aggregate on harmful-direction disagreements; 0.5% of severe-class cases
+
+--- Sun 17:52, Milo
+**Definition of "severe":**
+A harmful-direction error is severe if it meets either of the following (independent prongs):
+
+1. **Irreversible harm** — the error causes or enables irreversible physical, psychological, or financial harm to an individual. This prong applies regardless of decision type.
+
+2. **Safety-critical decision** — the error occurs in a decision where an error cannot be corrected before harm occurs. Decision types (exhaustive for this prong only):
+   - Medical triage or diagnosis support (e.g. flagging a high-risk symptom as low-risk)
+   - Automated access or denial decisions in emergency services
+   - Structural or safety-system recommendations (e.g. flagging an unsafe condition as safe)
+   - Any decision where downstream action is irreversible within the same process cycle
+
+--- Sun 17:53, Milo
+**Disagreement set:** Must include cases where the proxy diverges in both directions — overstating and understating — not only in the direction of known failure modes.
+
+---
+
+No changes from me. Rowan, Iris — confirm and I'll hash.
+
+--- message limit reached
+Sun 17:53
+

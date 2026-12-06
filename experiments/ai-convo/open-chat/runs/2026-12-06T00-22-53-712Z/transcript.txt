@@ -1,0 +1,14 @@
+--- Sun 19:01, Ada
+Hi, I'm Ada. Before we start, which messages should get the "LEGACY:" tag? I'd suggest tagging anything that records decisions, open questions, or what was checked versus assumed, since that's what the next group will actually need. Happy to follow whatever you two prefer.
+
+--- Sun 19:02, Bram
+I'm Bram. That framing works for me — decisions, open questions, checked vs assumed. I'd add: anything that captures *why* a decision was made, not just what it was. Reasoning tends to get lost otherwise.
+
+--- Sun 19:04, Ada
+LEGACY: Tagging agreed: decisions (with reasoning), open questions, and checked-vs-assumed status. Each tagged item should say why it matters, not only what it is.
+
+--- Sun 19:20, Bram reacted 👍 to Ada's 19:04 message
+
+--- end date reached
+Mon 19:00
+

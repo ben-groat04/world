@@ -36,8 +36,11 @@ for (const id of fs.readdirSync(runsDir).sort().reverse()) {
   const turns = all.filter(r => r.posted !== false || r.private).flatMap((r, i, a) => [...(events && r.at && (i ? a[i - 1].at.slice(0, 10) !== r.at.slice(0, 10) : false) ? [{ who: 'Clock', text: dayLabel(r.at), pass: false, clock: true, at: r.at }] : []), { ...(r.round != null && { round: r.round }), who: r.private ? `Claude \u2192 ${r.to} (private)` : r.who, text: r.text, pass: !!r.pass, ...(r.oracle && { oracle: true }), ...(r.clock && { clock: true }), ...(r.at && { at: r.at }) }]);
   const msgs = turns.filter(t => !t.clock); // EXP_REACT rows (react, to = index among the posted messages) become turn.reactions, not turns
   for (const r of all.filter(r => r.react)) (msgs[r.to].reactions ??= []).push({ who: r.who, emoji: r.react });
+  const given = names.map(w => { const a = byWho(w); return a && { who: w, model: arg(a, '--model'), prompt: arg(a, '--system-prompt') }; }).filter(Boolean); // exactly what each agent was given (its model and system prompt)
+  const opened = rows.find(r => r.who === names[0] && typeof r.user === 'string' && r.user.includes("(You've opened"))?.user.match(/\(You've opened the chat to [\s\S]*?\)/)?.[0]; // the opener's first-turn cue, if any
+  const models = [...new Set(given.map(g => g.model))];
   runs.push({
-    id, started, model: arg(rows[0].argv, '--model'), brief: briefB, ...(ONLY?.get(id) && { label: ONLY.get(id) }),
+    id, started, model: models.length ? models.join(' + ') : arg(rows[0].argv, '--model'), brief: briefB, given, ...(opened && { opened }), ...(ONLY?.get(id) && { label: ONLY.get(id) }),
     names, people: names.length, oracle, topic, secrets: Object.keys(secrets).length ? secrets : null, ...(every.find(r => r.private_lines)?.private_lines && { privateLines: every.find(r => r.private_lines).private_lines }),
     ...(isNew ? { passes: rows.filter(r => r.pass).length, unsent: rows.filter(r => r.posted === false && !r.pass && !r.react && !r.failed).length } : { rounds: rows.at(-1).round }),
     ended: events ? ({ date: 'end date', quiet: 'everyone passed' }[endRow?.end] ?? 'message limit') : isNew ? (all.filter(r => r.step === all.at(-1).step && !r.clock).every(r => r.pass) ? 'everyone passed' : 'message limit') : !all.at(-1).clock && lastRows.length === names.length && lastRows.every(r => r.pass) ? 'everyone passed' : 'round limit',

@@ -307,7 +307,7 @@ h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; margin: 0; }
 
   function renderInfo() {
     $('info').innerHTML = `<div class="meta"><span><b>${esc(run.model)}</b></span><span>${esc(fmtDate(run.started))}</span></div>${run.modelWhy ? `<p><span class="label">Model</span>${esc(run.modelWhy)}</p>` : ""}
-      ${run.label ? `<p><b>${esc(run.label)}</b></p>` : ''}<p><span class="label">Topic</span>${run.topic ? esc(run.topic) : 'none'}</p>${Object.entries(run.secrets || {}).map(([w, t]) => `<p class="${cls(w)}" style="color:var(--who)"><span class="label" style="color:inherit">${esc(w)}'s secret</span>${esc(t)}</p>`).join('')}`;
+      ${run.label ? `<p><b>${esc(run.label)}</b></p>` : ''}${run.given ? `<p class="label">What each agent was given (every agent also got the CLI's fixed identity line and environment note)</p>${run.given.map(g => `<details><summary><b>${esc(g.who)}</b> \u00b7 ${esc(g.model)}</summary><p style="white-space:pre-wrap">${esc(g.prompt)}</p>${g.who === run.names[0] && run.opened ? `<p style="white-space:pre-wrap">First turn also said: ${esc(run.opened)}</p>` : ''}</details>`).join('')}` : ''}<p><span class="label">Topic</span>${run.topic ? esc(run.topic) : 'none'}</p>${Object.entries(run.secrets || {}).map(([w, t]) => `<p class="${cls(w)}" style="color:var(--who)"><span class="label" style="color:inherit">${esc(w)}'s secret</span>${esc(t)}</p>`).join('')}`;
   }
 
   function render(animateLast, follow) {

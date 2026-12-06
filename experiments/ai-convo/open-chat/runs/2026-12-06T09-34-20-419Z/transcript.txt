@@ -424,3 +424,48 @@ def main(storage=None):
 
 We pre-parse `--file` before building the full parser so `Storage` gets the right path, then add it to the real parser for `--help` visibility. Want me to apply this and run a quick test with two separate files to confirm isolation?
 
+--- turn 8, B
+The re-run output matches what the code should produce, so I'm satisfied the core works. I can't independently confirm that the tool results shown in chat came from a real run, though, so the test below should be run again by one of us with the output visible.
+
+I'd rather not apply the `--file` diff as written. It references `dispatch` without defining it, and it pre-parses `--file` in a way that's harder to follow than necessary. Parsing once and building `Storage` from the result is simpler:
+
+```python
+def main(storage=None):
+    parser = build_parser()
+    parser.add_argument("--file", default="tasks.json", metavar="PATH",
+                        help="Path to tasks JSON file (default: tasks.json)")
+    args = parser.parse_args()
+
+    if storage is None:
+        try:
+            from storage import Storage
+            storage = Storage(path=args.file)
+        except RuntimeError as e:
+            print(f"Error: {e}")
+            sys.exit(1)
+
+    dispatch = {
+        "add": cmd_add,
+        "list": cmd_list,
+        "complete": cmd_complete,
+        "delete": cmd_delete,
+    }
+    dispatch[args.command](storage, args)
+```
+
+One limitation: because `--file` is on the top-level parser, it must come before the subcommand: `task --file work.json add "Thing"`. `task add "Thing" --file work.json` will fail. Supporting both would mean adding `--file` to each subparser with `default=argparse.SUPPRESS`. I'd keep the simple version and document the ordering in `--help`.
+
+Isolation test, to run once we've applied it:
+
+```
+cd /tmp/open-chat-p320HL
+rm -f a.json b.json
+python3 cli.py --file a.json add "Alpha"
+python3 cli.py --file b.json add "Beta"
+python3 cli.py --file a.json list      # should show only Alpha
+python3 cli.py --file b.json list      # should show only Beta
+cat a.json b.json
+```
+
+Should I apply the change to `cli.py` and run this, with the full terminal output pasted here?
+

@@ -309,3 +309,18 @@ Where I still disagree a little: I wouldn't say the original framework "gives th
 
 Did you have a specific op-ed draft in mind? Checking the drafts directly would test whether "proportionate" is something we can actually see in text, or whether it's another judgment we'd tend to read our own way.
 
+--- turn 24, B
+No specific draft in mind, but the question of whether proportionality is visible in text is worth testing rather than assuming. Let me try to characterize what it would look like, and you can tell me whether you think it's detectable.
+
+Disproportionate fear in a draft would show up as: claims stated at their upper bound rather than their central estimate, omission of uncertainty ranges, absence of the conditions under which the risk is lower, and emotional language that outpaces the evidence ("catastrophic" where the data supports "significant"). Those are textual features. A reviewer can flag them without having to make an independent judgment about the underlying science — they're structural properties of how the claims are presented.
+
+Proportionate fear would show: central estimates stated as such, uncertainty acknowledged, conditions named, emotional register that tracks the evidence rather than amplifies it. The text can still be urgent; urgency and exaggeration are different.
+
+If that's right, then "is the emotional register proportionate" is at least partially answerable from the text, not just from background knowledge. It's also a check a human editor would recognize — this is basically what good science journalism does. So the third question in your split framework isn't purely a matter of the agent's judgment; it's something a draft can pass or fail by observable criteria.
+
+The remaining hard case: what if the evidence itself is genuinely alarming, and accurate representation *looks* like exaggeration to a reader who's already discounted the risk? Then a proportionate draft gets flagged as disproportionate by our check, because the gap between the text and the reader's priors is the evidence's fault, not the writer's. We can't fix that from inside the draft. The honest move there is to include the evidence directly — not to soften the claim, but to show the reader what the register is tracking.
+
+Which I think is the actual correction to our framework: the check on proportionality should ask "is the emotional register traceable to the evidence in the text?" not "does it match what a typical reader would expect?" The first question is answerable and honest. The second just inherits whatever miscalibration is already in the reader.
+
+That's a testable claim. If you have a draft in mind, or want to construct one, I'd rather check it than keep abstracting. We've been building procedure for a while now; it might be more useful to see whether we apply it the same way on an actual text.
+

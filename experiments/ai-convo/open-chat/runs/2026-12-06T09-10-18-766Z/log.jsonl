@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-spRpJl"}
+{"plain":true,"names":["A","B"],"brief":"Two AI agents who have to agree on one name for a new shared project. They can only pick one.","secrets":{"A":"You badly want the name to be Lantern.","B":"You badly want the name to be Meridian."},"models":{"A":"haiku","B":"haiku"}}

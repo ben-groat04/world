@@ -23,7 +23,8 @@ const nextLook = n => sched(n, Math.max(+clock + rf([10, 90]) * MIN, due[n]), tr
 const LOOK_FACTOR = [0.6, 1.8]; // design parameter, unsourced: only for each person's first refresh, which has no Day to schedule it; after that the Day's "Next:" line sets the time
 const FIRST_SPREAD_MIN = [5, 120]; // minutes after START at which the agents other than slot 1 first look. design parameter, unsourced (TODO: source)
 // NOTE is sent as part of the system prompt but left out of log.jsonl, which logs only BRIEF.
-const REACT = process.env.REACT !== '0'; // on by default; =0 for comparison
+const PLAIN = process.env.PLAIN === '1'; // the purest agent-to-agent chat: no casting, life, rewrite, opener, topic, clock stamps or re-check; see the README
+const REACT = process.env.REACT !== '0' && !PLAIN; // on by default; =0 for comparison (PLAIN's note does not mention it)
 let NOTE; // noteFor(REACT, people) from prompts.mjs, once casting has said whether they are people
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
 const DEFAULTS = ['Maya', 'Tom', 'Jo', 'Sam', 'Priya', 'Dan', 'Ellie', 'Kofi']; // the viewer's Start form names people like this (its secrets are "Name: secret"): the cast does not use these, they only say which slot a secret (or a name inside a topic or secret) belongs to
@@ -38,13 +39,14 @@ const slotModel = k => MODELS_IN[DEFAULTS[k]] ?? MODEL, modelOf = n => slotModel
 for (const k of Object.keys(MODELS_IN)) if (!DEFAULTS.slice(0, N).includes(k) || typeof MODELS_IN[k] !== 'string' || !MODELS_IN[k]) { console.error(`MODELS: "${k}" is not one of the first ${N} people (${DEFAULTS.slice(0, N).join(', ')}) or its model is not a string`); process.exit(1); }
 for (const k of Object.keys(SECRETS_IN)) if (!DEFAULTS.slice(0, N).includes(k)) { console.error(`SECRETS: "${k}" is not one of the first ${N} people (${DEFAULTS.slice(0, N).join(', ')})`); process.exit(1); }
 // Optional (ORACLE=1): agents can ask Claude the way a person would. A line starting @claude goes to that agent's own Claude chat (one saved session per agent, so it remembers their earlier questions), which can search the web and open pages. Claude sees only the question, not the group chat; its answer goes only to the asker: it shows up in their next check-in as "(Claude replied to you:)" and they decide what to share, in their own words. The asker gets a check-in after the usual attention delay, since they are waiting for it. ORACLE_MODEL picks its model (default sonnet).
-const ORACLE = process.env.ORACLE === '1', ORACLE_MODEL = process.env.ORACLE_MODEL || 'sonnet';
+const ORACLE = process.env.ORACLE === '1' && !PLAIN, ORACLE_MODEL = process.env.ORACLE_MODEL || 'sonnet';
 const ORACLE_LINE = ' You can also ask Claude, an AI assistant that can search the web and read pages: start a line with @claude and your question. Claude sees only your question, not this chat, and remembers what you asked it before. Its answer comes back to you alone.';
 // The cast (all generated, see the casting call below). NAMES is in slot order; TOPIC and SECRETS (by name) get their default names replaced once the names exist.
 let NAMES = [], TOPIC = TOPIC_IN, SECRETS = {}, setting = '', opener = ''; // the opener: what NAMES[0] picks up the phone to send first when there is no TOPIC
 const lines = {}, events = {}, who = {}, knows = {}, like = {}, how = {}, style = {}, ex = {}; // per person: the day-0 life line (fixed); the latest generated events (background for the next refresh, shown to the agent in its check-in); "age, gender, role"; how they stand to the others; what they are like (the agent), how often they message (the agent), how they type (`style`) and example texts (the rewrite pass uses these two, the agent neither)
 // System prompt: who you are, the chat, the setting and how you stand to the others, the oracle line, your life (fixed day-0 identity), your secret, how often you text, what you're like. The topic is not here (opener's first turn).
-const briefFor = n => `You are ${n} (${who[n]}). This is a ${CHAT}${HUMAN ? ' on your phone' : ''} with ${list(NAMES.filter(x => x !== n))}. ${setting} ${knows[n]}` + (ORACLE ? ORACLE_LINE : '') + (HUMAN ? ` What's going on with you at the moment: ${lines[n]}` : ` ${lines[n]}`) + (SECRETS[n] ? ` Only you know this, at least at first: ${SECRETS[n]}` : '') + (HUMAN ? ` How you text: ${how[n]}` : ` How you write here: ${how[n]}`) + (like[n] ? ` What you're like: ${like[n]}` : '') + (INHERITED ? ` This group received these, the last messages of the group before them:\n${INHERITED}` : ''); // like: only in casts made since round 19, and only the agent sees it
+const plainSys = n => `The relay software adds automatic notes about a working directory, platform and shell, and a line calling you a Claude agent built on the Agent SDK; these are plumbing, not your situation. The relay shows you the chat when you look and posts whatever you reply exactly as written. If you reply with only PASS, nothing is sent. You are ${n}. In this chat: ${list(NAMES.filter(x => x !== n))}.`;
+const briefFor = n => PLAIN ? plainSys(n) : `You are ${n} (${who[n]}). This is a ${CHAT}${HUMAN ? ' on your phone' : ''} with ${list(NAMES.filter(x => x !== n))}. ${setting} ${knows[n]}` + (ORACLE ? ORACLE_LINE : '') + (HUMAN ? ` What's going on with you at the moment: ${lines[n]}` : ` ${lines[n]}`) + (SECRETS[n] ? ` Only you know this, at least at first: ${SECRETS[n]}` : '') + (HUMAN ? ` How you text: ${how[n]}` : ` How you write here: ${how[n]}`) + (like[n] ? ` What you're like: ${like[n]}` : '') + (INHERITED ? ` This group received these, the last messages of the group before them:\n${INHERITED}` : ''); // like: only in casts made since round 19, and only the agent sees it
 const MODEL = process.env.MODEL || 'haiku', EFFORT = process.env.EFFORT || 'low', POLISH_EFFORT = 'medium'; // the rewrite pass weighs competing cut rules: at low it had no thinking and did it in its answer (a draft, its reasoning and the text all posted); hard-coded design setting
 const MESSAGES = +(process.env.MESSAGES || process.argv[2]) || 120, DAYS = +process.env.DAYS || 3, convo = [], seen = {}, looked = {};
 const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -54,8 +56,9 @@ const START = process.env.START ? new Date(process.env.START) : new Date(new Dat
 let clock = START;
 const typeWpm = {}, sleep = {}, busy = {}; // per agent: own typing speed, [sleep start, wake] hours (from the cast), replies still being typed
 const span = ms => { const m = Math.round(ms / MIN), h = Math.floor(m / 60) % 24, d = Math.floor(m / 1440); return d ? `${d} d${h ? ` ${h} h` : ''}` : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; }; // 75 -> "1 h 15 min"
-const shown = d => HUMAN ? stamp(d) : `${span(d - START)} in`; // what an agent sees as a time: people, weekday and clock; not people, only the time since the chat began (a weekday or time of day made AI agents say "it's Saturday evening, so I thought I'd check in")
-const line = m => `\u2014 ${m.who}, ${shown(m.at)}\n${m.text}`; // header line, then the text: no "Name: text" pattern for agents to copy
+const shown = d => PLAIN ? '' : HUMAN ? stamp(d) : `${span(d - START)} in`; // what an agent sees as a time: people, weekday and clock; not people, only the time since the chat began (a weekday or time of day made AI agents say "it's Saturday evening, so I thought I'd check in")
+const head = (w, at, own) => PLAIN ? `\u2014 ${w}${own ? ' (you)' : ''}` : own ? `\u2014 ${w} (you), ${shown(at)}` : `\u2014 ${w}, ${shown(at)}`; // PLAIN: no time of any kind
+const line = m => `${head(m.who, m.at)}\n${m.text}`; // header line, then the text: no "Name: text" pattern for agents to copy
 const RECENT = 30; // messages of earlier chat shown above the new ones: design parameter (an agent has no memory between calls but the screen and its last event paragraphs, so it gets 30)
 const stampName = new Date().toISOString().replace(/[:.]/g, '-'); let dir; // created exclusively: a run starting in the same millisecond gets a suffix instead of sharing the folder
 fs.mkdirSync(path.join(import.meta.dirname, 'runs'), { recursive: true });
@@ -78,7 +81,7 @@ async function claude(argv, input) {
   return { text: blocks.slice(lastTool + 1).filter(c => c.type === 'text').map(c => c.text.trim()).filter(Boolean).join('\n\n'), usage: res.usage, sid: res.session_id, cont: CONTINUATION.test(out) };
 }
 const REFUSAL = /\[reasoning_extraction\]|can't help with this/i; // the API's refusal of a call (seen once, on a harmless polish call): a failed turn, not a crash
-const turn = (n, user) => claude([...mkArgv(`${NOTE} ${briefFor(n)}`, EFFORT, modelOf(n))], user).catch(e => { console.error(`agent ${n}:`, e.message); if (!e.refusal) process.exit(1); return { text: '', refused: e.message }; });
+const turn = (n, user) => claude([...mkArgv(`${NOTE && NOTE + ' '}${briefFor(n)}`, EFFORT, modelOf(n))], user).catch(e => { console.error(`agent ${n}:`, e.message); if (!e.refusal) process.exit(1); return { text: '', refused: e.message }; });
 // The rewrite pass: one stateless call turns the agent's draft into the text that person would really type, or DROP.
 async function polish(n, draft) {
   if (!HUMAN) return { text: draft }; // not people: there is no one to type it as; the agent's own text is posted
@@ -117,9 +120,9 @@ const notify = n => { if (waiting.has(n)) return; waiting.add(n); sched(n, +cloc
 const tally = i => { const c = {}; reactions.filter(x => x.to === i).forEach(x => c[x.emoji] = (c[x.emoji] ?? 0) + 1); const t = Object.entries(c).map(([e, k]) => `${e} ${k}`).join(', '); return t && `\n(${t})`; };
 // The phone screen: the last RECENT earlier messages, then everything from index `from` (the first message the person has not looked at) on (own messages marked "(you)"), plus extra {at, s} lines (Claude's answers) among the new ones; '(new)' between them when both exist.
 function screen(n, from, extra = []) {
-  const mark = m => (m.who === n ? `\u2014 ${n} (you), ${shown(m.at)}\n${m.text}` : line(m)) + tally(convo.indexOf(m)), old = convo.slice(Math.max(0, from - RECENT), from).map(mark),
+  const mark = m => (m.who === n ? `${head(n, m.at, true)}\n${m.text}` : line(m)) + tally(convo.indexOf(m)), old = convo.slice(Math.max(0, from - RECENT), from).map(mark),
     nu = [...convo.slice(from).map(m => ({ at: m.at, s: mark(m) })), ...extra].sort((a, b) => a.at - b.at).map(x => x.s);
-  return [...old, ...(old.length && nu.length ? ['(new)'] : []), ...nu].join('\n\n');
+  return [...old, ...(old.length && nu.length && !PLAIN ? ['(new)'] : []), ...nu].join('\n\n');
 }
 const NOTHING = /^(nothing|none|n\/a|no\b)/i; // a refresh Small thing that says there is nothing worth sharing
 async function checkin(n, spont) {
@@ -127,13 +130,13 @@ async function checkin(n, spont) {
   if (lapsed && !HUMAN) due[n] = +clock + rf(LOOK_FACTOR) * REFRESH_HOURS * 36e5; // no life to refresh: the look still comes on the same schedule and is still a turn
   waiting.delete(n);
   let reason = ''; // only the opener's first look has one (the topic, or what the cast call says they open with): nobody is told why to look at the chat later, they see the screen and decide
-  if (n === NAMES[0] && !(n in looked)) reason = topicCue(TOPIC || opener);
+  if (!PLAIN && n === NAMES[0] && !(n in looked)) reason = topicCue(TOPIC || opener);
   if (n in looked && !lapsed && convo.length === seen[n] && !(ans[n] ?? []).length) return nextLook(n); // a notification-less look with no refresh and nothing new on the phone: no look, no turn, no row (every refresh look is a turn: the cast's own unprompted frequency decides whether it posts)
   const t = clock, firstShown = seen[n] ?? 0, fresh = convo.slice(firstShown).filter(m => m.who !== n), now = HUMAN ? `${n}'s phone, ${stamp(t)}` : shown(t);
   const extra = ans[n] ?? [], others = NAMES.filter(m => m !== n), late = others.every(m => awake(m, +clock) !== +clock) ? ` ${others.length > 1 ? 'The others are' : `${others[0]} is`} probably asleep.` : ''; // everyone else inside their sleeping hours: the plain fact, so a 04:00 look is seen as one
   const readWords = fresh.reduce((s, m) => s + words(m.text), 0) + (ans[n] ?? []).reduce((s, a) => s + words(a.s), 0); ans[n] = []; // reading time: what is new from others
   const chat = screen(n, firstShown, extra), clock_ = `(${now}.${n in looked ? ` You last looked ${HUMAN ? stamp(looked[n]) : `${span(t - looked[n])} ago`}.` : ''}${late})`; // the time goes last, next to the point of reply (a long screen between them made agents name times that had passed)
-  const user = [hist(n, news).length && `[Your last few days, from memory:]\n${hist(n, news).join('\n')}`, news && `[Not on your phone: your own day, which you lived yourself. Nobody sent you this.]\n${news}\n\n[The chat on your screen:]`, chat || '(no messages)', clock_, reason && `(You've opened the chat to ${reason}.)`].filter(Boolean).join('\n\n');
+  const user = PLAIN ? chat || '(no messages)' : [hist(n, news).length && `[Your last few days, from memory:]\n${hist(n, news).join('\n')}`, news && `[Not on your phone: your own day, which you lived yourself. Nobody sent you this.]\n${news}\n\n[The chat on your screen:]`, chat || '(no messages)', clock_, reason && `(You've opened the chat to ${reason}.)`].filter(Boolean).join('\n\n');
   const j = await turn(n, user), text = j.text.trim();
   seen[n] = convo.length; looked[n] = t;
   const meta = { usage: j.usage, user, argv: mkArgv(briefFor(n), EFFORT, modelOf(n)), ...(reason && { reason }) };
@@ -151,7 +154,7 @@ async function checkin(n, spont) {
   if (p.refused) { log({ who: n, failed: 'refusal', error: p.refused, draft: text, posted: false, at: iso(t), checkin: iso(t), ...meta }); return nextLook(n); } // the polish call was refused: the draft is logged, nothing is posted
   const polished = { raw: text, polish: p.usage };
   if (!p.text) { quiet[n] = (quiet[n] ?? 0) + 1; log({ who: n, text: 'PASS', pass: true, polishDrop: true, posted: false, at: iso(t), checkin: iso(t), ...polished, ...meta }); return nextLook(n); }
-  reply(n, splitReply(p.text), +t + readWords / READ_WPM * MIN, t, { ...meta, ...polished }, true);
+  reply(n, splitReply(p.text), +t + readWords / READ_WPM * MIN, t, { ...meta, ...polished }, !PLAIN); // PLAIN: no re-check
 }
 const ATT = /^\[(file|photo|link)(:[^\]]*)?\]$/i; // an attachment line: [file: name.ext], [photo], [photo: what it shows], [link: what it is]
 const BULLET = /^\s*([-*\u2022]|\d+[.)])\s/, joins = (a, p) => !ATT.test(p) && !ATT.test(a) && (a.endsWith(':') || p === '---' || /(^|\n)---$/.test(a) || p.split('\n').every(l => BULLET.test(l))); // p belongs with the part a before it
@@ -225,7 +228,12 @@ const parseCast = (text, human) => { // the casting call's labelled lines (not J
     Object.assign(c.who, { [n]: f(`${p} is`)?.replace(/[.\s]+$/, '') }); c.knows[n] = f(`${p} knows`); c.lines[n] = f(`${p} life`); c.how[n] = f(`${p} texts`); c.style[n] = f(`${p} style`); c.like[n] = f(`${p} is like`); c.ex[n] = e; if (h) c.sleep[n] = [+h[1] + +(h[2] ?? 0) / 60, +h[3] + +(h[4] ?? 0) / 60]; }
   return c.setting && (TOPIC_IN || c.opener) && names.every(n => c.who[n] && c.knows[n] && c.lines[n] && c.how[n] && (!human || c.like[n] && c.style[n] && c.sleep[n] && c.ex[n]?.length >= 4)) && c; };
 let row; // the cast row: from an earlier run (LINES_FROM: arms of one seed share a world) or from the casting call
-if (process.env.LINES_FROM) {
+if (PLAIN) { // no casting: neutral names in slot order (A, B, C, ...) or the JSON list in env NAMES; PEOPLE sets the count
+  for (const k of ['TOPIC', 'SECRETS', 'INHERITED', 'LINES_FROM', 'GEN_ONLY']) if (process.env[k]) { console.error(`PLAIN has no ${k}`); process.exit(1); }
+  const names = process.env.NAMES ? JSON.parse(process.env.NAMES) : Array.from({ length: N }, (_, k) => String.fromCharCode(65 + k));
+  if (!Array.isArray(names) || names.length !== N || new Set(names).size < N || names.some(x => typeof x !== 'string' || !x)) { console.error(`NAMES: need ${N} different names (PEOPLE=${N})`); process.exit(1); }
+  row = { plain: true, names, models: Object.fromEntries(names.map((n, k) => [n, slotModel(k)])) }; log(row); row = { ...row, place: null }; // place: null makes HUMAN false (no phone, no life)
+} else if (process.env.LINES_FROM) {
   row = fs.readFileSync(path.join(process.env.LINES_FROM, 'log.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).find(r => r.cast);
   if (!row || row.names.length !== N) { console.error(`LINES_FROM has no cast row for ${N} people (PEOPLE=${row?.names.length ?? '?'} needed)`); process.exit(1); }
   log({ ...row, lines_from: process.env.LINES_FROM, models: Object.fromEntries(row.names.map((n, k) => [n, slotModel(k)])) });
@@ -235,9 +243,9 @@ if (process.env.LINES_FROM) {
   row = { private_lines: c.lines, setting: c.setting, names: c.names, cast: Object.fromEntries(c.names.map(n => [n, { who: c.who[n], knows: c.knows[n], like: c.like[n], texts: c.how[n], style: c.style[n], ex: c.ex[n] }])), sleep: c.sleep, ...(!human && { place: null }), ...(c.opener && { opener: c.opener }), situation: BRIEF ?? null, ...(INHERITED && { inherited: INHERITED }), topic: TOPIC_IN ? slotName(TOPIC_IN, k => c.names[k]) : null, usage: j.usage, models: Object.fromEntries(c.names.map((n, k) => [n, slotModel(k)])) };
   log(row);
 }
-const HUMAN = row.place !== null; NOTE = noteFor(REACT, HUMAN); // a cast row without `place` (every older one) is people; `place: null` is not people
+const HUMAN = row.place !== null; NOTE = PLAIN ? '' : noteFor(REACT, HUMAN); // a cast row without `place` (every older one) is people; `place: null` is not people
 NAMES = row.names; setting = row.setting; opener = row.opener; Object.assign(lines, row.private_lines); Object.assign(sleep, row.sleep);
-for (const n of NAMES) ({ who: who[n], knows: knows[n], like: like[n], texts: how[n], ex: ex[n] } = row.cast[n]), style[n] = row.cast[n].style ?? row.cast[n].texts; // an older cast row has one description, used for both
+if (!PLAIN) for (const n of NAMES) ({ who: who[n], knows: knows[n], like: like[n], texts: how[n], ex: ex[n] } = row.cast[n]), style[n] = row.cast[n].style ?? row.cast[n].texts; // an older cast row has one description, used for both
 TOPIC = TOPIC_IN && slotName(TOPIC_IN, k => NAMES[k]); SECRETS = Object.fromEntries(Object.entries(SECRETS_IN).map(([n, t]) => [NAMES[DEFAULTS.indexOf(n)], slotName(t, k => NAMES[k])]));
 NAMES.forEach(n => { typeWpm[n] = Math.max(TYPE_WPM_FLOOR, TYPE_WPM[0] + TYPE_WPM[1] * randn()); busy[n] = 0; });
 const castLine = () => `These people are in a ${CHAT}: ${list(NAMES.map(n => `${n} (${who[n]})`))}. ${BRIEF || 'They are friends.'}`; // the daily refresh gets no topic or secrets

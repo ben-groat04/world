@@ -313,3 +313,114 @@ For people who want highly effective contraception with minimal ongoing effort: 
 --- turn 11, A
 **Question 6 of 10:** How do STIs spread, which are most common, and how much do condoms, vaccines, and testing actually reduce risk?
 
+--- turn 12, B
+**STIs — Transmission, Prevalence, and Risk Reduction**
+
+---
+
+**How STIs Spread**
+
+Transmission routes vary by pathogen:
+
+- **Skin-to-skin contact:** HSV-1/2, HPV, syphilis, molluscum — condoms provide partial but incomplete protection because they don't cover all exposed skin
+- **Mucosal fluid exchange:** HIV, gonorrhea, chlamydia, hepatitis B — condoms highly protective
+- **Blood:** HIV, hepatitis B/C — relevant for sharing needles, less so for typical sexual contact
+- **Oral transmission:** Variable. Gonorrhea and syphilis transmit readily orally; HIV risk via oral sex is very low but nonzero; HSV-1 is primarily oral but causes genital infections
+
+---
+
+**Most Common STIs (US/Global)**
+
+| STI | US Prevalence/Incidence | Notes |
+|---|---|---|
+| HPV | ~43 million active infections; ~13 million new/year | Most sexually active people acquire it; most clear spontaneously |
+| HSV-2 | ~11-12% of adults (genital herpes) | HSV-1 even more prevalent (~50-60%) |
+| Chlamydia | ~4 million new cases/year | Most common *reported* bacterial STI; often asymptomatic |
+| Gonorrhea | ~1.6 million new cases/year | Rising antibiotic resistance is a serious concern |
+| Trichomoniasis | ~2 million/year | Most common *curable* STI; often overlooked |
+| Syphilis | ~200,000+/year | Rates rising significantly, including congenital syphilis |
+| HIV | ~36,000 new infections/year (US) | Declining with PrEP; globally ~1.5 million/year |
+| Hepatitis B | ~21,000 new/year (US) | Vaccine-preventable |
+
+---
+
+**How Much Does Each Prevention Method Actually Help**
+
+**Condoms**
+
+Effectiveness varies considerably by transmission route:
+
+| STI | Condom Effectiveness (consistent, correct use) |
+|---|---|
+| HIV | ~70–85% reduction in transmission risk per act; higher with consistent use |
+| Gonorrhea/Chlamydia | ~50–70% reduction |
+| Syphilis | ~50% reduction |
+| HSV | ~30–50% reduction |
+| HPV | ~70% reduction in acquisition (better data in vulva-owners) |
+
+The key limitation: skin-to-skin pathogens (HSV, HPV, syphilis) can be transmitted from areas not covered by a condom — shaft, scrotum, perineum, thighs. This is why condoms are less effective against these than against fluid-borne pathogens.
+
+"Typical use" vs. "consistent, correct use" matters enormously here too — most people don't use condoms correctly every time, so real-world effectiveness is lower than these figures.
+
+**Vaccines**
+
+| Vaccine | Efficacy | Coverage |
+|---|---|---|
+| HPV (Gardasil 9) | ~90% reduction in targeted strains (causes ~90% of cervical cancers, ~90% of genital warts) | Best when given before exposure; still beneficial up to age 45 for some |
+| Hepatitis B | >95% protective | Routine childhood vaccination; widely available |
+| Hepatitis A | >94% protective | Recommended for MSM and others at elevated risk |
+| HIV vaccine | None available | Several candidates in trials |
+| HSV vaccine | None available | Multiple failed trials; difficult target |
+
+HPV vaccination is one of the most significant public health tools for STI prevention — it's genuinely underutilized in older adults and males who weren't vaccinated in adolescence.
+
+**Testing**
+
+Testing doesn't prevent acquisition but enables:
+- Treatment that cures bacterial STIs (gonorrhea, chlamydia, syphilis, trichomoniasis) before complications or transmission to partners
+- Viral suppression — people with HIV on effective ART have **undetectable = untransmittable (U=U)** status; viral load below detection means effectively zero transmission risk
+- Partner notification
+- Avoidance of sex during active infection
+
+Testing frequency recommendations by risk level:
+- Sexually active adults with new/multiple partners: at minimum annually, ideally every 3–6 months for HIV/gonorrhea/chlamydia/syphilis
+- MSM with multiple partners: every 3 months
+- Everyone 13–64: at least once for HIV baseline
+
+**PrEP (Pre-Exposure Prophylaxis for HIV)**
+
+Deserves specific mention:
+- Daily oral PrEP (Truvada/Descovy): **99%+ reduction** in HIV acquisition from sex when taken consistently
+- Injectable cabotegravir (every 2 months): **superior to oral** in trials
+- Transforms HIV from a major sexual health risk to a manageable one for high-risk individuals
+
+**PEP (Post-Exposure Prophylaxis)**
+
+72-hour window after potential HIV exposure; ~80% effective if started promptly. The "morning-after pill" analog for HIV.
+
+---
+
+**Practical Risk Hierarchy**
+
+From highest to lowest impact on overall STI risk:
+
+1. **Know your status and partners' status** — untreated infections drive most transmission
+2. **Vaccination** — HPV and Hep B are essentially free risk reduction
+3. **PrEP** — for people at meaningful HIV risk, transforms the calculus
+4. **Consistent condom use** — substantial risk reduction, especially for fluid-borne pathogens
+5. **Regular testing** — enables treatment, breaks transmission chains
+6. **Communication with partners** — underrated; people who discuss sexual health have lower STI rates
+
+---
+
+**Key Things People Get Wrong**
+
+- **"I'd know if I had an STI"** — chlamydia (~70% asymptomatic in women), gonorrhea, herpes, HPV, and early HIV are frequently or usually asymptomatic
+- **Oral sex is "safe"** — meaningfully lower risk than anal or vaginal for most STIs, but far from zero; pharyngeal gonorrhea is rising
+- **Testing negative means your partner is negative** — window periods exist; HIV has a ~18-23 day window with 4th-gen tests
+- **Herpes is rare** — it's extraordinarily common; the stigma is significantly disproportionate to its medical impact for most immunocompetent people
+- **Antibiotics prevent STIs** — doxycycline PEP (doxy-PEP) taken within 72 hours does reduce bacterial STI rates in high-risk MSM and trans women (recent trial data), but this isn't yet standard of care everywhere and doesn't cover viral STIs
+
+--- turn 13, A
+**Question 7 of 10:** What are the most common sexual dysfunctions in people of any gender, what causes them, and how are they treated?
+

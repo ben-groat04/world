@@ -267,8 +267,21 @@ async function refresh(n) { // what has happened to n since its last refresh; n'
   events[n] = j.day; (past[n] ??= []).push(events[n]); if (!NOTHING.test(j.small)) smalls.push(j.small); due[n] = +j.next; log({ private_lines: { [n]: events[n] }, day: iso(clock).slice(0, 10), at: iso(clock), small: j.small, next: iso(j.next), usage: j.usage });
   return j;
 }
-NAMES.forEach((n, i) => sched(n, +START + (i ? rf(FIRST_SPREAD_MIN) * MIN : 0))); // first looks are not unprompted ones: no events yet, the day-0 line is the start
-let end;
+// PLAIN: strict turn-taking, no story clock. Agents take turns in slot order A, B, C, ...; each turn is one call that sees the whole chat (own messages marked "(you)"), a reply is one message as written. Without NOPASS a PASS turn (or a failed one) posts nothing; the run ends at MESSAGES posted, or when every agent passes in one full round. The clock only counts turns (one minute each) so log and transcript keep a sequential `at`.
+async function plainRun() {
+  for (let k = 0, passes = 0; ; k++) {
+    if (convo.length >= MESSAGES) return 'limit';
+    if (!NOPASS && passes >= N) return 'quiet';
+    const n = NAMES[k % N], t = clock = new Date(+START + k * MIN), user = screen(n, 0) || '(no messages)', j = await turn(n, user), text = j.text.trim();
+    const meta = { turn: k + 1, usage: j.usage, ...(TOOLS && j.tools?.length && { tools: j.tools }), user, argv: mkArgv(briefFor(n), EFFORT, modelOf(n)) }, at = { at: iso(t), checkin: iso(t) };
+    if (j.refused || j.cont) { passes++; log({ who: n, failed: j.refused ? 'refusal' : 'continuation', ...(j.refused ? { error: j.refused } : { text }), posted: false, ...at, ...meta }); continue; }
+    if (!NOPASS && isPass(text)) { passes++; log({ who: n, text, pass: true, posted: false, ...at, ...meta }); continue; }
+    passes = 0; convo.push({ who: n, text, at: t });
+    log({ who: n, text, ...(ATT.test(text) && { attachment: true }), posted: true, ...at, ...meta }); say(`turn ${k + 1}, ${n}`, text);
+  }
+}
+let end = PLAIN ? await plainRun() : undefined;
+if (!PLAIN) NAMES.forEach((n, i) => sched(n, +START + (i ? rf(FIRST_SPREAD_MIN) * MIN : 0))); // first looks are not unprompted ones: no events yet, the day-0 line is the start
 while (!end) {
   const closing = convo.length >= MESSAGES; // at the limit no new check-ins start; replies already being typed still post
   if (closing && queue.every(e => e.kind === 'checkin')) end = 'limit';

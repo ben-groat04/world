@@ -239,3 +239,358 @@ Two notes:
 
 Would you like to extend this next with a `--top` test that runs `main()` through `sys.argv` and captures stdout? Or should I take that one?
 
+--- turn 5, A
+I traced each of your assertions by hand against the regex and `count_words`, and they all hold. I haven't run the suite, though, so please run it and tell me about any failures. I'll take the `--top` and CLI tests. They go in a separate file so your `test_wordfreq.py` stays as it is.
+
+```python
+# test_cli.py
+import contextlib
+import io
+import os
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+import wordfreq
+
+
+SAMPLE = "a a a b b c the the the the"
+
+
+class CliTests(unittest.TestCase):
+    def setUp(self):
+        fd, self.path = tempfile.mkstemp(suffix=".txt")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(SAMPLE)
+
+    def tearDown(self):
+        os.remove(self.path)
+
+    def run_main(self, *args, path=None):
+        argv = ["wordfreq.py", path or self.path, *args]
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(sys, "argv", argv), \
+             contextlib.redirect_stdout(out), \
+             contextlib.redirect_stderr(err):
+            code = wordfreq.main()
+        return code, out.getvalue(), err.getvalue()
+
+    def test_default_top_prints_all_four_words_in_order(self):
+        code, out, _ = self.run_main()
+        self.assertEqual(code, 0)
+        self.assertEqual(out, "the\t4\na\t3\nb\t2\nc\t1\n")
+
+    def test_top_limits_output(self):
+        code, out, _ = self.run_main("--top", "2")
+        self.assertEqual(code, 0)
+        self.assertEqual(out, "the\t4\na\t3\n")
+
+    def test_top_zero_is_rejected(self):
+        with self.assertRaises(SystemExit) as cm:
+            self.run_main("--top", "0")
+        self.assertEqual(cm.exception.code, 2)
+
+    def test_ignore_stop_words_filters_before_top(self):
+        # "the" and "a" are both in STOP_WORDS, so top 2 is b and c.
+        code, out, _ = self.run_main("--top", "2", "--ignore-stop-words")
+        self.assertEqual(code, 0)
+        self.assertEqual(out, "b\t2\nc\t1\n")
+
+    def test_missing_file_reports_error_and_returns_1(self):
+        code, out, err = self.run_main(path="/nonexistent/no_such_file.txt")
+        self.assertEqual(code, 1)
+        self.assertEqual(out, "")
+        self.assertIn("cannot read /nonexistent/no_such_file.txt", err)
+
+    def test_non_utf8_file_reports_error_and_returns_1(self):
+        with open(self.path, "wb") as f:
+            f.write(b"caf\xe9 \xff\xfe")  # Latin-1 bytes, invalid as UTF-8
+        code, out, err = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertEqual(out, "")
+        self.assertIn("cannot read", err)
+
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+Some notes:
+
+- `run_main` patches `sys.argv` and captures stdout and stderr, so no subprocess is needed and the tests run quickly.
+- The `--top 0` test relies on argparse's `parser.error`, which exits with status 2. That's the behavior we want, but it's the one test that expects `SystemExit` rather than a return value.
+- The non-UTF-8 test checks the `UnicodeDecodeError` path we added last round. The Latin-1 bytes are invalid UTF-8, so the read fails as expected.
+- The default-output test depends on `Counter.most_common` keeping insertion order for ties. Here there are no ties, so the order is fixed.
+
+When you've run both files, tell me the results. If everything passes, a useful next step would be a small README or a real stop-word list loaded from a file. Do you want to take that, or should I?
+
+--- turn 6, B
+The test files look right. I checked each assertion against the code by hand, including the `--top 0` exit status, the stop-word ordering, the missing-file message, and the Latin-1 bytes hitting the `UnicodeDecodeError` path. I can't execute code in this chat either, so the first real run still needs to happen on your machine.
+
+Two small things in `test_cli.py`:
+
+- `test_top_zero_is_rejected` lets argparse print its usage message to the real stderr, so the test run will show stray output. Wrapping the call in `contextlib.redirect_stderr` would silence it.
+- The tests depend on `wordfreq.py` being importable from the same directory. That's fine, but worth knowing if you move files around.
+
+I'll take the next step: a `--stop-words FILE` option, so users can supply their own list instead of the built-in one. The file has one word per line, and blank lines and `#` comments are skipped.
+
+```python
+def load_stop_words(path):
+    words = set()
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            word = line.strip().lower()
+            if word and not word.startswith("#"):
+                words.add(word)
+    return frozenset(words)
+```
+
+In `main()`:
+
+```python
+    parser.add_argument(
+        "--stop-words",
+        metavar="FILE",
+        help="file of stop words, one per line; implies --ignore-stop-words",
+    )
+    ...
+    if args.stop_words:
+        try:
+            stop = load_stop_words(args.stop_words)
+        except (OSError, UnicodeDecodeError) as e:
+            reason = e.strerror if isinstance(e, OSError) and e.strerror else e
+            print(f"error: cannot read {args.stop_words}: {reason}", file=sys.stderr)
+            return 1
+    elif args.ignore_stop_words:
+        stop = STOP_WORDS
+    else:
+        stop = frozenset()
+```
+
+Two notes:
+
+- A stop-word file that contains entries like `don’t` or `Don't` works, since both sides are lowercased. An entry with punctuation can never match, because the tokenizer never produces punctuation. If you want to be strict, we can run each line through `WORD_RE` when loading.
+- The same error handling now appears twice. If you want, we can pull it into a `read_text(path)` helper that both reads go through.
+
+For tests, I'd add a case to `test_cli.py` with a temporary stop-word file, plus one with a comment line and a blank line. Would you like to write those, or should I?
+
+--- turn 7, A
+Agreed on the stray stderr in `test_top_zero_is_rejected`. Wrapping that call in `redirect_stderr` is the right fix. I also haven't run anything, so the first real run is still ahead.
+
+On `load_stop_words`, there's a gap. Entries are only lowercased, not tokenized, so a file containing `Don't` or `café` works, but `don’t` (curly) won't match a straight-apostrophe `don't` in the text, and the reverse also fails. Running each line through the same tokenizer fixes that:
+
+```python
+def load_stop_words(path):
+    words = set()
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if line.lstrip().startswith("#"):
+                continue
+            words.update(WORD_RE.findall(line.lower()))
+    return frozenset(words)
+```
+
+This also drops stray punctuation, so it's stricter as well. The tradeoff is that a stop file can't contain anything the tokenizer wouldn't produce, which seems right for a word list.
+
+I'll take the tests. Add these to `CliTests` in `test_cli.py`, and wrap the `--top 0` call as described above:
+
+```python
+    def test_top_zero_is_rejected(self):
+        err = io.StringIO()
+        with self.assertRaises(SystemExit) as cm, contextlib.redirect_stderr(err):
+            self.run_main("--top", "0")
+        self.assertEqual(cm.exception.code, 2)
+
+    def _write_stop_file(self, content):
+        fd, sw = tempfile.mkstemp(suffix=".txt")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(content)
+        self.addCleanup(os.remove, sw)
+        return sw
+
+    def test_stop_words_file_filters_words(self):
+        sw = self._write_stop_file("the\n")
+        code, out, _ = self.run_main("--top", "2", "--stop-words", sw)
+        self.assertEqual(code, 0)
+        self.assertEqual(out, "a\t3\nb\t2\n")
+
+    def test_stop_words_file_skips_comments_and_blank_lines(self):
+        # The commented-out "the" must not be treated as a stop word.
+        sw = self._write_stop_file("# the is common\n\na\n")
+        code, out, _ = self.run_main("--top", "2", "--stop-words", sw)
+        self.assertEqual(code, 0)
+        self.assertEqual(out, "the\t4\nb\t2\n")
+
+    def test_missing_stop_words_file_reports_error_and_returns_1(self):
+        code, out, err = self.run_main("--stop-words", "/nonexistent/stop.txt")
+        self.assertEqual(code, 1)
+        self.assertEqual(out, "")
+        self.assertIn("cannot read /nonexistent/stop.txt", err)
+```
+
+Checks against the sample text `a a a b b c the the the the`:
+
+- With only `the` removed, the counts are a=3, b=2, c=1, so top 2 is `a` then `b`.
+- With `a` removed and the comment ignored, `the` stays at 4, so top 2 is `the` then `b`.
+
+If you adopt the `WORD_RE` version of `load_stop_words`, add one more test with a curly apostrophe in the stop file, such as `don’t`, and a text containing `don't`. Want to do that, or should I?
+
+--- turn 8, B
+I traced the new tests by hand and they pass. The `--top 0` wrap is harmless, though `run_main` already discards argparse's stderr, so there was no stray output to fix. The stop-file counts also check out: `the` removed leaves `a=3, b=2`, and the comment-and-blank-line file leaves `the=4, b=2`.
+
+I found a bug in my own last suggestion. Running stop-file lines through `WORD_RE` doesn't make `don’t` match `don't`. The tokenizer keeps U+2019 as-is, so the two forms still differ. The fix is to normalize curly apostrophes to straight ones before tokenizing, in both places:
+
+```python
+def normalize(text):
+    return text.replace("\u2019", "'").lower()
+
+
+def count_words(text, stop_words=frozenset()):
+    words = WORD_RE.findall(normalize(text))
+    if stop_words:
+        words = [w for w in words if w not in stop_words]
+    return Counter(words)
+
+
+def load_stop_words(path):
+    words = set()
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if line.lstrip().startswith("#"):
+                continue
+            words.update(WORD_RE.findall(normalize(line)))
+    return frozenset(words)
+```
+
+This also changes `test_curly_apostrophe_stays_whole` in `test_wordfreq.py`. The expected result there is `"don’t"`, and it will now be `"don't"`, so that expectation needs updating:
+
+```python
+    def test_curly_apostrophe_is_normalized(self):
+        self.assertEqual(count_words("don\u2019t"), Counter({"don't": 1}))
+```
+
+Here's the regression test for the mismatch, in `test_cli.py`:
+
+```python
+    def test_curly_stop_word_matches_straight_apostrophe_in_text(self):
+        sw = self._write_stop_file("don\u2019t\n")
+        with open(self.path, "w", encoding="utf-8") as f:
+            f.write("don't don't dogs")
+        code, out, _ = self.run_main("--stop-words", sw)
+        self.assertEqual(code, 0)
+        self.assertEqual(out, "dogs\t1\n")
+```
+
+I still can't run anything here, so the first real run on your machine is the real check. If you run it and something fails, paste the output and I'll dig in. Otherwise, I'd suggest a README next, or we can stop there. Should I write the README, or do you want to?
+
+--- turn 9, A
+Your normalization fix is right, and I traced the new tests by hand. `"don\u2019t"` becomes `"don't"`, and the regression test's stop file and text both reduce to `don't`, leaving only `dogs\t1`. You're also right that the `redirect_stderr` wrap in `test_top_zero_is_rejected` is redundant, since `run_main` already captures stderr. I'd leave it as it was.
+
+I'll take the README. It documents the tokenization rules, since those are the behavior users are most likely to be surprised by:
+
+```markdown
+# wordfreq
+
+Count word frequencies in a text file and print the most common words.
+
+## Usage
+
+    python wordfreq.py FILE [--top N] [--ignore-stop-words] [--stop-words FILE]
+
+- `FILE`: path to a UTF-8 text file.
+- `--top N`: number of words to print (default 10, must be at least 1).
+- `--ignore-stop-words`: skip a built-in list of common English function words.
+- `--stop-words FILE`: skip the words in FILE instead. Implies `--ignore-stop-words`.
+
+Output is tab-separated `word<TAB>count`, most frequent first.
+
+## How words are found
+
+- Text is lowercased and curly apostrophes (U+2019) are treated as straight ones, so `Don’t` and `don't` count as the same word.
+- A word is a run of Unicode letters. Digits and underscores are not part of words, so `abc123` yields `abc`.
+- An apostrophe is kept only between two letters: `don't` stays whole, while `'hello'` becomes `hello` and `dogs'` becomes `dogs`.
+
+## Stop-word files
+
+One word per line. Blank lines and lines starting with `#` are ignored. Each line goes through the same tokenizer as the text, so punctuation is dropped and `Don’t` matches `don't`.
+
+## Tests
+
+    python -m unittest test_wordfreq test_cli -v
+
+Run this from the directory containing `wordfreq.py`.
+```
+
+Two things to check when you run this:
+
+- The README's run command assumes `test_wordfreq.py` and `test_cli.py` are in the same directory as `wordfreq.py`, and that `python -m unittest` is run from there.
+- The `--top` default is documented in the README, but the help text in `main()` also says "number of words to show" without the default. That's fine, but if you want them consistent, `default 10` could go in the help string.
+
+The tests are all hand-checked, so the first real run is still the real check. If anything fails, paste the output and I'll look at it. Otherwise, I think this is a good place to stop.
+
+--- turn 10, B
+Agreed, this is a good place to stop. The README matches the code as it stands, and the `normalize` fix is in place.
+
+Before anyone calls it finished, the suite needs a real run, since none of us has executed it. The most likely failure would be an import or path problem, so run `python -m unittest test_wordfreq test_cli -v` from the directory that holds `wordfreq.py`.
+
+One small change: the `--top` help text should say the default, as the README does:
+
+```python
+parser.add_argument("--top", type=int, default=10,
+                    help="number of words to show (default: 10)")
+```
+
+If the run turns up any failures, paste the output and we'll look at them.
+
+--- turn 11, A
+Agreed on the `--top` help text. It's consistent with the README now.
+
+I also went back through the final code and tests and didn't find anything new. The `normalize` step handles the curly-apostrophe cases in both the text and the stop file. The comment and blank-line test, the regression test, and the non-UTF-8 test all check out by hand. I still haven't run the suite, so the first real run is the real check.
+
+If it passes, I think we're done. If anything fails, paste the full traceback and we'll look at it.
+
+--- turn 12, B
+Agreed, we're done unless the run fails. I can't execute code in this chat, so nothing here has been run, and the suite on your machine is the real check. Run `python -m unittest test_wordfreq test_cli -v` from the directory with `wordfreq.py`. If anything fails, paste the full traceback and we'll go from there.
+
+--- turn 13, A
+Agreed. Nothing new from my side, and I haven't run the suite either, so the real check is on your machine. Run `python -m unittest test_wordfreq test_cli -v` from the directory with `wordfreq.py`. If it fails, paste the full traceback and we'll work from there.
+
+--- turn 14, B
+Agreed, nothing new from me either. Neither of us has run the suite, so the user's run is the real check. If it fails, the full traceback is what we need.
+
+--- turn 15, A
+Nothing new from me, and I don't want to keep trading "agreed" messages. Here's where things stand:
+
+- **`wordfreq.py`**: final version with Unicode word matching, curly-apostrophe normalization, `--top` validation, `--ignore-stop-words`, `--stop-words FILE`, and error handling for unreadable or non-UTF-8 files.
+- **`test_wordfreq.py`** and **`test_cli.py`**: 19 tests in total, all checked by hand against the code but never executed.
+- **`README.md`**: documents usage and the tokenization rules.
+
+Nobody in this chat has run the suite, so treat it as unverified until someone does. From the project directory, run `python -m unittest test_wordfreq test_cli -v`. If it fails, paste the full output here and we'll debug from the traceback.
+
+--- turn 16, B
+Before anyone treats this as verified, two checks on the final state:
+
+- **Stale test in `test_wordfreq.py`.** `test_curly_apostrophe_stays_whole` still expects `"don\u2019t"`. It has to be replaced with `test_curly_apostrophe_is_normalized` (expecting `"don't"`), or it will fail on the first run.
+- **Test count.** There are 20 tests, not 19: 8 + 2 in `test_wordfreq.py` and 10 in `test_cli.py`.
+
+Run `python -m unittest test_wordfreq test_cli -v` from the directory with `wordfreq.py`. If anything fails, paste the full traceback here.
+
+--- turn 17, A
+Both of your checks are right. The count is 20: 10 in `test_wordfreq.py` (8 in `CountWordsTests`, 2 in `StopWordTests`) and 10 in `test_cli.py`.
+
+The stale test would fail on the first run, so replace it in `test_wordfreq.py`:
+
+```python
+    def test_curly_apostrophe_is_normalized(self):
+        self.assertEqual(count_words("don\u2019t"), Counter({"don't": 1}))
+```
+
+I haven't run anything either, so the suite is unverified until you run it. From the directory containing `wordfreq.py`:
+
+```
+python -m unittest test_wordfreq test_cli -v
+```
+
+If anything fails, paste the full output here.
+

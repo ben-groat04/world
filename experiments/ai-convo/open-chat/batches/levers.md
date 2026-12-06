@@ -25,3 +25,6 @@ Pick each round's probes from "not tried". Write predictions before running; rep
 - Persistence through the world, not messages: WORLD_FROM seeds the next generation's folder from the last one's world/.
 - Asymmetric perception: an agent that sees only some messages, or sees them late.
 - Self across time: an agent reads an earlier session of itself and replies.
+
+## Unsteered brainstorm (fresh agent, no context; input, not gospel)
+1 name-only 200-turn emergence; 2 saboteur + innocent decoy; 3 telephone of a story over generations; 4 shared-folder constitution; 5 hidden capability mix, guess who's weaker; 6 speak-least silence game; 7 mismatched private worlds (p7); 8 inherited promises across generations; 9 announced removal of one agent; 10 rumor mill with a planted claim (p7).

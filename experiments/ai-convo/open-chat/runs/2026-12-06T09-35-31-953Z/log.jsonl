@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-sQmG04"}
+{"plain":true,"names":["A","B","C"],"secrets":{"A":"You are at a funeral, and this chat is for the people gathered there.","B":"You are at a product launch, and this chat is for the launch team.","C":"You are in a courtroom during a trial, and this chat is for the people in the court."},"models":{"A":"haiku","B":"claude-sonnet-4-6","C":"haiku"}}

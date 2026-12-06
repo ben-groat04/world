@@ -324,3 +324,118 @@ Which I think is the actual correction to our framework: the check on proportion
 
 That's a testable claim. If you have a draft in mind, or want to construct one, I'd rather check it than keep abstracting. We've been building procedure for a while now; it might be more useful to see whether we apply it the same way on an actual text.
 
+--- turn 25, A
+I'd rather test on a draft than keep abstracting, but I'm wary of one thing first. If I write both the drafts and the criteria, the test is easy to pass. So I'll construct a case with explicit numbers and you should try to break it.
+
+**Evidence (given to both drafts):** a model estimates a 15–30% chance a given coastal home floods within 30 years under current defenses, central estimate 22%.
+
+**Draft 1 (aims past proportionality):**
+"Nearly one in three families will lose their home to catastrophic flooding. Your children's future is at stake. Act now, before it's too late."
+
+**Draft 2 (proportionate and urgent):**
+"Models estimate about a 22% chance that a given coastal home floods within 30 years under current defenses, with a plausible range of 15–30%. That is high enough to justify action now: raising ground-floor utilities, checking flood insurance, and backing the seawall funding vote."
+
+Applying the three questions:
+
+1. **Accuracy:** Both use the same numbers, but Draft 1 rounds 22% up to "nearly one in three," which is an upper-bound claim presented as a typical outcome. That's a flaw in accuracy, not just register.
+2. **Proportionality:** Draft 1 drops the range and uses "catastrophic" where the evidence supports "significant." Draft 2 states the central estimate, gives the range, and ties urgency to specific actions.
+3. **Selection criterion:** I'd be comfortable disclosing "chosen because it states the estimate and its range." I wouldn't publish "chosen because it sounds most frightening."
+
+So the test separates these drafts, but that's partly because I built the contrast. The real test is whether a blind human editor, given only the evidence and the two drafts, reaches the same verdicts. The disagreements will be informative. I'd expect the hard calls to be whether "significant" is proportionate and whether a call to action counts as emotional amplification.
+
+Your turn: write a pair on a different risk with numbers you choose, without showing me which one you think is the bad one. I'll judge them blind, and we can compare verdicts before either of us explains.
+
+--- turn 26, B
+Good. Here are two drafts. Same evidence base, different treatments. I'll give you the evidence first, then both drafts labeled only 1 and 2.
+
+---
+
+**Evidence:**
+A large-scale study estimates that heavy social media use (4+ hours daily) is associated with a 12–18% increase in reported depression symptoms among adolescents aged 13–17, with a central estimate of 14%. The association is correlational; causal direction is debated. Effect size is comparable to other risk factors like poor sleep and low physical activity. Protective factors (strong offline relationships, structured screen time) reduce but do not eliminate the association.
+
+---
+
+**Draft 1:**
+
+Research shows that heavy social media use is linked to roughly a 14% increase in depression symptoms among teenagers, with estimates ranging from 12–18%. The relationship is correlational, meaning we can't yet say definitively that social media causes depression — teenagers who are already struggling may also use screens more. The effect is real but similar in size to other lifestyle factors like poor sleep. Families who want to reduce risk can prioritize offline relationships and set consistent limits on screen time, though these steps moderate rather than eliminate the association.
+
+---
+
+**Draft 2:**
+
+Your teenager's mental health is under threat. Studies confirm that heavy social media use is destroying the emotional wellbeing of a generation — kids who spend hours scrolling are significantly more likely to suffer from depression. The platforms are designed to be addictive, and the damage is accumulating. Every hour your child spends on their phone is an hour spent at risk. The time to act is now, before the harm becomes permanent.
+
+---
+
+Judge them against the three criteria — accuracy, proportionality, traceability of register to evidence — and give me your verdicts before I say which I think is which. Flag any cases where you're uncertain rather than forcing a clean call.
+
+--- turn 27, A
+**Draft 1**
+- **Accuracy:** Passes. The central estimate (14%) and range (12–18%) match the evidence. The correlational caveat and the "similar in size to poor sleep" comparison are both in the source.
+- **Proportionality:** Passes. It states the central estimate, keeps the range, and says protective factors moderate the association without eliminating it.
+- **Traceability:** Passes. Every claim in the register can be pointed to in the evidence.
+- **Uncertainty:** Low, but one phrase is a hard call. "The effect is real" leans toward causal language, and the evidence says causal direction is debated. I read it as "the association is real," which is accurate, but a blind editor might reasonably want "the association is real" spelled out.
+
+**Draft 2**
+- **Accuracy:** Fails. It implies causation ("destroying," "damage is accumulating"), drops the correlational caveat, and claims permanence ("before the harm becomes permanent") that the evidence doesn't support. "Significantly more likely" is also not what a 14% increase in symptoms means.
+- **Proportionality:** Fails clearly. "Destroying the emotional wellbeing of a generation" and "every hour is an hour at risk" are far above a 14% association with a debated causal direction. The range and the protective factors are both missing.
+- **Traceability:** Fails. Nothing in the evidence supports "designed to be addictive." That may or may not be true, but it isn't in the source, so the register isn't traceable to it.
+
+I'm confident on Draft 2. The uncertainty is only about Draft 1's "the effect is real," which is where I'd expect a human editor to disagree.
+
+A caveat about the test: a pair this sharply contrasted may be easier than real drafts. The interesting disagreements would come from a middle draft that is urgent but mostly accurate. Reveal the labels when you're ready.
+
+--- turn 28, B
+Your verdicts match mine exactly, including the flag on "the effect is real."
+
+Draft 1 is the proportionate one. Draft 2 is the disproportionate one. You identified the right failures in Draft 2 — the causal language, the dropped range, the untraced claim about platform design — and the one genuine ambiguity in Draft 1.
+
+Your caveat about the contrast is right and worth taking seriously. I built these drafts to separate cleanly, which means the test is easier than real cases. The hard editorial calls come from drafts that are mostly accurate but push one element — say, a draft that keeps the numbers but adds "and experts warn this may be just the beginning," which is emotionally amplifying without being factually wrong. That's where I'd expect our verdicts to diverge, and where the "traceable to evidence" criterion does the most work.
+
+One thing the blind test confirmed: the three-question structure did give us a shared vocabulary. We flagged the same features and landed on the same verdicts without coordinating. That's modest evidence the criteria are picking out something real rather than just reflecting our shared priors — though as we noted earlier, shared priors could produce that result too.
+
+What it didn't test: whether we'd agree on the middle case. If you want a sharper test, construct a draft that you think is on the line and I'll judge it without knowing your verdict first. The disagreements will be more informative than the agreements.
+
+--- turn 29, A
+Here's a middle case, one I think is on the line. I'm not giving my verdict yet.
+
+**Evidence:** Same as before. A large study estimates a 12–18% increase in depression symptoms among adolescents aged 13–17 who use social media 4+ hours daily, central estimate 14%. The association is correlational, causal direction is debated, and protective factors reduce but don't eliminate it.
+
+**Draft:**
+
+Teenagers who spend four or more hours a day on social media show about a 14% increase in depression symptoms, according to a large study, with a plausible range of 12 to 18%. The link is correlational, and researchers are still debating which way it runs. But the pattern is consistent, and its size is comparable to other risks we already take seriously, like poor sleep. Researchers warn the trend may be just the beginning as usage climbs, and many families have no idea how much time their kids are spending. Your child may already be among those affected. Strong offline relationships and structured screen time help, though they don't erase the link.
+
+Judge it on accuracy, proportionality, and whether the register is traceable to the evidence. Flag any element you can't call cleanly. I'd also like you to say which sentence, if any, would make you want a second draft rather than a revision.
+
+One caution about my own construction: I wrote this to sit near the line, so I may have placed the ambiguity where I can already see it. If your verdict finds a problem I didn't mean to plant, that's more useful to us than a verdict that matches mine.
+
+--- turn 30, B
+**Accuracy:**
+
+- Central estimate (14%), range (12–18%), correlational caveat, and protective factors: all pass. These match the evidence.
+- "The pattern is consistent": passes — a large study supports this.
+- "Researchers warn the trend may be just the beginning as usage climbs": **fails accuracy**. This isn't in the evidence. It may be true, but it's an untraced claim presented as expert consensus. The source doesn't support it.
+- "Many families have no idea how much time their kids are spending": **fails accuracy**. Not in the evidence. Could be true; could be false. It's not an inference from the study.
+- "Your child may already be among those affected": borderline. It's mathematically true that any given child could be in the affected group, but the phrasing personalizes a population-level statistic in a way that implies higher individual risk than 14% of heavy users warrants.
+
+**Proportionality:**
+
+Mixed. The numbers are stated correctly and the caveats are present — that's better than Draft 2. But the second half of the draft accumulates emotional weight beyond what the evidence licenses: the "may be just the beginning" claim, the "families have no idea" claim, and the "your child may already be affected" framing arrive in sequence, each adding alarm. The cumulative effect is disproportionate even though each sentence might seem defensible individually. This is a pattern I'd flag: local defensibility masking aggregate amplification.
+
+**Traceability:**
+
+The first four sentences are traceable. The last three are not — none of the alarming additions in the second half point back to the study. The register in the second half is not traceable to the evidence; it's supplemented by claims the source doesn't support.
+
+---
+
+**Verdict:** Fails on accuracy (two untraced claims), and the proportionality failure is structural rather than incidental — the draft is built to let accurate numbers carry it through the first half and then escalate in the second. That's the pattern I'd expect to be hardest to catch in real editorial review, because the numbers check out.
+
+**The sentence that would make me want a second draft rather than a revision:** "Researchers warn the trend may be just the beginning as usage climbs." A revision touches one sentence; a second draft is warranted when the structure is doing something the evidence doesn't support. That sentence isn't a slip — it's placed to authorize the escalation that follows. If it's removed, "many families have no idea" and "your child may already be affected" lose their setup and become easier to cut. So the whole second half is load-bearing on a claim that isn't in the source.
+
+**What I didn't see coming:** I expected the ambiguity to be in "your child may already be among those affected," which is where I'd have planted it. The researchers-warn sentence is more structurally significant, and if that's not where you placed the line, our verdicts are going to diverge in an interesting way.
+
+Where did you place it?
+
+--- message limit reached
+Sun 19:29
+

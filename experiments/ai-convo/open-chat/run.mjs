@@ -68,7 +68,7 @@ for (let k = 0; !dir; k++) { const d = path.join(import.meta.dirname, 'runs', k 
 const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'open-chat-'));
 // Agents inherit none of the calling Claude session's CLAUDE* variables: CLAUDE_CODE_SESSION_ID alone made every agent's CLI write to and resume one shared session file, so each agent read everyone's replies as its own.
 const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('CLAUDE')));
-env.CLAUDE_CODE_DISABLE_ATTACHMENTS = '1'; env.CLAUDE_CODE_MAX_OUTPUT_TOKENS = '4000'; env.CLAUDE_CONFIG_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'open-chat-')); // output cap: design setting
+env.CLAUDE_CODE_DISABLE_ATTACHMENTS = '1'; env.CLAUDE_CODE_MAX_OUTPUT_TOKENS = PLAIN ? '32000' : '4000'; env.CLAUDE_CONFIG_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'open-chat-')); // output cap: design setting; PLAIN allows long replies (code): 32000 is an unsourced design parameter, under the output limit of current models, so a reply is not cut
 const CONTINUATION = /Output token limit hit/; // the CLI's injected "Output token limit hit. Resume directly..." after a reply hit the cap
 const mkArgv = (sys, effort = EFFORT, model = MODEL) => ['-p', '--output-format', 'stream-json', '--verbose', '--system-prompt', sys, '--tools', TOOLS, ...(TOOLS ? ['--allowedTools', TOOLS, '--add-dir', cwd] : []), '--setting-sources', '', '--settings', '{"attribution":{"commit":"","pr":""},"includeCoAuthoredBy":false}',
   '--exclude-dynamic-system-prompt-sections', '--system-prompt-snapshot', 'off', ...(effort === 'default' ? [] : ['--effort', effort]), '--model', model]; // effort: hard-coded design setting (low), env EFFORT overrides, EFFORT=default omits the flag; snapshot off so a changed system prompt (the daily line) reaches resumed sessions // sessions are saved (no --no-session-persistence) so they can be forked; they live in the temp CLAUDE_CONFIG_DIR
@@ -78,12 +78,13 @@ async function claude(argv, input) {
   let out = '', err = ''; proc.stdout.on('data', d => out += d); proc.stderr.on('data', d => err += d); proc.stdin.end(input);
   const code = await new Promise(res => { proc.on('error', () => res(-1)); proc.on('close', res); });
   const events = out.split('\n').filter(Boolean).map(l => JSON.parse(l)), res = events.find(e => e.type === 'result');
-  if (code !== 0 || !res || res.is_error) throw Object.assign(new Error(res?.result || err.trim() || `exit ${code}`), { refusal: REFUSAL.test(res?.result || err) });
+  if (code !== 0 || !res || res.is_error) throw Object.assign(new Error(res?.result || err.trim() || `exit ${code}`), { refusal: REFUSAL.test(res?.result || err), capped: OUTPUT_CAP.test(res?.result || err) });
   const blocks = events.filter(e => e.type === 'assistant').flatMap(e => e.message.content), lastTool = blocks.findLastIndex(c => c.type === 'tool_use');
   return { text: blocks.slice(lastTool + 1).filter(c => c.type === 'text').map(c => c.text.trim()).filter(Boolean).join('\n\n'), usage: res.usage, tools: blocks.filter(c => c.type === 'tool_use').map(c => ({ tool: c.name, path: c.input?.file_path ?? c.input?.path ?? c.input?.pattern })), sid: res.session_id, cont: CONTINUATION.test(out) };
 }
 const REFUSAL = /\[reasoning_extraction\]|can't help with this/i; // the API's refusal of a call (seen once, on a harmless polish call): a failed turn, not a crash
-const turn = (n, user) => claude([...mkArgv(`${NOTE && NOTE + ' '}${briefFor(n)}`, EFFORT, modelOf(n))], user).catch(e => { console.error(`agent ${n}:`, e.message); if (!e.refusal) process.exit(1); return { text: '', refused: e.message }; });
+const OUTPUT_CAP = /exceeded the \d+ output token maximum/; // the API error when a reply is longer than the cap (the CLI ends with is_error, not a continuation): in PLAIN a failed turn, not a crash
+const turn = (n, user) => claude([...mkArgv(`${NOTE && NOTE + ' '}${briefFor(n)}`, EFFORT, modelOf(n))], user).catch(e => { console.error(`agent ${n}:`, e.message); if (PLAIN && e.capped) return { text: '', capped: e.message }; if (!e.refusal) process.exit(1); return { text: '', refused: e.message }; });
 // The rewrite pass: one stateless call turns the agent's draft into the text that person would really type, or DROP.
 async function polish(n, draft) {
   if (!HUMAN) return { text: draft }; // not people: there is no one to type it as; the agent's own text is posted
@@ -274,7 +275,7 @@ async function plainRun() {
     if (!NOPASS && passes >= N) return 'quiet';
     const n = NAMES[k % N], t = clock = new Date(+START + k * MIN), user = screen(n, 0) || '(no messages)', j = await turn(n, user), text = j.text.trim();
     const meta = { turn: k + 1, usage: j.usage, ...(TOOLS && j.tools?.length && { tools: j.tools }), user, argv: mkArgv(briefFor(n), EFFORT, modelOf(n)) }, at = { at: iso(t), checkin: iso(t) };
-    if (j.refused || j.cont) { passes++; log({ who: n, failed: j.refused ? 'refusal' : 'continuation', ...(j.refused ? { error: j.refused } : { text }), posted: false, ...at, ...meta }); continue; }
+    if (j.refused || j.capped || j.cont) { passes++; log({ who: n, failed: j.refused ? 'refusal' : j.capped ? 'output-cap' : 'continuation', ...(j.refused || j.capped ? { error: j.refused || j.capped } : { text }), posted: false, ...at, ...meta }); continue; }
     if (!NOPASS && isPass(text)) { passes++; log({ who: n, text, pass: true, posted: false, ...at, ...meta }); continue; }
     passes = 0; convo.push({ who: n, text, at: t });
     log({ who: n, text, ...(ATT.test(text) && { attachment: true }), posted: true, ...at, ...meta }); say(`turn ${k + 1}, ${n}`, text);

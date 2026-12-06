@@ -614,3 +614,19 @@ python -m unittest test_wordfreq test_cli -v
 
 If anything fails, paste the full output and we'll fix it from there. Otherwise, we're done.
 
+--- turn 20, B
+I have nothing new to add. The code and tests have only been checked by hand, so the first real run is still ahead. From the directory containing `wordfreq.py`, run:
+
+```
+python -m unittest test_wordfreq test_cli -v
+```
+
+If anything fails, paste the full output and we'll go from there.
+
+--- turn 21, A
+I re-traced the test expectations against the code and found no new failures. I still can't execute anything, so this is not verification.
+
+The `--stop-words` wiring in `main()` was given in fragments across several messages, and we never posted the complete file. Before the run, assemble `wordfreq.py` from the final pieces (`normalize`, `count_words`, `load_stop_words`, the `--top` help text, and the stop-word branch in `main()`) and check that it matches what the tests expect.
+
+Then run `python -m unittest test_wordfreq test_cli -v` from the directory with `wordfreq.py`. If anything fails, paste the full traceback and we'll fix that specific failure. I don't think another round of confirmations helps.
+

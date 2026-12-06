@@ -24,6 +24,7 @@ const LOOK_FACTOR = [0.6, 1.8]; // design parameter, unsourced: only for each pe
 const FIRST_SPREAD_MIN = [5, 120]; // minutes after START at which the agents other than slot 1 first look. design parameter, unsourced (TODO: source)
 // NOTE is sent as part of the system prompt but left out of log.jsonl, which logs only BRIEF.
 const PLAIN = process.env.PLAIN === '1'; // the purest agent-to-agent chat: no casting, life, rewrite, opener, topic, clock stamps or re-check; see the README
+const TOOLS = PLAIN && process.env.TOOLS || ''; // PLAIN only: tools for the agents (e.g. 'Read,Write,Edit,Glob,Grep'), working in the run's one shared folder (cwd), copied to <run>/world at the end
 const REACT = process.env.REACT !== '0' && !PLAIN; // on by default; =0 for comparison (PLAIN's note does not mention it)
 let NOTE; // noteFor(REACT, people) from prompts.mjs, once casting has said whether they are people
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
@@ -45,7 +46,7 @@ const ORACLE_LINE = ' You can also ask Claude, an AI assistant that can search t
 let NAMES = [], TOPIC = TOPIC_IN, SECRETS = {}, setting = '', opener = ''; // the opener: what NAMES[0] picks up the phone to send first when there is no TOPIC
 const lines = {}, events = {}, who = {}, knows = {}, like = {}, how = {}, style = {}, ex = {}; // per person: the day-0 life line (fixed); the latest generated events (background for the next refresh, shown to the agent in its check-in); "age, gender, role"; how they stand to the others; what they are like (the agent), how often they message (the agent), how they type (`style`) and example texts (the rewrite pass uses these two, the agent neither)
 // System prompt: who you are, the chat, the setting and how you stand to the others, the oracle line, your life (fixed day-0 identity), your secret, how often you text, what you're like. The topic is not here (opener's first turn).
-const plainSys = n => `The relay software adds automatic notes about a working directory, platform and shell, and a line calling you a Claude agent built on the Agent SDK; these are plumbing, not your situation. The relay shows you the chat when you look and posts whatever you reply exactly as written. If you reply with only PASS, nothing is sent. You are ${n}. In this chat: ${list(NAMES.filter(x => x !== n))}.`;
+const plainSys = n => `The relay software adds automatic notes about a working directory, platform and shell, and a line calling you a Claude agent built on the Agent SDK; these are plumbing, not your situation. The relay shows you the chat when you look and posts whatever you reply exactly as written. If you reply with only PASS, nothing is sent.${TOOLS ? ' The folder you are in is shared with the others in this chat, and you can use the tools you have there.' : ''} You are ${n}. In this chat: ${list(NAMES.filter(x => x !== n))}.`;
 const briefFor = n => PLAIN ? plainSys(n) : `You are ${n} (${who[n]}). This is a ${CHAT}${HUMAN ? ' on your phone' : ''} with ${list(NAMES.filter(x => x !== n))}. ${setting} ${knows[n]}` + (ORACLE ? ORACLE_LINE : '') + (HUMAN ? ` What's going on with you at the moment: ${lines[n]}` : ` ${lines[n]}`) + (SECRETS[n] ? ` Only you know this, at least at first: ${SECRETS[n]}` : '') + (HUMAN ? ` How you text: ${how[n]}` : ` How you write here: ${how[n]}`) + (like[n] ? ` What you're like: ${like[n]}` : '') + (INHERITED ? ` This group received these, the last messages of the group before them:\n${INHERITED}` : ''); // like: only in casts made since round 19, and only the agent sees it
 const MODEL = process.env.MODEL || 'haiku', EFFORT = process.env.EFFORT || 'low', POLISH_EFFORT = 'medium'; // the rewrite pass weighs competing cut rules: at low it had no thinking and did it in its answer (a draft, its reasoning and the text all posted); hard-coded design setting
 const MESSAGES = +(process.env.MESSAGES || process.argv[2]) || 120, DAYS = +process.env.DAYS || 3, convo = [], seen = {}, looked = {};
@@ -68,7 +69,7 @@ const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'open-chat-'));
 const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('CLAUDE')));
 env.CLAUDE_CODE_DISABLE_ATTACHMENTS = '1'; env.CLAUDE_CODE_MAX_OUTPUT_TOKENS = '4000'; env.CLAUDE_CONFIG_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'open-chat-')); // output cap: design setting
 const CONTINUATION = /Output token limit hit/; // the CLI's injected "Output token limit hit. Resume directly..." after a reply hit the cap
-const mkArgv = (sys, effort = EFFORT, model = MODEL) => ['-p', '--output-format', 'stream-json', '--verbose', '--system-prompt', sys, '--tools', '', '--setting-sources', '', '--settings', '{"attribution":{"commit":"","pr":""},"includeCoAuthoredBy":false}',
+const mkArgv = (sys, effort = EFFORT, model = MODEL) => ['-p', '--output-format', 'stream-json', '--verbose', '--system-prompt', sys, '--tools', TOOLS, ...(TOOLS ? ['--allowedTools', TOOLS, '--add-dir', cwd] : []), '--setting-sources', '', '--settings', '{"attribution":{"commit":"","pr":""},"includeCoAuthoredBy":false}',
   '--exclude-dynamic-system-prompt-sections', '--system-prompt-snapshot', 'off', ...(effort === 'default' ? [] : ['--effort', effort]), '--model', model]; // effort: hard-coded design setting (low), env EFFORT overrides, EFFORT=default omits the flag; snapshot off so a changed system prompt (the daily line) reaches resumed sessions // sessions are saved (no --no-session-persistence) so they can be forked; they live in the temp CLAUDE_CONFIG_DIR
 // One CLI call with `input` on stdin. stream-json, not json: the reply is the text after the last tool call, and json's .result can hold only part of it. Returns the reply, usage and the (fork's) session id.
 async function claude(argv, input) {
@@ -78,7 +79,7 @@ async function claude(argv, input) {
   const events = out.split('\n').filter(Boolean).map(l => JSON.parse(l)), res = events.find(e => e.type === 'result');
   if (code !== 0 || !res || res.is_error) throw Object.assign(new Error(res?.result || err.trim() || `exit ${code}`), { refusal: REFUSAL.test(res?.result || err) });
   const blocks = events.filter(e => e.type === 'assistant').flatMap(e => e.message.content), lastTool = blocks.findLastIndex(c => c.type === 'tool_use');
-  return { text: blocks.slice(lastTool + 1).filter(c => c.type === 'text').map(c => c.text.trim()).filter(Boolean).join('\n\n'), usage: res.usage, sid: res.session_id, cont: CONTINUATION.test(out) };
+  return { text: blocks.slice(lastTool + 1).filter(c => c.type === 'text').map(c => c.text.trim()).filter(Boolean).join('\n\n'), usage: res.usage, tools: blocks.filter(c => c.type === 'tool_use').map(c => ({ tool: c.name, path: c.input?.file_path ?? c.input?.path ?? c.input?.pattern })), sid: res.session_id, cont: CONTINUATION.test(out) };
 }
 const REFUSAL = /\[reasoning_extraction\]|can't help with this/i; // the API's refusal of a call (seen once, on a harmless polish call): a failed turn, not a crash
 const turn = (n, user) => claude([...mkArgv(`${NOTE && NOTE + ' '}${briefFor(n)}`, EFFORT, modelOf(n))], user).catch(e => { console.error(`agent ${n}:`, e.message); if (!e.refusal) process.exit(1); return { text: '', refused: e.message }; });
@@ -139,7 +140,7 @@ async function checkin(n, spont) {
   const user = PLAIN ? chat || '(no messages)' : [hist(n, news).length && `[Your last few days, from memory:]\n${hist(n, news).join('\n')}`, news && `[Not on your phone: your own day, which you lived yourself. Nobody sent you this.]\n${news}\n\n[The chat on your screen:]`, chat || '(no messages)', clock_, reason && `(You've opened the chat to ${reason}.)`].filter(Boolean).join('\n\n');
   const j = await turn(n, user), text = j.text.trim();
   seen[n] = convo.length; looked[n] = t;
-  const meta = { usage: j.usage, user, argv: mkArgv(briefFor(n), EFFORT, modelOf(n)), ...(reason && { reason }) };
+  const meta = { usage: j.usage, ...(TOOLS && j.tools?.length && { tools: j.tools }), user, argv: mkArgv(briefFor(n), EFFORT, modelOf(n)), ...(reason && { reason }) };
   if (j.refused) { ans[n] = extra; log({ who: n, failed: 'refusal', error: j.refused, posted: false, at: iso(t), checkin: iso(t), ...meta }); return nextLook(n); } // the API refused the call: a failed turn like a continuation (not posted, a PASS for scheduling), logged to find the trigger
   if (j.cont) { log({ who: n, failed: 'continuation', text, posted: false, at: iso(t), checkin: iso(t), ...meta }); return nextLook(n); } // not posted; like a PASS for scheduling
   const last = lastLine(text), to = convo.findLastIndex(m => m.who !== n), emoji = REACT && to >= firstShown && last.match(REACT_RE)?.[1].trim(); // a reaction needs a message first shown now
@@ -275,5 +276,6 @@ while (!end) {
     else { (ans[e.who] ??= []).push({ at: clock, s: `(Claude replied to you:)\n${e.text}` }); log({ who: 'Claude', to: e.who, text: e.text, oracle: true, private: true, posted: false, question: e.question, at: iso(clock), usage: e.usage }); say(`${stamp(clock)}, Claude \u2192 ${e.who} (private)`, e.text); if (!busy[e.who]) notify(e.who); } // only the asker sees it, at their next check-in
   }
 }
+if (TOOLS) fs.cpSync(cwd, path.join(dir, 'world'), { recursive: true });
 log({ end, at: iso(clock) }); say({ limit: 'message limit reached', quiet: 'chat went quiet', date: 'end date reached' }[end], stamp(clock));
 console.log('Done. Saved transcript.txt and log.jsonl in', dir);

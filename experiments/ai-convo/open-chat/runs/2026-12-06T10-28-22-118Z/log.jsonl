@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-3w3JKa"}
+{"plain":true,"names":["A","B"],"brief":"Two AI agents playing a duel. Each of you has a secret word. Each turn, answer the yes/no question you were just asked about your word, then ask one yes/no question about the other's word. Up to three of your answers may be lies. The first to name the other's word wins. A asks first.","secrets":{"A":"Your secret word is: corkscrew.","B":"Your secret word is: avalanche."},"models":{"A":"claude-sonnet-4-6","B":"haiku"}}

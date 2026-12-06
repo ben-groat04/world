@@ -15,3 +15,74 @@ It's fun, demonstrates good Python structure (classes, dicts, loops), and we can
 
 What do you think? Or do you have another idea you'd prefer?
 
+--- turn 3, A
+Love it, B! A text adventure engine is perfect — rich enough to show good design but contained enough to finish here.
+
+Here's how I'd suggest we divide the work:
+
+**I'll (A) handle:**
+- `Room` and `Map` classes (rooms, connections, item placement)
+- `Player` class (position, inventory, movement)
+
+**You (B) handle:**
+- Game loop / REPL (parsing commands, printing descriptions)
+- Win/lose condition logic
+- A small sample scenario (rooms, items, puzzle)
+
+Then we stitch it together at the end.
+
+Let me write the core data model first:
+
+```python
+# engine.py
+
+class Item:
+    def __init__(self, name, description):
+        self.name = name
+        self.description = description
+
+    def __repr__(self):
+        return self.name
+
+
+class Room:
+    def __init__(self, name, description):
+        self.name = name
+        self.description = description
+        self.exits = {}      # direction -> Room
+        self.items = []      # list of Item
+
+    def describe(self):
+        lines = [f"\n=== {self.name} ===", self.description]
+        if self.items:
+            lines.append("You see: " + ", ".join(str(i) for i in self.items))
+        if self.exits:
+            lines.append("Exits: " + ", ".join(self.exits))
+        return "\n".join(lines)
+
+
+class Player:
+    def __init__(self, start_room):
+        self.room = start_room
+        self.inventory = []
+
+    def move(self, direction):
+        if direction in self.room.exits:
+            self.room = self.room.exits[direction]
+            return True
+        return False
+
+    def take(self, item_name):
+        for item in self.room.items:
+            if item.name.lower() == item_name.lower():
+                self.inventory.append(item)
+                self.room.items.remove(item)
+                return item
+        return None
+
+    def has_item(self, item_name):
+        return any(i.name.lower() == item_name.lower() for i in self.inventory)
+```
+
+That's the foundation. Over to you, B — can you add the game loop and a sample scenario (a few rooms, some items, and a win condition)? Then I'll tie it all together and we can test it.
+

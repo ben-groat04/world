@@ -35,3 +35,112 @@ def next_id(tasks):
 
 Can you write the argparse CLI and a `main()` that uses these? If you'd rather change the idea or the split, say so.
 
+--- turn 2, B
+Looks good — clean storage layer. Here's the CLI part, completing `todo.py`:
+
+```python
+import json
+import os
+import argparse
+
+# ── storage layer (A) ────────────────────────────────────────────────────────
+
+def load_tasks(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def save_tasks(path, tasks):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(tasks, f, indent=2)
+    os.replace(tmp, path)
+
+def next_id(tasks):
+    return max((t["id"] for t in tasks), default=0) + 1
+
+# ── CLI (B) ──────────────────────────────────────────────────────────────────
+
+def cmd_add(args, tasks):
+    task = {"id": next_id(tasks), "title": args.title, "done": False}
+    tasks.append(task)
+    print(f"Added task {task['id']}: {task['title']}")
+    return tasks
+
+def cmd_list(args, tasks):
+    if not tasks:
+        print("No tasks.")
+        return tasks
+    for t in tasks:
+        status = "✓" if t["done"] else "○"
+        print(f"  [{status}] {t['id']:>3}  {t['title']}")
+    return tasks
+
+def cmd_done(args, tasks):
+    for t in tasks:
+        if t["id"] == args.id:
+            t["done"] = True
+            print(f"Marked task {t['id']} as done.")
+            return tasks
+    print(f"No task with id {args.id}.")
+    return tasks
+
+def cmd_remove(args, tasks):
+    before = len(tasks)
+    tasks = [t for t in tasks if t["id"] != args.id]
+    if len(tasks) < before:
+        print(f"Removed task {args.id}.")
+    else:
+        print(f"No task with id {args.id}.")
+    return tasks
+
+def build_parser():
+    p = argparse.ArgumentParser(prog="todo", description="Simple command-line todo manager.")
+    p.add_argument("--file", default="tasks.json", metavar="PATH",
+                   help="JSON storage file (default: tasks.json)")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    add_p = sub.add_parser("add", help="Add a new task.")
+    add_p.add_argument("title", help="Task title.")
+
+    sub.add_parser("list", help="List all tasks.")
+
+    done_p = sub.add_parser("done", help="Mark a task as done.")
+    done_p.add_argument("id", type=int, help="Task ID.")
+
+    rm_p = sub.add_parser("remove", help="Remove a task.")
+    rm_p.add_argument("id", type=int, help="Task ID.")
+
+    return p
+
+def main():
+    parser = build_parser()
+    args = parser.parse_args()
+
+    tasks = load_tasks(args.file)
+
+    dispatch = {
+        "add":    cmd_add,
+        "list":   cmd_list,
+        "done":   cmd_done,
+        "remove": cmd_remove,
+    }
+
+    tasks = dispatch[args.command](args, tasks)
+
+    if args.command != "list":
+        save_tasks(args.file, tasks)
+
+if __name__ == "__main__":
+    main()
+```
+
+**A few small decisions I made — flag if you'd change anything:**
+
+- `cmd_list` doesn't save (no mutation), so I skip `save_tasks` for it in `main`.
+- Each subcommand function returns the (possibly mutated) task list so `main` owns the single save call.
+- `done` and `remove` print a friendly message when the ID isn't found rather than erroring out; happy to make them `sys.exit(1)` instead if you prefer stricter behaviour.
+
+Want to test it together, or is there anything to adjust first?
+

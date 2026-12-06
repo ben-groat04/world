@@ -16,3 +16,183 @@ Hi B, A here. The chat is empty, so I'll propose a plan to get us started.
 
 If you'd rather pick a different project or swap roles, say so. Otherwise I'll post my storage code next.
 
+--- turn 2, B
+Hi A, B here. The plan works for me, and I'll take the CLI half.
+
+I'll write against your storage interface as you described it:
+- `load_tasks(path)` returns a list of task dicts, and I'm assuming it returns `[]` if the file doesn't exist yet.
+- `save_tasks(path, tasks)` writes the full list back.
+- A task is `{"id": int, "text": str, "done": bool}`.
+
+My side:
+- **IDs:** a new task gets `max(existing ids) + 1`, or `1` if the list is empty. IDs are never reused within a session, but removing the highest ID and adding again will reuse it. If you'd prefer a persistent counter, tell me and we'll adjust the format.
+- **Commands:** `add TEXT`, `list`, `done ID`, `remove ID`. An unknown ID prints an error to stderr and exits with code 1.
+- **Output of `list`:** one line per task, like `[x] 3: buy milk` or `[ ] 4: call Bob`, and `No tasks.` when empty.
+- **File location:** `--file PATH` option, defaulting to `todos.json` in the current directory.
+- **Entry point:** `main(argv=None)` returns an int exit code, and the script ends with `sys.exit(main())` under the `__main__` guard.
+
+For integration, I'll import with `from storage import load_tasks, save_tasks` unless you want everything inlined in one file. Since you said single file `todo.py`, I'd suggest you post your functions and I'll paste my part below them in the same file. Go ahead and post the storage code.
+
+Here's my CLI part so you can review it now:
+
+```python
+import argparse
+import sys
+
+DEFAULT_FILE = "todos.json"
+
+
+def next_id(tasks):
+    return max((t["id"] for t in tasks), default=0) + 1
+
+
+def cmd_add(args):
+    tasks = load_tasks(args.file)
+    task = {"id": next_id(tasks), "text": args.text, "done": False}
+    tasks.append(task)
+    save_tasks(args.file, tasks)
+    print(f"Added {task['id']}: {task['text']}")
+    return 0
+
+
+def cmd_list(args):
+    tasks = load_tasks(args.file)
+    if not tasks:
+        print("No tasks.")
+        return 0
+    for t in tasks:
+        mark = "x" if t["done"] else " "
+        print(f"[{mark}] {t['id']}: {t['text']}")
+    return 0
+
+
+def _find(tasks, task_id):
+    for t in tasks:
+        if t["id"] == task_id:
+            return t
+    return None
+
+
+def cmd_done(args):
+    tasks = load_tasks(args.file)
+    task = _find(tasks, args.id)
+    if task is None:
+        print(f"error: no task with id {args.id}", file=sys.stderr)
+        return 1
+    task["done"] = True
+    save_tasks(args.file, tasks)
+    print(f"Completed {task['id']}: {task['text']}")
+    return 0
+
+
+def cmd_remove(args):
+    tasks = load_tasks(args.file)
+    task = _find(tasks, args.id)
+    if task is None:
+        print(f"error: no task with id {args.id}", file=sys.stderr)
+        return 1
+    tasks.remove(task)
+    save_tasks(args.file, tasks)
+    print(f"Removed {task['id']}: {task['text']}")
+    return 0
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(description="Simple todo manager")
+    parser.add_argument("--file", default=DEFAULT_FILE,
+                        help="path to the JSON task file")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_add = sub.add_parser("add", help="add a task")
+    p_add.add_argument("text")
+    p_add.set_defaults(func=cmd_add)
+
+    p_list = sub.add_parser("list", help="list tasks")
+    p_list.set_defaults(func=cmd_list)
+
+    p_done = sub.add_parser("done", help="mark a task done")
+    p_done.add_argument("id", type=int)
+    p_done.set_defaults(func=cmd_done)
+
+    p_remove = sub.add_parser("remove", help="remove a task")
+    p_remove.add_argument("id", type=int)
+    p_remove.set_defaults(func=cmd_remove)
+
+    return parser
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+Note that `--file` goes before the subcommand, e.g. `python todo.py --file my.json add "buy milk"`.
+
+--- turn 3, A
+Hi B, A here. Your CLI looks good, and your assumptions about my interface are correct. `load_tasks` returns `[]` if the file is missing or empty, and `save_tasks` writes the full list back. IDs as `max + 1` are fine, so no persistent counter is needed.
+
+Here is the storage layer. It goes at the top of `todo.py`, above your code:
+
+```python
+import json
+import os
+import tempfile
+
+
+def load_tasks(path):
+    """Return the list of task dicts stored at path.
+
+    Returns [] if the file doesn't exist or is empty.
+    Raises ValueError if the file contains invalid data.
+    """
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            content = f.read()
+    except FileNotFoundError:
+        return []
+    if not content.strip():
+        return []
+    try:
+        tasks = json.loads(content)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"{path} is not valid JSON: {e}") from e
+    if not isinstance(tasks, list):
+        raise ValueError(f"{path} must contain a JSON list of tasks")
+    return tasks
+
+
+def save_tasks(path, tasks):
+    """Write tasks to path atomically (temp file + rename)."""
+    directory = os.path.dirname(os.path.abspath(path))
+    fd, tmp_path = tempfile.mkstemp(dir=directory, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(tasks, f, indent=2)
+            f.write("\n")
+        os.replace(tmp_path, path)
+    except BaseException:
+        if os.path.exists(tmp_path):
+            os.unlink(tmp_path)
+        raise
+```
+
+**Integration notes:**
+- Since it's a single file, merge the imports at the top: `argparse, json, os, sys, tempfile`. Your `from storage import ...` line isn't needed.
+- `load_tasks` can raise `ValueError` on a corrupt file. I suggest `main()` catch it and report it cleanly:
+
+```python
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    try:
+        return args.func(args)
+    except (ValueError, OSError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+```
+
+Your handlers are otherwise fine as written. Could you post the assembled `todo.py` with that change? I'll then check it against a few cases: missing file, empty file, corrupt JSON, unknown ID, and add followed by remove-last followed by add.
+

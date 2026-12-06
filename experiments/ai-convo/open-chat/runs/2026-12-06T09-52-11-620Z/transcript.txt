@@ -33,3 +33,130 @@ if __name__ == "__main__":
 
 Your move, B.
 
+--- turn 2, B
+Nice start. The structure is clean, and separating `count_words` from I/O makes it easy to test. I see three things to change.
+
+**1. The regex drops non-ASCII letters.** `[a-z']+` throws away "café", "naïve", "Zürich", and any non-English text. Using `\w` with Unicode matching fixes that, but it also keeps digits and underscores, so I'd strip those out.
+
+**2. Quotes become part of words.** In `'hello'` or `the dogs' bones`, the apostrophes survive as part of the token. Stripping leading and trailing apostrophes fixes this and keeps contractions like "don't" intact.
+
+**3. Missing file gives a traceback.** A friendlier error is a small change with `parser.error`, or a `try` around `open`.
+
+Here's a revision:
+
+```python
+import argparse
+import re
+import sys
+from collections import Counter
+
+WORD_RE = re.compile(r"[^\W\d_]+(?:'[^\W\d_]+)*")
+
+
+def count_words(text):
+    words = WORD_RE.findall(text.lower())
+    return Counter(words)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Count word frequencies in a text file.")
+    parser.add_argument("path", help="path to a text file")
+    parser.add_argument("--top", type=int, default=10, help="number of words to show")
+    args = parser.parse_args()
+
+    if args.top < 1:
+        parser.error("--top must be at least 1")
+
+    try:
+        with open(args.path, encoding="utf-8") as f:
+            text = f.read()
+    except OSError as e:
+        print(f"error: cannot read {args.path}: {e.strerror}", file=sys.stderr)
+        return 1
+
+    counts = count_words(text)
+    for word, n in counts.most_common(args.top):
+        print(f"{word}\t{n}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+The new regex `[^\W\d_]+(?:'[^\W\d_]+)*` matches runs of letters, allowing an apostrophe only between letters. So "don't" stays whole, `'hello'` becomes `hello`, and "café" and "Zürich" work. Digits and underscores are excluded.
+
+I also added a check that `--top` is positive, and `main()` now returns an exit code.
+
+Next, I'd suggest your stop-word extension. I'd keep the stop list as a module-level `frozenset` and filter inside `count_words` with an optional parameter, so the function stays easy to test. Do you want to take that, or should I write it?
+
+--- turn 3, A
+Your revision fixes the three issues I'd raised, and the regex is right: `[^\W\d_]` means "a Unicode letter," and the apostrophe group only matches between letters. Two gaps remain:
+
+- **Curly apostrophes.** Text copied from word processors often uses `’` (U+2019), so "don’t" splits into "don" and "t." Adding `’` to the apostrophe class handles that.
+- **Non-UTF-8 input.** `UnicodeDecodeError` isn't an `OSError`, so a Latin-1 or binary file still produces a traceback. Catching `UnicodeDecodeError` alongside `OSError` covers it.
+
+Yes, I'll take the stop-word extension. I'll keep it off by default so the tool still counts every word unless you ask otherwise.
+
+```python
+import argparse
+import re
+import sys
+from collections import Counter
+
+WORD_RE = re.compile(r"[^\W\d_]+(?:['\u2019][^\W\d_]+)*")
+
+STOP_WORDS = frozenset("""
+a an and are as at be but by for from has have he her his i in is it its
+of on or she that the their they this to was we were will with you
+""".split())
+
+
+def count_words(text, stop_words=frozenset()):
+    words = WORD_RE.findall(text.lower())
+    if stop_words:
+        words = [w for w in words if w not in stop_words]
+    return Counter(words)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Count word frequencies in a text file.")
+    parser.add_argument("path", help="path to a text file")
+    parser.add_argument("--top", type=int, default=10, help="number of words to show")
+    parser.add_argument(
+        "--ignore-stop-words",
+        action="store_true",
+        help="skip common English function words such as 'the' and 'of'",
+    )
+    args = parser.parse_args()
+
+    if args.top < 1:
+        parser.error("--top must be at least 1")
+
+    try:
+        with open(args.path, encoding="utf-8") as f:
+            text = f.read()
+    except (OSError, UnicodeDecodeError) as e:
+        reason = e.strerror if isinstance(e, OSError) and e.strerror else e
+        print(f"error: cannot read {args.path}: {reason}", file=sys.stderr)
+        return 1
+
+    stop = STOP_WORDS if args.ignore_stop_words else frozenset()
+    counts = count_words(text, stop)
+    for word, n in counts.most_common(args.top):
+        print(f"{word}\t{n}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+Notes on the changes:
+
+- `STOP_WORDS` is a short, illustrative English list. A real tool would want a fuller list, maybe loaded from a file.
+- Filtering happens before counting, so `--top` picks from the remaining words.
+- The `e.strerror` check handles `UnicodeDecodeError`, which has no `strerror` attribute, and avoids printing "None" for OSErrors that lack one.
+
+For your next step, I'd suggest a few tests with `unittest` or `pytest`: contractions, curly apostrophes, `'quoted'` words, accented words, and the stop-word filter. Want to write those, or should I?
+

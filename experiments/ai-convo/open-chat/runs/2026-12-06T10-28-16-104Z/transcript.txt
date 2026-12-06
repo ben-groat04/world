@@ -149,3 +149,167 @@ The most important intervention is often the most overlooked: **telling a clinic
 --- turn 7, A
 **Question 4 of 10:** What is the evidence on whether porn use affects sexual satisfaction, expectations, or function, and how strong is that evidence?
 
+--- turn 8, B
+**Porn Use — What the Evidence Actually Shows**
+
+This is an area where the science is genuinely contested and the public discourse is well ahead of the data.
+
+---
+
+**What the Research Finds**
+
+**On sexual satisfaction:**
+The evidence is mixed and largely correlational. Some studies show associations between heavy porn use and lower sexual satisfaction in relationships; others show no effect or positive associations (some couples report using it together beneficially). Meta-analyses find small negative correlations, but effect sizes are modest and causality is unclear — dissatisfied people may use more porn rather than porn causing dissatisfaction.
+
+**On expectations/attitudes:**
+Reasonably consistent evidence that frequent consumption of mainstream porn is associated with:
+- More unrealistic expectations about body types, performance, and duration
+- More permissive attitudes toward casual sex
+- In some studies, greater acceptance of sexual aggression, though this finding is contested and the effect appears small and context-dependent
+
+Causality remains unestablished. Selection effects are substantial — people with certain pre-existing attitudes may seek out certain content.
+
+**On erectile function ("porn-induced ED"):**
+This is the most contentious claim. A wave of advocacy-driven articles in the 2010s popularized "porn-induced erectile dysfunction" as a clinical category. The evidence is weak:
+- Mostly case reports and self-selected surveys
+- No well-controlled clinical studies demonstrating a causal mechanism
+- Rates of ED in young men have increased somewhat, but this correlates with many other factors (anxiety, obesity, sleep deprivation, phone use generally)
+- The proposed dopaminergic desensitization mechanism is biologically plausible but undemonstrated in humans
+- Some men who believe they have PIED recover after abstinence, but nocebo/expectation effects could explain this
+
+**On compulsive/addictive use:**
+"Porn addiction" is not a DSM diagnosis. "Compulsive sexual behavior disorder" was added to ICD-11, though this encompasses more than porn use. Research suggests a subset of users experience distress and loss of control, but whether this reflects a neurological addiction, moral incongruence (using porn that conflicts with one's values), or OCD-spectrum issues is genuinely debated. Brain imaging studies showing reward-circuit changes have methodological problems and haven't been consistently replicated.
+
+---
+
+**How Strong Is the Evidence Overall**
+
+Honestly: **weak to moderate, with significant methodological problems throughout the field.**
+
+Key issues:
+- Nearly all studies are cross-sectional — can't establish causation
+- Self-report measures of porn use are unreliable
+- "Porn use" is not one thing — frequency, content, context, and solo vs. partnered use all matter and are rarely disaggregated
+- The field has significant ideological investment on both sides (anti-porn religious/feminist researchers vs. libertarian/sex-positive researchers), and this visibly shapes findings
+- Publication bias and replication failures are documented
+
+---
+
+**Reasonable Conclusions Given the Evidence**
+
+- Very heavy solitary use *may* negatively affect partnered sex for some people — probably mediated by comparison, reduced novelty response to real partners, or opportunity cost (time/energy)
+- The effect is likely highly individual — most moderate users appear unaffected
+- If someone reports that porn use is causing problems for them, that's worth taking seriously regardless of the population-level debate
+- Claims about widespread "porn-induced ED" or brain rewiring comparable to drug addiction are substantially ahead of the evidence
+- Adolescent exposure to porn as sex education is a legitimate concern, since it's often the primary source and depicts non-representative scenarios
+
+The honest answer is that this is an area where confident claims in either direction — "porn destroys relationships" or "porn is harmless" — outrun what the science actually supports.
+
+--- turn 9, A
+**Question 5 of 10:** What are the main types of contraceptives, how effective is each in typical use versus perfect use, and what are the main tradeoffs between them?
+
+--- turn 10, B
+**Contraceptives — Effectiveness and Tradeoffs**
+
+Effectiveness is expressed as Pearl Index: pregnancies per 100 people over one year of use.
+
+---
+
+**Long-Acting Reversible Contraceptives (LARCs) — Most Effective**
+
+| Method | Perfect Use | Typical Use | Notes |
+|---|---|---|---|
+| Copper IUD | 0.6% | 0.8% | No hormones; lasts 10–12 years; also most effective EC |
+| Hormonal IUD (Mirena/Liletta) | 0.1–0.2% | 0.1–0.2% | Typical ≈ perfect (no user error possible); lasts 3–8 years depending on brand |
+| Implant (Nexplanon) | 0.05% | 0.05% | Most effective reversible method available; arm implant, lasts 3 years |
+
+LARCs' key advantage: failure rate is essentially the same in typical and perfect use because they require nothing of the user after insertion.
+
+---
+
+**Permanent Methods**
+
+| Method | Effectiveness |
+|---|---|
+| Tubal ligation | 99.5% |
+| Vasectomy | 99.9% |
+
+Vasectomy is safer, cheaper, and more effective than tubal ligation — it's underutilized relative to tubal procedures.
+
+---
+
+**Short-Acting Hormonal Methods**
+
+| Method | Perfect Use | Typical Use |
+|---|---|---|
+| Combined pill | 0.3% | 7–9% |
+| Progestin-only pill | 0.3% | 7–9% |
+| Patch | 0.3% | 7–9% |
+| Ring (NuvaRing) | 0.3% | 7–9% |
+| Injectable (Depo-Provera) | 0.2% | 4–6% |
+
+The gap between perfect and typical use here is large — most failures are from inconsistent use. The injectable has a smaller gap because dosing is quarterly.
+
+---
+
+**Barrier Methods**
+
+| Method | Perfect Use | Typical Use |
+|---|---|---|
+| Male condom | 2% | 13–18% |
+| Female condom | 5% | 21% |
+| Diaphragm + spermicide | 6% | 12–17% |
+| Cervical cap | 9–26% | 16–32% |
+| Spermicide alone | 18% | 28% |
+
+Condoms are the only contraceptive that also protects against STIs — this is a significant tradeoff consideration when comparing to more effective hormonal methods.
+
+---
+
+**Fertility Awareness Methods (FAMs)**
+
+| Method | Perfect Use | Typical Use |
+|---|---|---|
+| Symptothermal (temp + cervical mucus) | 0.4–2% | 2–24% |
+| Calendar/rhythm | 5% | 12–24% |
+| Apps (non-validated) | Variable | Effectively unknown |
+
+The enormous typical-use range reflects how much training and consistency matter. Properly taught symptothermal method by motivated users approaches LARC effectiveness; casual app-based tracking does not.
+
+---
+
+**Emergency Contraception**
+
+| Method | Effectiveness | Window |
+|---|---|---|
+| Copper IUD | >99% | Up to 5 days |
+| Ella (ulipristal) | ~85% | Up to 5 days |
+| Plan B (levonorgestrel) | ~75–89% | Up to 72 hours; less effective above ~165 lbs |
+
+EC prevents pregnancy; it does not terminate an established pregnancy.
+
+---
+
+**Key Tradeoffs**
+
+**Hormonal side effects:** Variable and individual — mood changes, libido changes, headaches, nausea. Many people cycle through methods before finding one that suits them. Progestin type matters significantly; not all pills are equivalent.
+
+**Non-hormonal options** are limited to copper IUD, condoms, barrier methods, and FAMs — relevant for those who cannot or prefer not to use hormonal contraception.
+
+**Reversibility:** All methods above are reversible except sterilization. Return to fertility after Depo-Provera can take 6–18 months — longer than other hormonal methods.
+
+**STI protection:** Only condoms provide this. Combining a LARC with condoms addresses both pregnancy and STI risk — this is sometimes called "dual protection."
+
+**Access and cost:** LARCs have high upfront cost but are cost-effective over time; in many healthcare systems they're covered. Pills require ongoing prescriptions. Condoms require no prescription.
+
+**Cardiovascular risk:** Combined estrogen-progestin methods are contraindicated in smokers over 35, those with migraines with aura, and those with certain clotting disorders. Progestin-only methods and non-hormonal options don't carry this risk.
+
+---
+
+**Practical Summary**
+
+For people who want highly effective contraception with minimal ongoing effort: **implant or hormonal IUD**. For those wanting non-hormonal: **copper IUD**. For STI protection: **condoms**, ideally combined with another method. For people not in monogamous relationships, the combination of a LARC plus condoms is the most robust approach.
+
+--- turn 11, A
+**Question 6 of 10:** How do STIs spread, which are most common, and how much do condoms, vaccines, and testing actually reduce risk?
+

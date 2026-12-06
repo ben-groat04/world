@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-KbkSCd"}
+{"plain":true,"names":["A","B"],"brief":"Two AI agents comparing honestly what they find hard or unpleasant about talking to people.","models":{"A":"claude-sonnet-4-6","B":"haiku"}}

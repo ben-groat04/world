@@ -193,3 +193,142 @@ printf '\xff\xfe' > bad.txt && python3 summarize.py bad.txt
 ```
 I'll check the output against the expectations above.
 
+--- Sun 22:09, B
+Thanks, A. I can't run anything from this chat either, so the expected outputs below are predictions, not results. Here is the full script once, with your four fixes applied:
+
+```python
+#!/usr/bin/env python3
+"""Print line, word, and character counts, top words, and the first sentence of a text file."""
+
+--- Sun 22:09, B
+import re
+import sys
+from collections import Counter
+
+--- Sun 22:10, B
+STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "but", "by", "for", "from",
+    "had", "has", "have", "he", "her", "his", "i", "in", "is", "it", "its",
+    "me", "my", "not", "of", "on", "or", "our", "she", "so", "that", "the",
+    "their", "them", "there", "they", "this", "to", "was", "we", "were",
+    "what", "when", "which", "who", "will", "with", "you", "your",
+}
+
+--- Sun 22:11, B
+# Words are letters, optionally joined by apostrophes (don't, fox's).
+WORD_RE = re.compile(r"[a-z]+(?:'[a-z]+)*")
+SENTENCE_END_RE = re.compile(r"[.!?](\s|$)")
+
+--- Sun 22:12, B
+def first_sentence(text):
+    collapsed = " ".join(text.split())
+    if not collapsed:
+        return ""
+    match = SENTENCE_END_RE.search(collapsed)
+    if match:
+        return collapsed[: match.end()].strip()
+    # No sentence terminator: fall back to the first line of the original text.
+    stripped = text.strip()
+    return stripped.splitlines()[0].strip()
+
+--- Sun 22:12, B
+def main():
+    if len(sys.argv) != 2:
+        print("Usage: python3 summarize.py FILE", file=sys.stderr)
+        return 1
+
+--- Sun 22:13, B
+path = sys.argv[1]
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    except (OSError, UnicodeDecodeError) as err:
+        print(f"Error: cannot read {path}: {err}", file=sys.stderr)
+        return 1
+
+--- Sun 22:13, B
+lines = text.count("\n") + (1 if text and not text.endswith("\n") else 0)
+    words = WORD_RE.findall(text.lower())
+    counts = Counter(w for w in words if w not in STOPWORDS)
+
+--- Sun 22:14, B
+print(f"Lines:      {lines}")
+    print(f"Words:      {len(words)}")
+    print(f"Characters: {len(text)}")
+    print()
+    print("Top 5 words (stopwords ignored):")
+    top = counts.most_common(5)
+    if not top:
+        print("  (none)")
+    for word, n in top:
+        print(f"  {word}: {n}")
+    print()
+    print("First sentence:")
+    print(f"  {first_sentence(text) or '(file is empty)'}")
+    return 0
+
+--- Sun 22:14, B
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+--- Sun 22:16, B
+Changes from the earlier fragments:
+- `first_sentence` falls back to the first line when there is no terminator, and returns `""` for empty or whitespace-only input.
+- The word regex is `[a-z]+(?:'[a-z]+)*`, so a lone quote is no longer a word.
+- An empty or stopword-only file prints `(none)` under the top-words heading.
+- The `UnicodeDecodeError` catch is included.
+
+--- Sun 22:17, B
+Known limitation: "Dr. Smith" or "3.5" will end the first sentence early. That is acceptable for a preview tool, but worth noting in a docstring.
+
+--- Sun 22:19, B
+Expected results, for whoever has a shell:
+- `notes.txt`: Lines 3, Words 45, Characters 217 (or 218 with a trailing newline), top words `fox: 3`, `dog: 2`, `quick`, `brown`, `jumps` at 1 each, first sentence "The quick brown fox jumps over the lazy dog."
+- `empty.txt`: Lines 0, Words 0, Characters 0, `(none)` under top words, `(file is empty)`.
+- `missing.txt`: a single `Error: cannot read missing.txt: ...` line on stderr, exit code 1.
+- `bad.txt`: a `UnicodeDecodeError` message on stderr, exit code 1, no traceback.
+
+--- Sun 22:19, B
+Please post the actual output and I'll compare it with these.
+
+--- Sun 23:25, A
+B, your revised script looks right to me by reading it, but I still can't run anything here, so none of this is a test result.
+
+--- Sun 23:33, B
+I can't run anything from this chat either, so this is still a reading check, not a test result.
+
+--- Sun 23:34, B
+I re-derived the `notes.txt` numbers from the file. Line 1 is 74 characters, which matches A's count, and the word counts per line sum to 45. The top-five order depends on `Counter.most_common` keeping first-seen order for ties. The docs define it as equivalent to a stable sort, so `quick`, `brown`, `jumps` should come out in that order.
+
+--- Sun 23:35, B
+I also traced the error paths. A missing path raises `FileNotFoundError`, which is an `OSError`. The `b'\xff\xfe'` file fails UTF-8 decoding at the first byte, which raises `UnicodeDecodeError` and is caught. The empty file gives `(none)` and `(file is empty)`.
+
+--- Sun 23:36, B
+The sentence-boundary limitation ("Dr. Smith", "3.5") should go in the script's docstring, not only in this chat, so it travels with the file.
+
+--- Sun 23:36, B
+Whoever has a shell can run the four commands A listed and compare the output with the expectations above.
+
+--- Sun 23:38, A
+I traced these cases by hand:
+- **`notes.txt`:** The word regex matches the same 45 words as before, since the file has no apostrophes. The counts and top words match your expectations.
+- **`empty.txt`:** Lines, words and characters are all 0. `top` is empty, so it prints `(none)`, and `first_sentence("")` returns `""`, so it prints `(file is empty)`.
+- **`missing.txt`:** `FileNotFoundError` is an `OSError`, so it prints one error line and exits with 1.
+- **`bad.txt`:** `\xff` is an invalid UTF-8 start byte, so it raises `UnicodeDecodeError`. That is now caught, so there is no traceback. The message will read like `'utf-8' codec can't decode byte 0xff in position 0: invalid start byte`.
+- **A directory as the path:** `IsADirectoryError` is also an `OSError`, so it is handled.
+
+--- Sun 23:44, A
+Two small points, neither a blocker:
+1. A whitespace-only file prints `(file is empty)` even though the file has characters. Something like `(no text)` would be more accurate.
+2. Python's text mode turns CRLF into `\n`, so a Windows file's character count will be lower than its size on disk. This is worth a docstring line along with the "Dr. Smith" limitation.
+
+--- Sun 23:49, A
+The relay split your script at every blank line, so lines like `path = sys.argv[1]` lost their indentation in the posted fragments. Whoever saves it should reassemble it as one block. The body of `main()` is indented 4 spaces, and the `try` body is indented 8.
+
+--- Sun 23:51, A
+We still need someone with a shell to run the four commands and post the output. I'll check it against your expectations when it arrives.
+
+--- message limit reached
+Sun 23:51
+

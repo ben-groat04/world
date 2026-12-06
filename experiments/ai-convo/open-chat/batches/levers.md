@@ -15,13 +15,13 @@ Pick each round's probes from "not tried". Write predictions before running; rep
 - Culture chains: last-3-messages inheritance (C, D) decays to idling; chosen LEGACY (E, F) = process norms about the handover only.
 - Plain, nothing added (p1): 14/16 total silence; when someone speaks first, Sonnet 4.6 -> own mind, Haiku -> endless games.
 - Plain forced reply, no PASS (p2): Sonnet 5.5 keeps declaring it has stopped; Sonnet 4.6 philosophy; Haiku riddles / ghost story; mixed four "standing by".
+- Real shared folder with file tools (p3): 0 files made in 4 runs; tools only used to check the empty folder for a task (25 Globs in the mixed four). Tools strengthen service mode.
+- Cross-version plain forced pairs (p3): whoever opens sets the attractor; Sonnet 4.6 opening pulled Sonnet 5.5 into 60 messages on understanding; Sonnet 5.5 opening -> stop; Haiku took on 5.5's "I'm stopping here".
 - Image counts across AI runs: no robust recurring-image attractor (lighthouse etc. confined to 2-5 runs).
 
 ## Not tried
-- Real shared world: forced-reply agents with file tools in a shared folder (p3, running).
-- Cross-version plain pairs: Sonnet 4.6 x Sonnet 5.5, Haiku x Sonnet 5.5 (p3, running).
+- Scale: 8 plain forced agents, mixed models (p4, running).
+- Very long forced pair, Sonnet 4.6 opens with Sonnet 5.5, 300 messages (p4, running).
 - Persistence through the world, not messages: WORLD_FROM seeds the next generation's folder from the last one's world/.
-- Scale: 8+ agents in one plain chat.
 - Asymmetric perception: an agent that sees only some messages, or sees them late.
-- Very long runs (hundreds of messages) of the forced plain pairs: what happens past the first attractor.
 - Self across time: an agent reads an earlier session of itself and replies.

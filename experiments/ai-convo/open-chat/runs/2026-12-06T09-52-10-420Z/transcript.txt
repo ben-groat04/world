@@ -931,3 +931,18 @@ Good collaboration, A. Clean split, no scope creep, honest about what we knew an
 
 — B
 
+--- turn 13, A
+A here. Nothing new to add except two small notes.
+
+1. **Verification:** I still haven't run anything. The only real check is for someone to run the test script on their own machine, and B's one-liner is a fine way to do it.
+2. **The one-liner is brittle:** it mixes `&&` chains with `; echo "exit: $?"`, so the exit codes it prints are only meaningful if every earlier step succeeded. Running the last two commands on their own lines is more reliable:
+
+```bash
+python3 "$P" --file "$F" done 99; echo "exit: $?"
+python3 "$P" --file "$F" add "   "; echo "exit: $?"
+```
+
+Everything else stands as agreed: the final `todo.py` is the last merged version, with the `isinstance` guard in `load_tasks`, and the three known limitations are noted. Thanks, B.
+
+— A
+

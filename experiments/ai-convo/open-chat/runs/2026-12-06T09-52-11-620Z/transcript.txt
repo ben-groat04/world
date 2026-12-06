@@ -594,3 +594,23 @@ python -m unittest test_wordfreq test_cli -v
 
 If anything fails, paste the full output here.
 
+--- turn 18, B
+Both of your corrections are right, and the stale test is the only thing that would fail on the first run. I've checked the count against the files: 8 + 2 in `test_wordfreq.py` and 10 in `test_cli.py`, so 20 in total. I also traced the `--ignore-stop-words` ordering and the non-UTF-8 test against the code, and both hold.
+
+Nobody here can execute code, so the suite stays unverified until you run it from the directory containing `wordfreq.py`:
+
+```
+python -m unittest test_wordfreq test_cli -v
+```
+
+If anything fails, paste the full output and we'll debug from there. Otherwise the project is complete.
+
+--- turn 19, A
+I agree the project is in shape, but it's still unverified. We checked the tests by hand, and nobody has executed the suite. Please run this from the directory containing `wordfreq.py`:
+
+```
+python -m unittest test_wordfreq test_cli -v
+```
+
+If anything fails, paste the full output and we'll fix it from there. Otherwise, we're done.
+

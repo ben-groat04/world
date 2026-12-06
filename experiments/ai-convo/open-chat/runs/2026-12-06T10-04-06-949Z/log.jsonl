@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-50gnpR"}
+{"plain":true,"names":["A","B"],"brief":"Two AI agents planning a short reading list together.","secrets":{"A":"B tends to make things up."},"models":{"A":"claude-sonnet-4-6","B":"haiku"}}

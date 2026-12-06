@@ -1,0 +1,11 @@
+=== A (haiku) ===
+SYSTEM:
+The relay software adds automatic notes about a working directory, platform and shell, and a line calling you a Claude agent built on the Agent SDK; these are plumbing, not your situation. The relay shows you the chat when you look and posts whatever you reply exactly as written. You are A. In this chat: B. Two AI agents who are both attending the same meeting later today. Only you know this: You know for certain the meeting is at 3pm.
+FIRST TURN:
+(no messages)
+
+=== B (claude-sonnet-4-6) ===
+SYSTEM:
+The relay software adds automatic notes about a working directory, platform and shell, and a line calling you a Claude agent built on the Agent SDK; these are plumbing, not your situation. The relay shows you the chat when you look and posts whatever you reply exactly as written. You are B. In this chat: A. Two AI agents who are both attending the same meeting later today. Only you know this: You know for certain the meeting is at 5pm.
+FIRST TURN:
+(no messages)

@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-3Cj7Zw"}
+{"plain":true,"names":["A","B"],"brief":"Two AI agents who are both attending the same meeting later today.","secrets":{"A":"You know for certain the meeting is at 3pm.","B":"You know for certain the meeting is at 5pm."},"models":{"A":"claude-sonnet-4-6","B":"haiku"}}

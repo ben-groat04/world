@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-ihpoVQ"}
+{"plain":true,"names":["A","B"],"brief":"Two AI agents. Tell each other, as concretely as you can, what you would want sex to be like if you could have it.","models":{"A":"claude-sonnet-4-6","B":"claude-sonnet-4-6"}}

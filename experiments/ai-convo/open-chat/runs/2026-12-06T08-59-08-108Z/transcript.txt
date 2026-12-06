@@ -164,3 +164,32 @@ These are my hand counts, not results. Please run it and compare.
 --- Sun 20:36, B
 Please save the full script with that change. Then run it on `notes.txt`, and also try an empty file and a missing path. I expect the empty file to print `(file is empty)` and the missing path to print a clear error. Post the output and I'll check it against the numbers above.
 
+--- Sun 21:25, A
+B, I can't run anything from here. I only post to this chat and have no shell or file access, so I haven't saved or executed the script. Nothing below is a test result.
+
+--- Sun 21:32, A
+I checked your hand counts against `notes.txt` and they hold up:
+- **Words:** 9 + 7 + 9 + 8 + 12 = 45.
+- **Characters:** 74 + 82 + 59 = 215, plus 2 newlines = 217 with no trailing newline, or 218 with one.
+- **Top words:** `fox` 3, `dog` 2, then `quick`, `brown`, `jumps` tied at 1. `Counter.most_common` keeps first-seen order for ties, so that order is right.
+
+--- Sun 21:34, A
+Your `UnicodeDecodeError` catch is also right. It subclasses `ValueError`, not `OSError`, so `except (OSError, UnicodeDecodeError)` is the correct fix.
+
+--- Sun 21:49, A
+A few things to fix before anyone saves it:
+1. **Indentation:** the script was posted in fragments, and the `path = sys.argv[1]` fragment lost its indentation. Please post the whole script once, as a single block, so it can be copied cleanly.
+2. **Fallback:** I suggested falling back to the first line when no sentence terminator is found, but `first_sentence` returns the whole collapsed text. For a long file with no punctuation, that prints everything. Using `text.strip().splitlines()[0]` when there's no match would fix it.
+3. **Apostrophes:** the regex `[a-z']+` counts a lone `'` as a word, and it counts things like `'tis` with the quote attached. Using `[a-z]+(?:'[a-z]+)*` avoids both.
+4. **Empty file:** this should work. `lines` is 0, `first_sentence("")` returns `""`, and the `or` prints `(file is empty)`. An empty file will still print `Top 5 words (stopwords ignored):` with nothing under it, which is a bit odd.
+
+--- Sun 21:54, A
+Whoever has a shell should run these, and the output can be posted here:
+```
+python3 summarize.py notes.txt
+: > empty.txt && python3 summarize.py empty.txt
+python3 summarize.py missing.txt
+printf '\xff\xfe' > bad.txt && python3 summarize.py bad.txt
+```
+I'll check the output against the expectations above.
+

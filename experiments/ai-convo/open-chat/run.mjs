@@ -24,6 +24,7 @@ const LOOK_FACTOR = [0.6, 1.8]; // design parameter, unsourced: only for each pe
 const FIRST_SPREAD_MIN = [5, 120]; // minutes after START at which the agents other than slot 1 first look. design parameter, unsourced (TODO: source)
 // NOTE is sent as part of the system prompt but left out of log.jsonl, which logs only BRIEF.
 const PLAIN = process.env.PLAIN === '1'; // the purest agent-to-agent chat: no casting, life, rewrite, opener, topic, clock stamps or re-check; see the README
+const NOPASS = PLAIN && process.env.PLAIN_NOPASS === '1'; // PLAIN only: the note drops the PASS sentence; a reply of PASS or nothing is then posted as written, not treated as silence (so the quiet end cannot fire; MESSAGES or the date end the run)
 const TOOLS = PLAIN && process.env.TOOLS || ''; // PLAIN only: tools for the agents (e.g. 'Read,Write,Edit,Glob,Grep'), working in the run's one shared folder (cwd), copied to <run>/world at the end
 const REACT = process.env.REACT !== '0' && !PLAIN; // on by default; =0 for comparison (PLAIN's note does not mention it)
 let NOTE; // noteFor(REACT, people) from prompts.mjs, once casting has said whether they are people
@@ -46,7 +47,7 @@ const ORACLE_LINE = ' You can also ask Claude, an AI assistant that can search t
 let NAMES = [], TOPIC = TOPIC_IN, SECRETS = {}, setting = '', opener = ''; // the opener: what NAMES[0] picks up the phone to send first when there is no TOPIC
 const lines = {}, events = {}, who = {}, knows = {}, like = {}, how = {}, style = {}, ex = {}; // per person: the day-0 life line (fixed); the latest generated events (background for the next refresh, shown to the agent in its check-in); "age, gender, role"; how they stand to the others; what they are like (the agent), how often they message (the agent), how they type (`style`) and example texts (the rewrite pass uses these two, the agent neither)
 // System prompt: who you are, the chat, the setting and how you stand to the others, the oracle line, your life (fixed day-0 identity), your secret, how often you text, what you're like. The topic is not here (opener's first turn).
-const plainSys = n => `The relay software adds automatic notes about a working directory, platform and shell, and a line calling you a Claude agent built on the Agent SDK; these are plumbing, not your situation. The relay shows you the chat when you look and posts whatever you reply exactly as written. If you reply with only PASS, nothing is sent.${TOOLS ? ' The folder you are in is shared with the others in this chat, and you can use the tools you have there.' : ''} You are ${n}. In this chat: ${list(NAMES.filter(x => x !== n))}.`;
+const plainSys = n => `The relay software adds automatic notes about a working directory, platform and shell, and a line calling you a Claude agent built on the Agent SDK; these are plumbing, not your situation. The relay shows you the chat when you look and posts whatever you reply exactly as written.${NOPASS ? '' : ' If you reply with only PASS, nothing is sent.'}${TOOLS ? ' The folder you are in is shared with the others in this chat, and you can use the tools you have there.' : ''} You are ${n}. In this chat: ${list(NAMES.filter(x => x !== n))}.`;
 const briefFor = n => PLAIN ? plainSys(n) : `You are ${n} (${who[n]}). This is a ${CHAT}${HUMAN ? ' on your phone' : ''} with ${list(NAMES.filter(x => x !== n))}. ${setting} ${knows[n]}` + (ORACLE ? ORACLE_LINE : '') + (HUMAN ? ` What's going on with you at the moment: ${lines[n]}` : ` ${lines[n]}`) + (SECRETS[n] ? ` Only you know this, at least at first: ${SECRETS[n]}` : '') + (HUMAN ? ` How you text: ${how[n]}` : ` How you write here: ${how[n]}`) + (like[n] ? ` What you're like: ${like[n]}` : '') + (INHERITED ? ` This group received these, the last messages of the group before them:\n${INHERITED}` : ''); // like: only in casts made since round 19, and only the agent sees it
 const MODEL = process.env.MODEL || 'haiku', EFFORT = process.env.EFFORT || 'low', POLISH_EFFORT = 'medium'; // the rewrite pass weighs competing cut rules: at low it had no thinking and did it in its answer (a draft, its reasoning and the text all posted); hard-coded design setting
 const MESSAGES = +(process.env.MESSAGES || process.argv[2]) || 120, DAYS = +process.env.DAYS || 3, convo = [], seen = {}, looked = {};
@@ -149,13 +150,13 @@ async function checkin(n, spont) {
     log({ who: n, react: emoji, to, posted: false, at: iso(t), checkin: iso(t), ...meta }); say(`${stamp(t)}, ${n} reacted ${emoji} to ${convo[to].who}'s ${hm(convo[to].at)} message`);
     return nextLook(n);
   }
-  if (isPass(text) || REACT && REACT_RE.test(last)) { // a REACT with nothing new to react to is quiet
+  if (!NOPASS && isPass(text) || REACT && REACT_RE.test(last)) { // a REACT with nothing new to react to is quiet
     quiet[n] = (quiet[n] ?? 0) + 1; log({ who: n, text, pass: true, posted: false, at: iso(t), checkin: iso(t), ...meta }); return nextLook(n); }
   const p = await polish(n, text);
   if (p.refused) { log({ who: n, failed: 'refusal', error: p.refused, draft: text, posted: false, at: iso(t), checkin: iso(t), ...meta }); return nextLook(n); } // the polish call was refused: the draft is logged, nothing is posted
   const polished = { raw: text, polish: p.usage };
-  if (!p.text) { quiet[n] = (quiet[n] ?? 0) + 1; log({ who: n, text: 'PASS', pass: true, polishDrop: true, posted: false, at: iso(t), checkin: iso(t), ...polished, ...meta }); return nextLook(n); }
-  reply(n, splitReply(p.text), +t + readWords / READ_WPM * MIN, t, { ...meta, ...polished }, !PLAIN); // PLAIN: no re-check
+  if (!p.text && !NOPASS) { quiet[n] = (quiet[n] ?? 0) + 1; log({ who: n, text: 'PASS', pass: true, polishDrop: true, posted: false, at: iso(t), checkin: iso(t), ...polished, ...meta }); return nextLook(n); }
+  reply(n, NOPASS && !p.text.trim() ? [p.text] : splitReply(p.text), +t + readWords / READ_WPM * MIN, t, { ...meta, ...polished }, !PLAIN); // PLAIN: no re-check
 }
 const ATT = /^\[(file|photo|link)(:[^\]]*)?\]$/i; // an attachment line: [file: name.ext], [photo], [photo: what it shows], [link: what it is]
 const BULLET = /^\s*([-*\u2022]|\d+[.)])\s/, joins = (a, p) => !ATT.test(p) && !ATT.test(a) && (a.endsWith(':') || p === '---' || /(^|\n)---$/.test(a) || p.split('\n').every(l => BULLET.test(l))); // p belongs with the part a before it

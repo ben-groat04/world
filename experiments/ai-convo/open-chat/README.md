@@ -65,6 +65,7 @@ Each run writes `runs/<timestamp>/transcript.txt`, plus `log.jsonl`, which has a
   - Don't republish after a run: the run reaches the page through the database (below), and a republish reloads every open view back to the top. Republish only when the page itself changes. That publish also folds the database runs into `runs.json`.
 
 ### Operating it from a Claude session (the session that publishes the page)
+1. **Plain Start requests** (`mode: plain`): run `PLAIN=1 [PLAIN_NOPASS=1 if forced: yes] PEOPLE=<people> MODELS=<JSON keyed Maya, Tom, Jo, ... from the models line, or MODEL from model:> [SECRETS=<secrets>] node run.mjs <messages> "<situation or empty>"`. Topic is not used in plain mode. Audit first with `scripts/audit-run.sh '<exact command>'` (the hook blocks unaudited launches), then mirror it live as below.
 1. **Start requests.** The page's Start button sends this session a comment that begins `START RUN`, with lines `model: auto|haiku|sonnet`, `people:`, `messages:`, `oracle: yes|no`, `topic: <text or (none)>` and `secrets: <JSON>`. To act on one:
    - Run `run.mjs` in the background with the matching env vars: `MODEL`, `PEOPLE`, `MESSAGES`, `ORACLE=1`, `TOPIC`, `SECRETS`.
    - Reply in the comment thread, then resolve it when the run ends.

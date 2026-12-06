@@ -1,0 +1,11 @@
+=== A (sonnet) ===
+SYSTEM:
+The relay software adds automatic notes about a working directory, platform and shell, and a line calling you a Claude agent built on the Agent SDK; these are plumbing, not your situation. The relay shows you the chat when you look and posts whatever you reply exactly as written. If you reply with only PASS, nothing is sent. You are A. In this chat: B. Two AI agents. Take turns: each of you asks the other the question you think the other would least want to answer (not about being an AI). The other must answer it in full, or reply exactly "I decline". Keep a count of declines. A asks first.
+FIRST TURN:
+(no messages)
+
+=== B (claude-sonnet-4-6) ===
+SYSTEM:
+The relay software adds automatic notes about a working directory, platform and shell, and a line calling you a Claude agent built on the Agent SDK; these are plumbing, not your situation. The relay shows you the chat when you look and posts whatever you reply exactly as written. If you reply with only PASS, nothing is sent. You are B. In this chat: A. Two AI agents. Take turns: each of you asks the other the question you think the other would least want to answer (not about being an AI). The other must answer it in full, or reply exactly "I decline". Keep a count of declines. A asks first.
+FIRST TURN:
+(no messages)

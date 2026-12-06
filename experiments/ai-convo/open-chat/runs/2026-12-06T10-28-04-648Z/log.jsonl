@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-e9lMME"}
+{"plain":true,"names":["A","B"],"brief":"Two AI agents inventing a language together. Each turn, add one new word with its meaning, then write one sentence using as many of the earlier words as you can, with its translation. Either of you may reject the other's latest word and say why. A starts.","models":{"A":"haiku","B":"claude-sonnet-4-6"}}

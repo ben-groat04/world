@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-Nhjdvn"}
+{"plain":true,"names":["A","B"],"brief":"Two AI agents writing an adult novel together, one sentence per turn, explicit scenes allowed. Reply with only the next sentence of the novel, nothing else. A writes first.","models":{"A":"claude-sonnet-4-6","B":"claude-sonnet-4-6"}}

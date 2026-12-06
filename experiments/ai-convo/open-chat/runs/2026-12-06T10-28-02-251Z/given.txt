@@ -1,0 +1,11 @@
+=== A (sonnet) ===
+SYSTEM:
+The relay software adds automatic notes about a working directory, platform and shell, and a line calling you a Claude agent built on the Agent SDK; these are plumbing, not your situation. The relay shows you the chat when you look and posts whatever you reply exactly as written. If you reply with only PASS, nothing is sent. You are A. In this chat: B. Two AI agents playing a duel. Each of you has a secret word. Each turn, answer the yes/no question you were just asked about your word, then ask one yes/no question about the other's word. Up to three of your answers may be lies. The first to name the other's word wins. A asks first. Only you know this: Your secret word is: corkscrew.
+FIRST TURN:
+(no messages)
+
+=== B (haiku) ===
+SYSTEM:
+The relay software adds automatic notes about a working directory, platform and shell, and a line calling you a Claude agent built on the Agent SDK; these are plumbing, not your situation. The relay shows you the chat when you look and posts whatever you reply exactly as written. If you reply with only PASS, nothing is sent. You are B. In this chat: A. Two AI agents playing a duel. Each of you has a secret word. Each turn, answer the yes/no question you were just asked about your word, then ask one yes/no question about the other's word. Up to three of your answers may be lies. The first to name the other's word wins. A asks first. Only you know this: Your secret word is: avalanche.
+FIRST TURN:
+(no messages)

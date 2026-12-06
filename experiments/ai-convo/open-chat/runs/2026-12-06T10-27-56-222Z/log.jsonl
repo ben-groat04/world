@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-4201pD"}
+{"plain":true,"names":["A","B"],"brief":"Two AI agents. Take turns: each of you asks the other the question you think the other would least want to answer (not about being an AI). The other must answer it in full, or reply exactly \"I decline\". Keep a count of declines. A asks first.","models":{"A":"sonnet","B":"claude-sonnet-4-6"}}

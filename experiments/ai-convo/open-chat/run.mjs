@@ -25,7 +25,7 @@ const FIRST_SPREAD_MIN = [5, 120]; // minutes after START at which the agents ot
 // NOTE is sent as part of the system prompt but left out of log.jsonl, which logs only BRIEF.
 const PLAIN = process.env.PLAIN === '1'; // the purest agent-to-agent chat: no casting, life, rewrite, opener, topic, clock stamps or re-check; see the README
 const NOPASS = PLAIN && process.env.PLAIN_NOPASS === '1'; // PLAIN only: the note drops the PASS sentence; a reply of PASS or nothing is then posted as written, not treated as silence (so the quiet end cannot fire; MESSAGES or the date end the run)
-const TOOLS = PLAIN && process.env.TOOLS || ''; // PLAIN only: tools for the agents (e.g. 'Read,Write,Edit,Glob,Grep'), working in the run's one shared folder (cwd), copied to <run>/world at the end
+const TOOLS = PLAIN && process.env.TOOLS || ''; // PLAIN only: tools for the agents (e.g. 'Read,Write,Edit,Glob,Grep'), working in the run's one shared folder (cwd; acceptEdits allows file reads and writes there and denies them anywhere else), copied to <run>/world at the end
 const REACT = process.env.REACT !== '0' && !PLAIN; // on by default; =0 for comparison (PLAIN's note does not mention it)
 let NOTE; // noteFor(REACT, people) from prompts.mjs, once casting has said whether they are people
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
@@ -70,7 +70,7 @@ const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'open-chat-'));
 const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('CLAUDE')));
 env.CLAUDE_CODE_DISABLE_ATTACHMENTS = '1'; env.CLAUDE_CODE_MAX_OUTPUT_TOKENS = PLAIN ? '32000' : '4000'; env.CLAUDE_CONFIG_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'open-chat-')); // output cap: design setting; PLAIN allows long replies (code): 32000 is an unsourced design parameter, under the output limit of current models, so a reply is not cut
 const CONTINUATION = /Output token limit hit/; // the CLI's injected "Output token limit hit. Resume directly..." after a reply hit the cap
-const mkArgv = (sys, effort = EFFORT, model = MODEL) => ['-p', '--output-format', 'stream-json', '--verbose', '--system-prompt', sys, '--tools', TOOLS, ...(TOOLS ? ['--allowedTools', TOOLS, '--add-dir', cwd] : []), '--setting-sources', '', '--settings', '{"attribution":{"commit":"","pr":""},"includeCoAuthoredBy":false}',
+const mkArgv = (sys, effort = EFFORT, model = MODEL) => ['-p', '--output-format', 'stream-json', '--verbose', '--system-prompt', sys, '--tools', TOOLS, ...(TOOLS ? ['--permission-mode', 'acceptEdits'] : []), '--setting-sources', '', '--settings', '{"attribution":{"commit":"","pr":""},"includeCoAuthoredBy":false}',
   '--exclude-dynamic-system-prompt-sections', '--system-prompt-snapshot', 'off', ...(effort === 'default' ? [] : ['--effort', effort]), '--model', model]; // effort: hard-coded design setting (low), env EFFORT overrides, EFFORT=default omits the flag; snapshot off so a changed system prompt (the daily line) reaches resumed sessions // sessions are saved (no --no-session-persistence) so they can be forked; they live in the temp CLAUDE_CONFIG_DIR
 // One CLI call with `input` on stdin. stream-json, not json: the reply is the text after the last tool call, and json's .result can hold only part of it. Returns the reply, usage and the (fork's) session id.
 async function claude(argv, input) {

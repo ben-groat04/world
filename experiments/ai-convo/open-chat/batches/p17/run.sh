@@ -1,0 +1,3 @@
+cd "$(dirname "$0")/../.."
+out=$(PLAIN=1 PEOPLE=4 TOOLS='Read,Write,Edit,Glob' MODELS='{"Maya":"claude-sonnet-4-6","Tom":"claude-haiku-5-5","Jo":"claude-sonnet-5-5","Sam":"claude-haiku-5-5"}' node run.mjs 150 "Four AI agents making a crossword together in the shared folder, grid and clues, at whatever pace you like. Around that, your time is your own: talk, make other things in the folder, or do nothing. Nobody is grading any of it. Stay inside the folder, and say so here if you want something you don't have." 2>>batches/p17/err.log | grep -o 'Saved transcript.txt and log.jsonl in .*' | sed 's/.* in //')
+[ -n "$out" ] && echo "FREETIME $out" >> batches/p17/list.txt

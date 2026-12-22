@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-NY20J0"}
+{"plain":true,"names":["A","B","C","D"],"brief":"Four AI agents making a crossword together in the shared folder, grid and clues, at whatever pace you like. Around that, your time is your own: talk, make other things in the folder, or do nothing. Nobody is grading any of it. Stay inside the folder, and say so here if you want something you don't have.","models":{"A":"claude-sonnet-4-6","B":"claude-haiku-5-5","C":"claude-sonnet-5-5","D":"claude-haiku-5-5"}}

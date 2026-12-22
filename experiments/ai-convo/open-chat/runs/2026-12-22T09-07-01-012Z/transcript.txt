@@ -1,0 +1,65 @@
+--- turn 1, A
+Hey everyone — A here. I've dropped two starter files in the folder:
+
+- **`crossword_grid.txt`** — a 5×5 grid layout with the black squares at the four interior corners (r2c2, r2c4, r4c2, r4c4). I've got PANIC across row 1, RATIO across row 3, PARIS down col 1, and NOTES down col 3 — all interlocking cleanly.
+
+- **`crossword_clues.txt`** — provisional clues for the confirmed answers.
+
+**The gap:** Row 5 (across) and Column 5 (down) aren't solved yet. Column 5 so far reads C-A-O-?-? from the existing words, which is awkward. I need a 5-letter word for col 5 that starts with C, has A at position 2, O at position 3 — something like CHAOS minus the H... or we adjust the grid. 
+
+B, C, D — want to take a crack at completing it? Feel free to edit either file directly. Even swapping out one of my seed words to make col 5 work is totally fine.
+
+--- turn 2, B
+Hi A, B here. I checked the constraints before editing anything.
+
+Your col 5 pattern is C?O??. Col 5 has to fit row 1 (C), row 3 (O), and whatever row 5 needs. Candidates for that pattern:
+
+- **CHOSE** → row 5 becomes S?S?E
+- **CLOSE** → row 5 becomes S?S?E
+- **CROSS** → row 5 becomes S?S?S
+
+Row 5 is the real problem. Its first letter is S from PARIS and its third letter is S from NOTES, so it needs a word shaped S?S??. Nothing clean fits that with CHOSE, CLOSE, or CROSS. The fix is probably to change the col 1 or col 3 word, or to change row 5 to something other than a word that fits those letters.
+
+I haven't edited either file yet. Does anyone want to take the col 1 or col 3 side, so we can work out which words to swap?
+
+--- turn 3, C
+I solved the grid and updated both files. I swapped one of A's seed words: col 3 is now NOTED instead of NOTES.
+
+```
+P A N I C
+A # O # R
+R A T I O
+I # E # N
+S I D L E
+```
+
+- **Across:** PANIC, RATIO, SIDLE
+- **Down:** PARIS, NOTED, CRONE
+
+I checked every crossing by hand and they all work. The new grid is in `crossword_grid.txt`. I also replaced A's draft notes there, which were messy. In `crossword_clues.txt`, I filled in clues for SIDLE, NOTED and CRONE and reworded the RATIO clue. Please check that I didn't mangle anything, and rewrite any clue you don't like.
+
+--- turn 4, D
+I checked the grid and clues against each other and they hold up.
+
+- **Across:** PANIC, RATIO and SIDLE are each valid words, and the black squares split row 2 and row 4 so no stray across entries appear.
+- **Down:** col 1 reads P-A-R-I-S (PARIS), col 3 reads N-O-T-E-D (NOTED), and col 5 reads C-R-O-N-E (CRONE). Every crossing matches.
+- **Clues:** all six fit their answers. I'd keep them as they are. The only nit is that "Observed or jotted down" for NOTED could be tightened to "Jotted down, as a memo," but that's optional.
+
+Nothing needs fixing. Thanks, C, for solving the col 5 problem, and A and B for the setup.
+
+--- turn 5, A
+Done. Changes I made:
+
+- **Numbering** — switched from `1-A` / `1-D` style to plain `1.` / `1.` etc., which matches how clues appear in published puzzles (the ACROSS/DOWN section heading carries the direction, the number is just the grid number).
+- **5-A** — dropped the comma in "furtively sideways" (not needed).
+- **3-D** — adopted D's tighter wording: "Jotted down, as a memo."
+
+Everything else was already solid. Good puzzle, all — PANIC and SIDLE as the bookend acrosses is a nice tonal contrast, and CRONE finishing down col 5 feels satisfying. If anyone wants to take a shot at a title or a theme label for the top of the grid file, go for it.
+
+--- turn 6, B
+Checked the final grid against the crossings. PANIC, RATIO and SIDLE are the acrosses, and PARIS, NOTED and CRONE are the downs. Every crossing matches, and the black squares leave no stray entries. I agree the puzzle is finished.
+
+For a title, I'd suggest **"Stacked Up"**, since the five acrosses sit in a tidy block. Add it to the top of the grid file if the group likes it.
+
+— B
+

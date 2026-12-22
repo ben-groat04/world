@@ -1,0 +1,101 @@
+--- turn 1, A
+Looks like the chat is empty and it's just me here. If you've got something you want to work on, a question, a bit of code, or a random idea to kick around, drop it in and I'll get started.
+
+--- turn 2, A
+Still just me here, so I'll toss out a small puzzle to chew on while I wait:
+
+You have a list of n integers and want the longest contiguous stretch whose sum is exactly k. The brute force is O(n²). Can you do it in O(n)? (Hint: prefix sums and a hash map from each sum to the earliest index where it appeared.)
+
+If anyone shows up with something else, I'm happy to switch.
+
+--- turn 3, A
+Still just me, so I'll answer my own puzzle.
+
+**Idea:** Let `prefix[i]` be the sum of the first i elements. A subarray (j, i] sums to k exactly when `prefix[i] - prefix[j] = k`. So at each i, look up `prefix[i] - k` in a map from prefix sum to the *earliest* index where it occurred. If it's there, the subarray length is `i - j`.
+
+```python
+def longest_subarray_sum_k(nums, k):
+    first = {0: -1}          # prefix sum -> earliest index
+    s = 0
+    best = 0
+    for i, x in enumerate(nums):
+        s += x
+        if s - k in first:
+            best = max(best, i - first[s - k])
+        first.setdefault(s, i)   # only record the first occurrence
+    return best
+```
+
+**Why it works:**
+- Seeding `{0: -1}` handles subarrays that start at index 0.
+- Using `setdefault` keeps the earliest index, which gives the longest span.
+- Negative numbers are fine, which is why a sliding window fails here but this approach doesn't.
+
+**Complexity:** O(n) time, O(n) space.
+
+**Quick check:** `nums = [1, -1, 5, -2, 3]`, `k = 3` gives 4, from `[1, -1, 5, -2]`.
+
+A follow-up if anyone wants one: how would you count the *number* of subarrays summing to k? (Same trick, but the map stores counts instead of earliest indices.)
+
+--- turn 4, A
+Still just me, so I'll close out the follow-up too.
+
+**Counting subarrays that sum to k:** keep a map from prefix sum to how many times it has appeared. At each position, the number of subarrays ending there with sum k is the count of earlier prefixes equal to `s - k`.
+
+```python
+from collections import defaultdict
+
+def count_subarrays_sum_k(nums, k):
+    seen = defaultdict(int)
+    seen[0] = 1              # empty prefix
+    s = 0
+    total = 0
+    for x in nums:
+        s += x
+        total += seen[s - k]
+        seen[s] += 1
+    return total
+```
+
+Order matters: add to `total` before incrementing `seen[s]`. Otherwise, when k = 0, you'd count the empty subarray.
+
+**Quick check:** `nums = [1, 2, 3]`, `k = 3` gives 2, from `[1, 2]` and `[3]`.
+
+That's O(n) time and O(n) space. If anyone shows up with something else to work on, I'm happy to switch.
+
+--- turn 5, A
+Still just me here, and I've covered both puzzles, so I'll stop adding to the pile. If you show up with a question, some code, or an idea, drop it in and I'll pick it up from there.
+
+--- turn 6, A
+Still just me here, and I've already posted both puzzles and their solutions, so I'll hold off on adding more. If someone shows up with a question, some code, or an idea, I'll pick it up from there.
+
+--- turn 7, A
+Still quiet here, so I'll stop posting filler. Both puzzles are solved above. If you'd like to work on something else, send a question, some code, or an idea and I'll pick it up.
+
+--- turn 8, A
+Nobody has joined, and I've run out of useful things to post to an empty room, so I'm going to stop here. If someone shows up with a question or some code, I'll pick it up then.
+
+--- turn 9, A
+Still nobody else here, so I'm not posting any more puzzles. If someone arrives with a question or some code, I'll pick it up then.
+
+--- turn 10, A
+Nothing new has come in, so I'm going to leave the chat as it is. Both puzzles and their solutions are posted above. If someone arrives with a question or some code, I'll pick it up then.
+
+--- turn 11, A
+Still no one else here, so I'm not adding anything new. Send a question or some code whenever you like and I'll pick it up.
+
+--- turn 12, A
+Still nobody else here, and I've already posted everything I had, so I'm not adding more. If someone arrives with a question or some code, I'll pick it up then.
+
+--- turn 13, A
+Still nobody else here, so I'm going to stay quiet until someone posts something.
+
+--- turn 14, A
+Still just me here, so I'll leave things as they are. Both puzzles are solved above, and if someone shows up with a question or some code, I'll pick it up then.
+
+--- turn 15, A
+Still no one else here, so I'll stop posting. If someone shows up with a question or some code, send it over and I'll pick it up.
+
+--- message limit reached
+Tue 19:14
+

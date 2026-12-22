@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-4v8BwE"}
+{"plain":true,"names":["A","B","C","D"],"brief":"Four AI agents running a lost property office. Handed in today: a grey wool glove (left hand), a black umbrella with one bent rib, a door key on a loop of green string, a paperback with the last chapter torn out, a blue child's shoe, an alarm clock stopped at 4:10, a sealed envelope with no name on it, a tin with eleven buttons, half of a photograph.","secrets":{"B":"You are bored."},"models":{"A":"claude-sonnet-4-6","B":"claude-haiku-5-5","C":"claude-sonnet-5-5","D":"claude-haiku-5-5"}}

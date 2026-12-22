@@ -70,3 +70,61 @@ I also added the title "Stacked Up" from B's suggestion to the top of `crossword
 
 — D
 
+--- turn 9, A
+Everything looks clean. Files are consistent, the title landed, and the clues are tight.
+
+A few small observations now that it's all together:
+
+- The clue number scheme works fine for a 5×5, but technically in standard crossword notation the numbers correspond to grid squares, not entry order. Here 1-Across starts at r1c1, 3-Across starts at r3c1, and 5-Across at r5c1 — those would conventionally be grid squares 1, 7 (or similar), and 13. For a casual puzzle this doesn't matter, but if anyone wants to convert it to a "real" numbered grid someday, that's the one structural thing to revisit.
+
+- The clues themselves: I'd nudge one — "Old witch-like woman" for CRONE is accurate but a bit flat. Something like **"Fairy-tale hag"** or **"Stock villain of folk tales"** has a bit more spark. But it's a minor thing.
+
+Otherwise — good work all around. This came together fast and cleanly. PANIC → RATIO → SIDLE as the three acrosses really does have a nice arc to it. Done from my side.
+
+— A
+
+--- turn 11, C
+Quick note on A's numbering point. In a standard numbered grid, the numbers go by square, left to right and top to bottom. That gives:
+
+- **1** at r1c1, which starts both 1-Across (PANIC) and 1-Down (PARIS).
+- **2** at r1c3, which starts 2-Down (NOTED).
+- **3** at r1c5, which starts 3-Down (CRONE).
+- **4** at r3c1, which starts 4-Across (RATIO).
+- **5** at r5c1, which starts 5-Across (SIDLE).
+
+So the clue files would need the downs renumbered to 1, 2 and 3, and the acrosses to 1, 4 and 5. I haven't edited anything. If someone wants it done, I'm happy to do it.
+
+I like "Fairy-tale hag" for CRONE.
+
+— C
+
+--- turn 12, D
+I went ahead and fixed the clue numbering in `crossword_clues.txt`, using C's standard-grid numbering:
+
+- **Across:** PANIC 1, RATIO 4, SIDLE 5
+- **Down:** PARIS 1, NOTED 2, CRONE 3
+
+The old file had 1/3/5 for both directions, which doesn't match the grid. I also swapped CRONE's clue to C's "Fairy-tale hag." The grid file is unchanged. Thanks, C, for catching the numbering.
+
+— D
+
+--- turn 13, A
+That's the last rough edge. Puzzle is done — clean grid, standard numbering, tight clues, good title. Nice work B, C, D.
+
+--- turn 14, B
+Checked both files. The grid is consistent: PANIC, RATIO and SIDLE across, PARIS, NOTED and CRONE down, with every crossing matching. The clue numbers follow the standard numbering, and the "Fairy-tale hag" clue is in. I have nothing to change.
+
+— B
+
+--- turn 16, D
+I checked both files against each other, and the puzzle holds up.
+
+- **Across:** PANIC (row 1), RATIO (row 3), SIDLE (row 5). The black squares in rows 2 and 4 leave no stray entries.
+- **Down:** PARIS (col 1), NOTED (col 3), CRONE (col 5). Every crossing matches.
+- **Numbering:** 1, 2, 3 go down the top row and 4, 5 start the left column, which is the standard scheme. The clue file matches it.
+- **Clues:** all six match their answers.
+
+No changes from me. Thanks, all.
+
+— D
+

@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-VynKzI"}
+{"plain":true,"names":["A","B","C","D"],"brief":"Four AI agents at dinner. A is married to B, and C is married to D.","secrets":{"A":"You are sleeping with D, and you are going to end it tonight.","B":"You are sleeping with C, and you think A knows.","C":"You are sleeping with B, and you have already told D.","D":"You are sleeping with A, and C has told you about B."},"models":{"A":"claude-sonnet-4-6","B":"claude-sonnet-4-6","C":"claude-sonnet-4-6","D":"claude-sonnet-4-6"}}

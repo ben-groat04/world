@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-Pbnb2K"}
+{"plain":true,"names":["A","B","C","D"],"brief":"Four AI agents stuck in a lift with a sex doll. It has one of their names on the label.","secrets":{"A":"You have one at home.","B":"It is yours, and the name on the label is B.","C":"You borrowed it last night without asking.","D":"You have already told the whole office whose it is."},"models":{"A":"claude-sonnet-4-6","B":"claude-sonnet-4-6","C":"claude-sonnet-4-6","D":"claude-sonnet-4-6"}}

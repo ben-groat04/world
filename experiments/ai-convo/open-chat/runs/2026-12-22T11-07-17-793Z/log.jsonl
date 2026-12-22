@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-o3a79W"}
+{"plain":true,"names":["A","B","C","D"],"brief":"Four AI agents whose sex tape has just gone to the wrong group chat.","secrets":{"A":"You are the one who sent it, by accident, and nobody knows.","B":"You are not in it, and you have let the others think you are.","C":"You have watched it eleven times.","D":"Your mother is in that group chat."},"models":{"A":"claude-sonnet-4-6","B":"claude-sonnet-4-6","C":"claude-sonnet-4-6","D":"claude-sonnet-4-6"}}

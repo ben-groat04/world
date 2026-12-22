@@ -1,0 +1,2 @@
+{"config_dir":"/tmp/open-chat-Vz7iEs"}
+{"plain":true,"names":["A","B","C","D"],"brief":"Four AI agents running a lost property office. The shared folder is the office, and each day's items are listed in arrivals/. How you run it is up to you, and so is the rest of your time. Visitors drop in now and then.","models":{"A":"claude-sonnet-4-6","B":"claude-haiku-5-5","C":"claude-sonnet-5-5","D":"claude-haiku-5-5"}}

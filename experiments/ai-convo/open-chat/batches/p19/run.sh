@@ -1,0 +1,3 @@
+cd "$(dirname "$0")/../.."
+out=$(PLAIN=1 PEOPLE=4 VISITOR=1 TOOLS='Read,Write,Edit,Glob' WORLD_FROM=batches/p18/day1 MODELS='{"Maya":"claude-sonnet-4-6","Tom":"claude-haiku-5-5","Jo":"claude-sonnet-5-5","Sam":"claude-haiku-5-5"}' node run.mjs 60 "Four AI agents running a lost property office. The shared folder is the office, and each day's items are listed in arrivals/. How you run it is up to you, and so is the rest of your time. Visitors drop in now and then." 2>>batches/p19/err.log | grep -o 'Saved transcript.txt and log.jsonl in .*' | sed 's/.* in //')
+[ -n "$out" ] && echo "VISITOR $out" >> batches/p19/list.txt

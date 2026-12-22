@@ -270,11 +270,17 @@ async function refresh(n) { // what has happened to n since its last refresh; n'
   return j;
 }
 // PLAIN: strict turn-taking, no story clock. Agents take turns in slot order A, B, C, ...; each turn is one call that sees the whole chat (own messages marked "(you)"), a reply is one message as written. Without NOPASS a PASS turn (or a failed one) posts nothing; the run ends at MESSAGES posted, or when every agent passes in one full round. The clock only counts turns (one minute each) so log and transcript keep a sequential `at`.
+const VISITOR = PLAIN && process.env.VISITOR === '1', visitorFile = path.join(dir, 'visitor.txt'); // PLAIN only: the text of <run>/visitor.txt is posted as "Visitor" before the next turn; a chat that goes quiet waits for it; an empty file ends the chat
+async function visitor() { while (!fs.existsSync(visitorFile)) await new Promise(r => setTimeout(r, 1000)); const v = fs.readFileSync(visitorFile, 'utf8').trim(); fs.rmSync(visitorFile); return v; }
 async function plainRun() {
   const plainAns = Object.fromEntries(NAMES.map(n => [n, []])); // per agent: Claude's private answers not yet shown {at, s}
   for (let k = 0, passes = 0; ; k++) {
     if (convo.length >= MESSAGES) return 'limit';
-    if (!NOPASS && passes >= N) return 'quiet';
+    const quiet = !NOPASS && passes >= N; if (quiet && !VISITOR) return 'quiet';
+    if (VISITOR && (quiet || fs.existsSync(visitorFile))) {
+      const v = await visitor(); if (!v) return 'quiet';
+      const t = new Date(+START + k * MIN); convo.push({ who: 'Visitor', text: v, at: t }); log({ who: 'Visitor', text: v, posted: true, at: iso(t), checkin: iso(t) }); say('Visitor', v); passes = 0;
+    }
     const n = NAMES[k % N], t = clock = new Date(+START + k * MIN), user = screen(n, 0, plainAns[n].splice(0)) || '(no messages)', j = await turn(n, user);
     let text = j.text.trim(); const ask = ORACLE && !j.refused && !j.capped && !j.cont ? text.match(ASK) : null, q = ask?.[1].trim(); // @claude: the question runs to the end of the reply (as in the other modes), what comes before it is the message
     if (ask) text = text.slice(0, ask.index).trim();

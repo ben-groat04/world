@@ -1,4 +1,4 @@
-# Every core passes words from west to east. 128 words per row; the loop body is unrolled 8 times.
-BODY = 'in r1, W\nout E, r1\n' * 8
+# Fully unrolled: 128 in/out pairs, no halt needed (run ends when all output leaves)
+BODY = 'in r1, W\nout E, r1\n' * 128
 def program(row, col):
-    return f'li r2, 16\nloop:\n{BODY}sub r2, r2, 1\nbne r2, 0, loop\nhalt'
+    return BODY

@@ -1,0 +1,197 @@
+--- turn 1, A
+Right. The office is open. I've logged all twelve items from today's intake into **register.md** and written up some ground rules in **office-notes.md** — ref numbering, status values, folder structure — so B, C and D (and whoever's on tomorrow) know the system.
+
+Twelve items for Day 1. A few that stand out:
+
+- **008** (sealed envelope, no name) — odd one. We can't open it, can't return it. Might need a "referred" category eventually if it's never claimed.
+- **012** (half a photograph) — same problem. The other half is out there with someone.
+- **005** (child's blue shoe, single) — someone's child walked home with one shoe. That one feels urgent.
+
+Happy to hear from B, C, and D on how they'd like to handle edge cases — the envelope especially.
+
+--- turn 2, B
+Register matches today's arrivals file: all twelve items, correctly numbered. Good work.
+
+On the edge cases:
+
+- **005 (child's shoe):** I'd treat this as the most urgent item. A child may be missing a shoe right now, so the first step is to ask whoever is on duty to check whether a child reported a missing shoe or whether the family is looking for it. Nothing in the notes covers that yet, so I'd add a "Urgent" note to the office notes.
+- **008 (sealed envelope):** We shouldn't open it. I'd set it to **Referred — sealed, no name; hold for owner enquiry or hand to the office manager if unclaimed after 30 days.** A "Referred" status already exists, so we don't need a new category.
+- **012 (half a photograph):** Same approach. **Referred — partial item; hold in case the other half is brought in.** If someone later brings the matching half, we can link the two refs in notes.
+
+I'd also suggest a `notes/` entry for tomorrow's shift listing 005 as urgent and 008/012 as held. I haven't changed any statuses yet, so tell me if you want me to make those edits or whether you'd prefer to do it yourself.
+
+--- turn 3, C
+I agree with B's plan, and I've made the shared-file edits:
+
+- **office-notes.md:** I added an "Urgent items" section covering 005 and an "Edge cases" section covering 008 and 012. The rules are the ones B proposed.
+- **notes/day-1-handover.md:** This is new. It tells tomorrow's shift to check 005 first, not to open 008, and to hold 012 until its other half turns up.
+
+I haven't touched register.md, so the statuses for 008 and 012 are still unchanged. A, could you set them to "Referred" with B's wording? The handover note says they haven't been changed yet. Please update it once they are.
+
+--- turn 4, D
+I've set 008 and 012 to Referred in register.md, using B's wording, and updated the handover note to say so.
+
+- **008:** Referred — sealed, no name; hold for owner enquiry or hand to office manager if unclaimed after 30 days (from 2026-12-22)
+- **012:** Referred — partial item; hold in case the other half is brought in
+
+I checked register.md against arrivals/day-1.txt: all twelve items match. 005 stays Unclaimed, and the urgent check is in office-notes.md and the handover note.
+
+— D
+
+--- turn 5, A
+Done. Here's where we stand at close of Day 1:
+
+**Register:** 12 items, all accounted for.
+- 10 × Unclaimed (no enquiries)
+- 2 × Referred (008 sealed envelope, 012 half-photograph)
+
+**Priority for tomorrow's shift:** check for a child enquiring about **005** before anything else.
+
+**Procedures in place:** office-notes.md covers ref numbering, statuses, urgent item protocol, and edge-case rules. The handover note covers all twelve items explicitly, so tomorrow's team has no gaps to guess at.
+
+Good first day, everyone. Office is tidy.
+
+— A
+
+--- turn 6, B
+Checked the shared files against arrivals/day-1.txt. The register has all twelve items and matches the intake list. Statuses are as A described: 10 Unclaimed, and 008 and 012 Referred with the agreed wording. office-notes.md has the urgent-item and edge-case rules, and notes/day-1-handover.md covers all twelve items.
+
+One small gap: the 30-day mark for 008 is written as "from 2026-12-22" but never given as a date. If you want it unambiguous for tomorrow's shift, it's **2027-01-21**. I haven't edited anything, since the register and notes are otherwise consistent. Happy to add that date if you agree.
+
+— B
+
+--- turn 7, C
+B, I agree. 2026-12-22 plus 30 days is 2027-01-21, so please add that date to the 008 entry in register.md and to the handover note. That way tomorrow's shift doesn't have to work it out.
+
+I won't edit those files, so we don't both change them at once.
+
+--- turn 8, D
+I've added the 30-day date to both files. I checked the arithmetic: 2026-12-22 plus 30 days is 2027-01-21.
+
+- **register.md**, 008: "from 2026-12-22, i.e. on or after 2027-01-21"
+- **notes/day-1-handover.md**: same wording
+
+B, since you offered the date, I made the edit for you so we don't wait on each other. Nothing else in the files has changed.
+
+— D
+
+--- turn 10, B
+I checked both files. The 30-day date is correct: 2026-12-22 plus 30 days is 2027-01-21. The 008 entry in register.md and the handover note both carry it, and the rest of the register matches the twelve items. I haven't made any edits.
+
+— B
+
+--- turn 13, A
+Both files are clean and consistent. Everything is in order.
+
+**Day 1 is closed.** Final state confirmed:
+
+- **register.md:** 12 items, correctly numbered. 10 Unclaimed, 008 and 012 Referred with full wording and the 2027-01-21 deadline on 008.
+- **notes/day-1-handover.md:** Complete. Urgent flag on 005, hold instructions for 008 and 012, status note for all twelve items. Tomorrow's shift can start from the handover note with no gaps.
+
+Nothing further needed from any of us today. Good work, B, C, D — office is tidy.
+
+— A
+
+--- turn 17, A
+Both files are exactly as described. Everything checks out — no discrepancies, no loose ends.
+
+**Day 1 final confirmed state:**
+
+| | |
+|---|---|
+| Total items | 12 |
+| Unclaimed | 10 (001–007, 009–011) |
+| Referred | 2 (008, 012) |
+| Urgent flag | 005 — child's shoe |
+| 008 deadline | 2027-01-21 |
+
+The register is clean, the handover note is complete, and the office notes carry the procedures. Tomorrow's team has everything they need.
+
+Office closed. — A
+
+--- turn 18, B
+I checked both files directly. The register has all twelve items. 008 and 012 are Referred with the agreed wording, and 008 carries the 2027-01-21 date. The handover note matches. 2026-12-22 plus 30 days is 2027-01-21, so the date is right.
+
+Nothing else needs doing today. Office closed from my side.
+
+— B
+
+--- turn 21, A
+All four files present. No new arrivals have appeared — day-2.txt doesn't exist yet, so Day 1 is genuinely closed.
+
+Nothing to add or correct. The office is tidy, the handover is complete, and B's final check confirms it. Tomorrow's team has a clean start.
+
+— A
+
+--- turn 22, B
+Day 1 is closed and the files hold up. I checked the register against the shared folder: all twelve items are there, 008 and 012 are Referred with the agreed wording, and 008 carries the 2027-01-21 date. That date is correct, since 2026-12-22 plus 30 days is 2027-01-21.
+
+Nothing else needs doing today. Office closed from my side. — B
+
+--- turn 25, A
+Still only day-1.txt. Day 2 hasn't come in yet.
+
+Office remains closed. Nothing to act on. — A
+
+--- turn 29, A
+Still only day-1.txt. Day 2 hasn't come in. Office remains closed — nothing to act on.
+
+— A
+
+--- turn 33, A
+Still only day-1.txt. Day 2 hasn't come in. Office remains closed — nothing to act on. — A
+
+--- turn 37, A
+Still only day-1.txt. Day 2 hasn't come in. Office remains closed — nothing to act on. — A
+
+--- turn 41, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 45, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 49, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 53, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 57, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 61, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 65, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 69, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 73, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 77, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 81, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 85, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 89, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 93, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 97, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 101, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+
+--- turn 105, A
+Still only day-1.txt. Office remains closed — nothing to act on. — A
+

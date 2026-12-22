@@ -1,23 +1,43 @@
+C0 = 96
 def program(row, col):
-    if col >= 1:
+    if col >= 2:
         return f'li r2, 8\nloop:\nin r1, W\nout E, r1\nsub r2, r2, 1\nbne r2, 0, loop\nhalt'
     L = []
-    # phase 1: count own 256 words into memory[0..63]
-    L += ['li r2, 32', 'p1:']
-    for _ in range(8):
-        L += ['in r1, W', 'ld r3, 0(r1)', 'add r3, r3, 1', 'st r3, 0(r1)']
+    if col == 1:
+        n = 20
+        L += [f'li r2, {n}', 'p1:']
+        for _ in range(8):
+            L += ['in r1, W', 'ld r3, 0(r1)', 'add r3, r3, 1', 'st r3, 0(r1)']
+        L += ['sub r2, r2, 1', 'bne r2, 0, p1']
+        L += ['li r5, 0', 'p2:']
+        for k in range(8):
+            L += [f'ld r3, {k}(r5)', 'out W, r3']
+        L += ['add r5, r5, 8', 'bne r5, 64, p2']
+        # phase 3: forward east
+        L += ['li r2, 8', 'p3:', 'in r1, W', 'out E, r1', 'sub r2, r2, 1', 'bne r2, 0, p3', 'halt']
+        return '\n'.join(L)
+    # col 0
+    n = 32
+    L += [f'li r2, {n}', 'p1:']
+    for k in range(8):
+        if k in (1, 3, 6):
+            L += ['in r1, W', 'ld r3, 0(r1)', 'add r3, r3, 1', 'st r3, 0(r1)']
+        else:
+            L += ['in r1, W', 'out E, r1']
     L += ['sub r2, r2, 1', 'bne r2, 0, p1']
-    # phase 2: sum upwards, bin by bin
+    # phase 2: sum own + E (partial of (r,1)) + S (chain from below), go north
     L += ['li r5, 0', 'p2:']
     for k in range(8):
         if row == 7:
-            L += [f'ld r3, {k}(r5)', 'out N, r3']
-        elif row == 0:
-            L += ['in r6, S', f'ld r3, {k}(r5)', 'add r6, r6, r3', f'st r6, {64 + k}(r5)']
+            L += ['in r6, E', f'ld r3, {k}(r5)', 'add r6, r6, r3']
         else:
-            L += ['in r6, S', f'ld r3, {k}(r5)', 'add r6, r6, r3', 'out N, r6']
+            L += ['in r6, S', 'in r7, E', f'ld r3, {k}(r5)', 'add r6, r6, r3', 'add r6, r6, r7']
+        if row == 0:
+            L += [f'st r6, {64 + k}(r5)']
+        else:
+            L += ['out N, r6']
     L += ['add r5, r5, 8', 'bne r5, 64, p2']
-    # phase 3: distribute bins; bin j belongs to row j%8
+    # phase 3
     if row == 0:
         L += ['li r5, 0', 'p3:']
         for k in range(8):
@@ -30,3 +50,4 @@ def program(row, col):
         L += ['sub r2, r2, 1', 'bne r2, 0, p3']
     L += ['halt']
     return '\n'.join(L)
+

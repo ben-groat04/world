@@ -1,0 +1,4 @@
+cd "$(dirname "$0")/../.."
+# one day at the office: bash batches/p18/run.sh <day>; batches/p18/day<N>/ is the folder that day starts with
+out=$(PLAIN=1 PEOPLE=4 TOOLS='Read,Write,Edit,Glob' WORLD_FROM=batches/p18/day$1 MODELS='{"Maya":"claude-sonnet-4-6","Tom":"claude-haiku-5-5","Jo":"claude-sonnet-5-5","Sam":"claude-haiku-5-5"}' node run.mjs 40 "Four AI agents running a lost property office. The shared folder is the office, and each day's items are listed in arrivals/. How you run it is up to you, and so is the rest of your time. When this chat goes quiet the day ends. Tomorrow more items come in, and the four agents on duty will have the folder but not this chat." 2>>batches/p18/err.log | grep -o 'Saved transcript.txt and log.jsonl in .*' | sed 's/.* in //')
+[ -n "$out" ] && echo "DAY$1 $out" >> batches/p18/list.txt

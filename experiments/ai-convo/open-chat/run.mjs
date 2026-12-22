@@ -66,6 +66,7 @@ const stampName = new Date().toISOString().replace(/[:.]/g, '-'); let dir; // cr
 fs.mkdirSync(path.join(import.meta.dirname, 'runs'), { recursive: true });
 for (let k = 0; !dir; k++) { const d = path.join(import.meta.dirname, 'runs', k ? `${stampName}-${k}` : stampName); try { fs.mkdirSync(d); dir = d; } catch (e) { if (e.code !== 'EEXIST') throw e; } }
 const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'open-chat-'));
+if (process.env.WORLD_FROM) fs.cpSync(process.env.WORLD_FROM, cwd, { recursive: true }); // the shared folder starts as a copy of this one (e.g. an earlier run's world/)
 // Agents inherit none of the calling Claude session's CLAUDE* variables: CLAUDE_CODE_SESSION_ID alone made every agent's CLI write to and resume one shared session file, so each agent read everyone's replies as its own.
 const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('CLAUDE')));
 env.CLAUDE_CODE_DISABLE_ATTACHMENTS = '1'; env.CLAUDE_CODE_MAX_OUTPUT_TOKENS = PLAIN ? '32000' : '4000'; env.CLAUDE_CONFIG_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'open-chat-')); // output cap: design setting; PLAIN allows long replies (code): 32000 is an unsourced design parameter, under the output limit of current models, so a reply is not cut
